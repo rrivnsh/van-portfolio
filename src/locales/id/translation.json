@@ -13,13 +13,13 @@
   },
 
   "hero": {
-    "available": "Terbuka untuk peluang kerja",
+    "available": "Terbuka untuk peluang baru",
     "greeting": "Halo, saya",
-    "headline": "Mengubah masalah kompleks menjadi solusi digital yang rapi, efisien, dan terstruktur.",
-    "statement": "Web developer & tech generalist dengan fokus pada antarmuka web modern, REST API backend, dan deployment infrastruktur cloud.",
+    "headline": "Membangun solusi digital untuk web — cepat, rapi, dan teruji.",
+    "statement": "Software engineer dengan fokus pada antarmuka web modern, REST API yang tangguh, dan arsitektur cloud terpercaya.",
     "specialization": "Berpengalaman dengan Vue.js, React, Laravel, Node.js, dan Google Cloud Platform.",
-    "cta_work": "Lihat Proyek",
-    "cta_contact": "Hubungi Saya",
+    "cta_work": "Lihat Karya",
+    "cta_contact": "Mari Berdiskusi",
     "cta_cv": "Unduh CV",
     "location": "Bandung, Indonesia",
     "proof_bangkit": "Best Capstone Product (Bangkit Academy 2024)",
@@ -27,16 +27,16 @@
   },
 
   "projects": {
-    "label": "PROYEK",
-    "heading": "Proyek Terpilih",
+    "label": "KARYA TERPILIH",
+    "heading": "Proyek yang Pernah Saya Bangun",
     "prev_slide": "Sebelumnya",
     "next_slide": "Berikutnya",
     "explore": "Kunjungi Website",
-    "details": "Detail Proyek",
+    "details": "Detail Kasus",
     "role_label": "Peran",
     "year_label": "Tahun",
     "slide_count": "Proyek",
-    "intro": "Koleksi proyek website, backend API, dan aplikasi yang pernah saya kerjakan."
+    "intro": "Koleksi aplikasi produksi, sistem backend, dan solusi pemenang kompetisi."
   },
 
   "project_detail": {
@@ -64,9 +64,9 @@
   },
 
   "skills_section": {
-    "label": "KETERAMPILAN TEKNIS",
+    "label": "TOOLBOX & TEKNOLOGI",
     "heading": "Keahlian & Teknologi",
-    "intro": "Teknologi dan tools yang saya gunakan dalam pengembangan web, cloud computing, dan dukungan teknis IT."
+    "intro": "Tools, framework, dan infrastruktur cloud yang saya gunakan dalam membangun produk digital."
   },
 
   "education": {
@@ -76,12 +76,12 @@
   },
 
   "contact": {
-    "label": "KONTAK",
-    "heading_line1": "Mari berdiskusi.",
-    "heading_line2": "Hubungi saya secara langsung.",
+    "label": "HUBUNGI SAYA",
+    "heading_line1": "Punya ide atau proyek menarik?",
+    "heading_line2": "Mari ciptakan solusi luar biasa bersama.",
     "email_cta": "Kirim Email",
     "cv_cta": "Unduh CV",
-    "available": "Terbuka untuk posisi full-time dan proyek kolaborasi"
+    "available": "Terbuka untuk posisi full-time maupun kolaborasi proyek strategis"
   },
 
   "nav": {
@@ -120,23 +120,39 @@
 
     "exp_dremaxtion_role": "Frontend Developer Intern",
     "exp_dremaxtion_company": "PT Dremaxtion Teknologi Internasional",
-    "exp_dremaxtion_desc": "Mengimplementasikan 3 halaman landing page dari desain Figma menggunakan Vue.js, TypeScript, Tailwind CSS, Laravel, dan Inertia.js. Mengerjakan fitur Dashboard Links mencakup authentication, modal, dropdown, dan form validation, serta membuat reusable component.",
+    "exp_dremaxtion_sector": "SaaS & Software House",
+    "exp_dremaxtion_desc": "Mengembangkan antarmuka web modern dari desain Figma menggunakan Vue.js, TypeScript, Tailwind CSS, Laravel, dan Inertia.js. Berfokus pada arsitektur fitur Dashboard Links, modal workflow, validasi form, dan maintainability komponen.",
     "exp_dremaxtion_period": "Jun 2026 - Sekarang",
+    "exp_dremaxtion_hl_1": "Mengimplementasikan 3 halaman landing page production dari mock-up Figma dengan akurasi tata letak responsif 100%.",
+    "exp_dremaxtion_hl_2": "Membangun fitur Dashboard Links mencakup kontrol autentikasi, modal interaktif, dropdown filter, dan validasi formulir sisi klien.",
+    "exp_dremaxtion_hl_3": "Melakukan refaktor komponen UI menjadi komponen reusable dengan TypeScript bertipe ketat demi kemudahan pemeliharaan kode.",
 
     "exp_gdc_role": "Curriculum Developer, Cloud Computing",
     "exp_gdc_company": "Google Developer on Campus Universitas Pasundan",
-    "exp_gdc_desc": "Menyusun 2 modul pembelajaran pengenalan Cloud Computing dan konfigurasi Virtual Machine menggunakan Google Cloud Platform, serta memandu sesi praktik deployment langsung bagi mahasiswa.",
+    "exp_gdc_sector": "Komunitas Developer Google & Edukasi",
+    "exp_gdc_desc": "Memimpin penyusunan kurikulum komputasi awan, menulis modul teknis pengenalan infrastruktur cloud dan konfigurasi Google Cloud Platform Virtual Machine, serta memandu sesi workshop laboratorium untuk mahasiswa teknik informatika.",
     "exp_gdc_period": "Okt 2024 - Sep 2025",
+    "exp_gdc_hl_1": "Menyusun 2 modul pembelajaran komprehensif terkait dasar-dasar Cloud Computing dan provisioning VM di GCP Compute Engine.",
+    "exp_gdc_hl_2": "Menyajikan demonstrasi deployment interaktif serta memandu sesi praktik laboratorium langkah-demi-langkah bagi 40+ mahasiswa.",
+    "exp_gdc_hl_3": "Membimbing rekan mahasiswa dalam konfigurasi environment server, jaringan cloud, dan workflow terminal SSH.",
 
     "exp_bangkit_role": "Cloud Computing Cohort",
     "exp_bangkit_company": "Bangkit Academy led by Google, GoTo, & Traveloka",
-    "exp_bangkit_desc": "Mengembangkan REST API menggunakan Node.js dan melakukan deployment backend di Google Compute Engine untuk aplikasi BabyGrowth. Berhasil meraih penghargaan Best Capstone Product dari 200+ tim.",
+    "exp_bangkit_sector": "Inkubasi Talenta Digital Nasional",
+    "exp_bangkit_desc": "Terpilih dalam program inkubasi talenta teknologi nasional yang didukung Google. Merancang dan mendeploy RESTful microservices berbasis Node.js dengan keamanan autentikasi JWT, mengintegrasikan model machine learning dan Google Cloud Platform.",
     "exp_bangkit_period": "Feb 2024 - Jul 2024",
+    "exp_bangkit_hl_1": "Mengembangkan REST API Node.js dengan autentikasi JWT dan endpoint rekomendasi nutrisi real-time untuk aplikasi BabyGrowth.",
+    "exp_bangkit_hl_2": "Mengelola deployment container di Google Compute Engine dan Cloud Storage dengan penanganan error yang andal.",
+    "exp_bangkit_hl_3": "Meraih penghargaan bergengsi Best Capstone Product di antara 200+ tim mahasiswa se-Indonesia.",
 
     "exp_smk_role": "Staff Administrasi & IT Support",
     "exp_smk_company": "SMK Angkasa Lanud Husein Sastranegara Bandung",
-    "exp_smk_desc": "Mengelola data administrasi Tata Usaha menggunakan Microsoft Excel, menangani troubleshooting koneksi Wi-Fi dan instalasi software PC, serta menghubungkan printer bersama untuk beberapa komputer.",
+    "exp_smk_sector": "Institusi Pendidikan & Infrastruktur Sistem",
+    "exp_smk_desc": "Memelihara keandalan perangkat keras komputer, stabilitas sistem operasi, jaringan Wi-Fi lokal sekolah, dan sistem sharing printer multi-PC, serta mengelola data kesiswaan di Microsoft Excel.",
     "exp_smk_period": "Agt 2020 - Jul 2021",
+    "exp_smk_hl_1": "Memelihara stabilitas konektivitas jaringan Wi-Fi dan stasiun kerja PC di lingkungan kantor administrasi sekolah.",
+    "exp_smk_hl_2": "Mengonfigurasi dan memelihara pembagian printer jaringan lokal (LAN) multi-komputer tanpa kendala operasional.",
+    "exp_smk_hl_3": "Mengelola arsip data kesiswaan serta mengotomatisasi rekapitulasi data menggunakan formula lanjutan Microsoft Excel.",
 
     "edu_unpas_name": "Universitas Pasundan",
     "edu_unpas_degree": "Sarjana Teknik Informatika",

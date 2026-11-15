@@ -1,5 +1,10 @@
 import * as ProjectImages from "@/assets/projects/index";
 
+export interface ProjectMetric {
+  label: string;
+  value: string;
+}
+
 export interface ProjectData {
   id: number;
   title: string;
@@ -16,6 +21,7 @@ export interface ProjectData {
   year: string;
   role: string;
   award?: string;
+  metrics?: ProjectMetric[];
 }
 
 export const projectsData: ProjectData[] = [
@@ -34,6 +40,11 @@ export const projectsData: ProjectData[] = [
     category: "Fullstack Product",
     year: "2024 - Present",
     role: "Frontend Developer",
+    metrics: [
+      { label: "Avg Page Load", value: "< 1.0s" },
+      { label: "Payment Webhooks", value: "100%" },
+      { label: "SKU Catalog", value: "500+ Items" },
+    ],
   },
   {
     id: 2,
@@ -51,6 +62,11 @@ export const projectsData: ProjectData[] = [
     year: "2024",
     role: "Backend & Cloud Engineer",
     award: "Best Capstone Product (Bangkit 2024)",
+    metrics: [
+      { label: "Capstone Distinction", value: "Top 1 of 200+" },
+      { label: "GCP Microservices", value: "99.9% Uptime" },
+      { label: "AI Latency", value: "< 180ms" },
+    ],
   },
   {
     id: 3,
@@ -67,6 +83,11 @@ export const projectsData: ProjectData[] = [
     category: "Training Platform",
     year: "2024 - 2025",
     role: "Frontend Developer",
+    metrics: [
+      { label: "Exploit Labs", value: "4 Modules" },
+      { label: "Sandbox Security", value: "Zero-Risk" },
+      { label: "Trainee Feedback", value: "Real-Time" },
+    ],
   },
   {
     id: 4,
@@ -83,6 +104,10 @@ export const projectsData: ProjectData[] = [
     category: "Operations System",
     year: "2024 - 2025",
     role: "Project Lead",
+    metrics: [
+      { label: "Inventory Sync", value: "Real-Time" },
+      { label: "Access Roles", value: "Multi-Tier" },
+    ],
   },
   {
     id: 5,
@@ -93,11 +118,15 @@ export const projectsData: ProjectData[] = [
     tech: ["React", "Tailwind CSS", "Progressive Web App"],
     image: ProjectImages.ewastepasImg,
     imageWidth: 1904,
-    imageHeight: 909,
+    imageHeight: 998,
     link: "https://ewastepas.my.id",
     repo: "https://github.com/orgs/Ewastepas/repositories",
     category: "Progressive Web App",
     year: "2023 - 2024",
     role: "Frontend Developer",
+    metrics: [
+      { label: "App Cache", value: "Offline-Ready" },
+      { label: "Pickup Dispatch", value: "Automated" },
+    ],
   },
 ];

@@ -7,14 +7,15 @@ import {
   EducationSection,
   ContactSection,
 } from "@/sections";
-import { Sidebar, Footer, Loading, InteractiveBackground, BottomNavbar } from "@/components";
-import { motion, AnimatePresence } from "motion/react";
-import { ChevronUp, ChevronDown } from "lucide-react";
+import { Navbar, Footer, Loading, InteractiveBackground, BackToTop } from "@/components";
+import { AnimatePresence } from "motion/react";
 import { useSectionNavigation } from "@/hooks/useSectionNavigation";
+import { GlowCursor, Galaxy } from "@/components/bits";
+import { useTheme } from "@/context";
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const { theme } = useTheme();
 
   const handleLoadingComplete = useCallback(() => {
     setIsLoading(false);
@@ -22,122 +23,85 @@ function App() {
 
   const {
     activeSection,
+    scrollDirection,
     handleNavigateSection,
-    goToNextSection,
-    goToPrevSection,
-    prevSection,
-    nextSection,
-    sections,
   } = useSectionNavigation();
 
-  const renderActiveSection = () => {
-    switch (activeSection) {
-      case "work":
-        return <ProjectsSection />;
-      case "journey":
-        return <ExperienceSection />;
-      case "capabilities":
-        return <SkillsSection />;
-      case "foundations":
-        return <EducationSection />;
-      case "contact":
-        return <ContactSection />;
-      case "hero":
-      default:
-        return <OverviewSection onNavigateSection={handleNavigateSection} />;
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-(--color-bg) text-(--color-fg) flex flex-col relative selection:bg-(--color-fg) selection:text-(--color-bg)">
+    <div className="min-h-screen bg-(--color-bg) text-(--color-fg) flex flex-col relative selection:bg-(--color-fg) selection:text-(--color-bg) overflow-x-clip">
+      {/* WebGL Glow Cursor Background Trail */}
+      <GlowCursor
+        color={theme === "dark" ? "#a78bfa" : "#6366f1"}
+        secondaryColor={theme === "dark" ? "#6366f1" : "#8b5cf6"}
+        intensity={theme === "dark" ? 0.9 : 0.7}
+        trailWidth={2.5}
+        linger={1.2}
+        glow={0.8}
+        hotspot={0.6}
+        followSpeed={0.65}
+        clickBurst
+        theme={theme === "dark" ? "dark" : "light"}
+        quality="medium"
+        className="fixed inset-0 pointer-events-none z-0"
+      />
+
+      {/* Initial Loading Screen */}
       <AnimatePresence>
         {isLoading && (
           <Loading onLoadingComplete={handleLoadingComplete} />
         )}
       </AnimatePresence>
 
+      {/* Ethereal Curves & Ambient Lighting Background */}
       <InteractiveBackground />
 
-      <Sidebar
+      {/* Dynamic Island Floating Top Navbar */}
+      <Navbar
         activeSection={activeSection}
         onNavigateSection={handleNavigateSection}
-        isCollapsed={isSidebarCollapsed}
-        onToggleCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
       />
 
-      <div
-        className={`flex-1 flex flex-col justify-between transition-all duration-300 relative z-10 ${
-          isSidebarCollapsed ? "lg:pl-20" : "lg:pl-72 xl:pl-80"
-        } pt-16 sm:pt-20 lg:pt-0 pb-20 lg:pb-0`}
-      >
-        <main className="flex-1 px-4 sm:px-8 md:px-12 lg:px-14 xl:px-18 max-w-6xl w-full mx-auto flex flex-col justify-center py-4 lg:py-8">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeSection}
-              initial={{ opacity: 0, y: 16, filter: "blur(4px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: -16, filter: "blur(4px)" }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full"
-            >
-              {renderActiveSection()}
-            </motion.div>
-          </AnimatePresence>
+      {/* Full Width Main Flow Container */}
+      <div className="flex-1 flex flex-col justify-between relative z-10 w-full">
+        <main className="w-full max-w-7xl mx-auto px-6 sm:px-10 md:px-14 lg:px-16 pt-24 sm:pt-28 pb-16 sm:pb-24 space-y-24 sm:space-y-36 lg:space-y-44">
+          <OverviewSection onNavigateSection={handleNavigateSection} />
+          <ProjectsSection />
+          <ExperienceSection />
+          <SkillsSection />
+
+          {/* Continuous Cosmic Galaxy Atmosphere: Education through Contact */}
+          <div className="relative">
+            <div className="absolute left-1/2 -translate-x-1/2 w-screen pointer-events-none z-0 -top-32 -bottom-36 overflow-hidden select-none">
+              <Galaxy
+                density={1}
+                glowIntensity={0.35}
+                flareIntensity={1}
+                starSpeed={0.4}
+                mouseRepulsion={true}
+                clickWarp={true}
+                starColors={["#10b981", "#38bdf8", "#818cf8", "#c084fc"]}
+                transparent={true}
+                intro={false}
+                opacity={0.8}
+                direction={scrollDirection === "up" ? "backward" : "forward"}
+              />
+              {/* Soft edge masks */}
+              <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-(--color-bg) to-transparent pointer-events-none" />
+              <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-(--color-bg) to-transparent pointer-events-none" />
+            </div>
+
+            <div className="space-y-24 sm:space-y-36 lg:space-y-44 relative z-10">
+              <EducationSection hideBackground />
+              <ContactSection hideBackground />
+            </div>
+          </div>
         </main>
 
         <Footer />
       </div>
 
-      <div className="hidden lg:flex fixed bottom-6 right-8 z-30 items-center gap-2 p-1.5 rounded-2xl border border-(--color-border) bg-(--color-surface)/90 backdrop-blur-md shadow-lg">
-        <button
-          onClick={goToPrevSection}
-          disabled={!prevSection}
-          className={`p-2 rounded-xl text-xs font-mono transition-colors flex items-center gap-1.5 ${
-            prevSection
-              ? "text-(--color-muted) hover:text-(--color-fg) hover:bg-(--color-surface-raised) cursor-pointer"
-              : "opacity-30 cursor-not-allowed text-(--color-muted)"
-          }`}
-          title={prevSection ? `Prev: ${prevSection.label}` : undefined}
-          aria-label="Previous section"
-        >
-          <ChevronUp className="w-4 h-4" />
-        </button>
-
-        <div className="flex items-center gap-1.5 px-2">
-          {sections.map((sec) => (
-            <button
-              key={sec.id}
-              onClick={() => handleNavigateSection(sec.id)}
-              className={`transition-all rounded-full cursor-pointer ${
-                activeSection === sec.id
-                  ? "w-6 h-2 bg-(--color-fg)"
-                  : "w-2 h-2 bg-(--color-border) hover:bg-(--color-muted)"
-              }`}
-              title={sec.label}
-              aria-label={`Go to ${sec.label}`}
-            />
-          ))}
-        </div>
-
-        <button
-          onClick={goToNextSection}
-          disabled={!nextSection}
-          className={`p-2 rounded-xl text-xs font-mono transition-colors flex items-center gap-1.5 ${
-            nextSection
-              ? "text-(--color-muted) hover:text-(--color-fg) hover:bg-(--color-surface-raised) cursor-pointer"
-              : "opacity-30 cursor-not-allowed text-(--color-muted)"
-          }`}
-          title={nextSection ? `Next: ${nextSection.label}` : undefined}
-          aria-label="Next section"
-        >
-          <ChevronDown className="w-4 h-4" />
-        </button>
-      </div>
-
-      <BottomNavbar
-        activeSection={activeSection}
-        onNavigateSection={handleNavigateSection}
-      />
+      {/* Luxurious Back To Top Pill */}
+      <BackToTop />
     </div>
   );
 }

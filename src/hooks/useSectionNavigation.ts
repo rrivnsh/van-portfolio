@@ -1,4 +1,9 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export interface SectionDef {
   id: string;
@@ -16,139 +21,137 @@ export const SECTIONS: SectionDef[] = [
 
 export const useSectionNavigation = () => {
   const [activeSection, setActiveSection] = useState("hero");
-  const isThrottled = useRef(false);
-  const touchStartY = useRef<number | null>(null);
+  const [scrollDirection, setScrollDirection] = useState<"down" | "up">("down");
+  const lenisRef = useRef<Lenis | null>(null);
 
+  // Initialize Lenis smooth scroll & enforce top reset on reload
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace("#", "");
-      if (SECTIONS.some((s) => s.id === hash)) {
-        setActiveSection(hash);
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+
+    // Clean hash on reload/initial render so page always opens cleanly at hero
+    if (window.location.hash && window.location.hash !== "#hero") {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+    window.scrollTo(0, 0);
+
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.5,
+      orientation: "vertical",
+    });
+
+    lenisRef.current = lenis;
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+    lenis.scrollTo(0, { immediate: true });
+
+    // Connect Lenis to GSAP ScrollTrigger & track scroll direction
+    lenis.on("scroll", (e: { direction: number }) => {
+      ScrollTrigger.update();
+      if (e.direction === 1) {
+        setScrollDirection("down");
+      } else if (e.direction === -1) {
+        setScrollDirection("up");
       }
+    });
+
+    const updateTicker = (time: number) => {
+      lenis.raf(time * 1000);
     };
 
-    handleHashChange();
-    window.addEventListener("hashchange", handleHashChange);
-    return () => window.removeEventListener("hashchange", handleHashChange);
+    gsap.ticker.add(updateTicker);
+    gsap.ticker.lagSmoothing(0);
+
+    const handleBeforeUnload = () => {
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("beforeunload", handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+      gsap.ticker.remove(updateTicker);
+      lenis.destroy();
+      lenisRef.current = null;
+      delete (window as unknown as { __lenis?: Lenis }).__lenis;
+    };
+  }, []);
+
+  // Scroll spy via IntersectionObserver to track visible section
+  useEffect(() => {
+    const sectionElements = SECTIONS.map((s) => document.getElementById(s.id)).filter(
+      Boolean
+    ) as HTMLElement[];
+
+    if (sectionElements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        root: null,
+        rootMargin: "-25% 0px -40% 0px",
+        threshold: 0,
+      }
+    );
+
+    sectionElements.forEach((el) => observer.observe(el));
+
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   const handleNavigateSection = useCallback((sectionId: string) => {
     setActiveSection(sectionId);
-    window.location.hash = sectionId;
-    window.scrollTo({ top: 0, behavior: "instant" });
+    window.history.replaceState(null, "", `#${sectionId}`);
+
+    if (sectionId === "hero") {
+      lenisRef.current?.scrollTo(0, { duration: 1.2 });
+      return;
+    }
+
+    const target = document.getElementById(sectionId);
+    if (target && lenisRef.current) {
+      lenisRef.current.scrollTo(target, { offset: -24, duration: 1.2 });
+    } else if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
   }, []);
-
-  const goToNextSection = useCallback(() => {
-    const currentIndex = SECTIONS.findIndex((s) => s.id === activeSection);
-    if (currentIndex < SECTIONS.length - 1) {
-      handleNavigateSection(SECTIONS[currentIndex + 1].id);
-    }
-  }, [activeSection, handleNavigateSection]);
-
-  const goToPrevSection = useCallback(() => {
-    const currentIndex = SECTIONS.findIndex((s) => s.id === activeSection);
-    if (currentIndex > 0) {
-      handleNavigateSection(SECTIONS[currentIndex - 1].id);
-    }
-  }, [activeSection, handleNavigateSection]);
-
-  useEffect(() => {
-    const handleWheel = (e: WheelEvent) => {
-      if (document.body.classList.contains("modal-open")) return;
-
-      const isScrollable =
-        document.documentElement.scrollHeight > window.innerHeight + 10;
-      const isAtBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 5;
-      const isAtTop = window.scrollY <= 5;
-
-      if (isThrottled.current) return;
-
-      if (e.deltaY > 40 && (!isScrollable || isAtBottom)) {
-        isThrottled.current = true;
-        goToNextSection();
-        setTimeout(() => {
-          isThrottled.current = false;
-        }, 750);
-      } else if (e.deltaY < -40 && (!isScrollable || isAtTop)) {
-        isThrottled.current = true;
-        goToPrevSection();
-        setTimeout(() => {
-          isThrottled.current = false;
-        }, 750);
-      }
-    };
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (document.body.classList.contains("modal-open")) return;
-      if (e.key === "PageDown") {
-        goToNextSection();
-      } else if (e.key === "PageUp") {
-        goToPrevSection();
-      }
-    };
-
-    const handleTouchStart = (e: TouchEvent) => {
-      touchStartY.current = e.touches[0].clientY;
-    };
-
-    const handleTouchEnd = (e: TouchEvent) => {
-      if (touchStartY.current === null || document.body.classList.contains("modal-open")) return;
-      const touchEndY = e.changedTouches[0].clientY;
-      const diffY = touchStartY.current - touchEndY;
-
-      const isScrollable =
-        document.documentElement.scrollHeight > window.innerHeight + 10;
-      const isAtBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 5;
-      const isAtTop = window.scrollY <= 5;
-
-      if (isThrottled.current) return;
-
-      if (diffY > 90 && (!isScrollable || isAtBottom)) {
-        isThrottled.current = true;
-        goToNextSection();
-        setTimeout(() => {
-          isThrottled.current = false;
-        }, 750);
-      } else if (diffY < -90 && (!isScrollable || isAtTop)) {
-        isThrottled.current = true;
-        goToPrevSection();
-        setTimeout(() => {
-          isThrottled.current = false;
-        }, 750);
-      }
-
-      touchStartY.current = null;
-    };
-
-    window.addEventListener("wheel", handleWheel, { passive: true });
-    window.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("touchstart", handleTouchStart, { passive: true });
-    window.addEventListener("touchend", handleTouchEnd, { passive: true });
-
-    return () => {
-      window.removeEventListener("wheel", handleWheel);
-      window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("touchstart", handleTouchStart);
-      window.removeEventListener("touchend", handleTouchEnd);
-    };
-  }, [goToNextSection, goToPrevSection]);
 
   const currentIndex = SECTIONS.findIndex((s) => s.id === activeSection);
   const prevSection = currentIndex > 0 ? SECTIONS[currentIndex - 1] : null;
   const nextSection =
     currentIndex < SECTIONS.length - 1 ? SECTIONS[currentIndex + 1] : null;
 
+  const goToNextSection = useCallback(() => {
+    if (nextSection) {
+      handleNavigateSection(nextSection.id);
+    }
+  }, [nextSection, handleNavigateSection]);
+
+  const goToPrevSection = useCallback(() => {
+    if (prevSection) {
+      handleNavigateSection(prevSection.id);
+    }
+  }, [prevSection, handleNavigateSection]);
+
   return {
     activeSection,
+    scrollDirection,
     handleNavigateSection,
     goToNextSection,
     goToPrevSection,
     prevSection,
     nextSection,
     sections: SECTIONS,
+    lenis: lenisRef.current,
   };
 };

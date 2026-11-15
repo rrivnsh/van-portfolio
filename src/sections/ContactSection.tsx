@@ -1,20 +1,68 @@
 import { useState } from "react";
 import { contactData, socialLinks } from "@/config";
 import { useTranslation } from "react-i18next";
-import { ArrowUpRight, Mail, FileDown, MessageSquare, Copy, Check } from "lucide-react";
+import {
+  ArrowUpRight,
+  Mail,
+  FileDown,
+  Copy,
+  Check,
+  Send,
+  Sparkles,
+  MapPin,
+  Clock,
+  MessageSquare,
+  Terminal,
+  ExternalLink,
+} from "lucide-react";
+import { useJakartaTime } from "@/hooks";
+import { FadeContent, AnimatedContent, StarBorder, Galaxy } from "@/components/bits";
 
 import cvEn from "@/assets/cv/CV_M Rivan Sahronie.pdf";
 import cvId from "@/assets/cv/CV_Muhamad Rivan Sahronie.pdf";
 
-export const ContactSection = () => {
+interface ContactSectionProps {
+  hideBackground?: boolean;
+}
+
+export const ContactSection = ({ hideBackground = false }: ContactSectionProps) => {
   const { t, i18n } = useTranslation();
   const [copied, setCopied] = useState(false);
+  const [selectedIntent, setSelectedIntent] = useState<string>("fulltime");
+  const jakartaTime = useJakartaTime();
 
   const cvUrl = i18n.language === "en" ? cvEn : cvId;
   const cvFileName =
     i18n.language === "en"
       ? "CV_M_Rivan_Sahronie.pdf"
       : "CV_Muhamad_Rivan_Sahronie.pdf";
+
+  const intents = [
+    {
+      id: "fulltime",
+      label: "Full-Time Engineering Role",
+      subject: "Inquiry: Software Engineering Opportunity",
+      body: "Hi Rivan, I came across your portfolio and would like to discuss an engineering role with our team.",
+    },
+    {
+      id: "architecture",
+      label: "Web & Cloud Architecture",
+      subject: "Project Inquiry: Web & Cloud Architecture",
+      body: "Hi Rivan, we are looking for a developer to help architect and build a high-performance web platform.",
+    },
+    {
+      id: "collaboration",
+      label: "Open Collaboration & Chat",
+      subject: "Hello from your portfolio",
+      body: "Hi Rivan, wanted to connect regarding your recent software engineering work.",
+    },
+  ];
+
+  const currentIntent = intents.find((i) => i.id === selectedIntent) || intents[0];
+
+  const mailtoHref = `mailto:${contactData.email}?subject=${encodeURIComponent(
+    currentIntent.subject
+  )}&body=${encodeURIComponent(currentIntent.body)}`;
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(contactData.email);
@@ -23,86 +71,253 @@ export const ContactSection = () => {
   };
 
   return (
-    <div className="min-h-0 lg:min-h-[75vh] flex flex-col justify-center items-center text-center py-4 sm:py-8 md:py-12 w-full">
-      <div className="max-w-2xl w-full space-y-6 sm:space-y-8 flex flex-col items-center">
-        <div className="space-y-2 sm:space-y-3 flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 text-caption text-(--color-muted) font-mono">
-            <MessageSquare className="w-3.5 h-3.5 text-(--color-fg)" aria-hidden="true" />
-            <span>{t("contact.label", "KONTAK")}</span>
+    <section id="contact" className="w-full space-y-12 sm:space-y-16 scroll-mt-28 relative">
+      {/* Full-width 100vw Volumetric Galaxy Canvas - Standalone Fallback */}
+      {!hideBackground && (
+        <div className="absolute left-1/2 -translate-x-1/2 w-screen pointer-events-none z-0 -top-28 -bottom-28 h-[calc(100%+220px)] overflow-hidden select-none">
+          <Galaxy
+            density={1}
+            glowIntensity={0.35}
+            flareIntensity={1}
+            starSpeed={0.4}
+            mouseRepulsion={true}
+            clickWarp={true}
+            starColors={["#10b981", "#38bdf8", "#818cf8", "#c084fc"]}
+            transparent={true}
+            intro={false}
+            opacity={0.8}
+          />
+          {/* Soft edge masks */}
+          <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-(--color-bg) to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-(--color-bg) to-transparent" />
+        </div>
+      )}
+
+      {/* Header Deck */}
+      <FadeContent effect="fade" duration={0.6} trigger="mount">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 text-xs text-emerald-400 font-mono tracking-wider font-semibold">
+              <MessageSquare className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+              <span>{t("contact.label", "START A CONVERSATION")}</span>
+            </div>
+            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-normal text-white tracking-tight">
+              {t("contact.heading_line1", "Have an idea or project in mind?")}
+            </h2>
           </div>
 
-          <h2 className="text-display font-bold text-(--color-fg) leading-tight">
-            {t("contact.heading_line1", "Mari berdiskusi.")}
-          </h2>
-
-          <p className="text-body text-sm sm:text-base md:text-lg text-(--color-muted) max-w-lg">
-            {t("contact.available", "Terbuka untuk posisi full-time dan proyek kolaborasi.")}
-          </p>
-        </div>
-
-        <div className="w-full p-4 sm:p-8 rounded-2xl border border-(--color-border) bg-(--color-surface) space-y-5 sm:space-y-6 flex flex-col items-center shadow-xs">
-          <span className="text-xs font-mono text-(--color-muted) uppercase tracking-wider">
-            Direct Email Address
-          </span>
-
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 max-w-full">
-            <a
-              href={`mailto:${contactData.email}`}
-              className="text-sm sm:text-xl md:text-2xl font-mono font-bold text-(--color-fg) hover:underline transition-all break-all"
-            >
-              {contactData.email}
-            </a>
-
-            <button
-              onClick={handleCopyEmail}
-              className="p-2 rounded-lg border border-(--color-border) bg-(--color-surface-raised) text-(--color-muted) hover:text-(--color-fg) transition-colors cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
-              aria-label="Copy email address"
-              title="Copy email"
-            >
-              {copied ? (
-                <Check className="w-4 h-4 text-(--color-fg)" />
-              ) : (
-                <Copy className="w-4 h-4" />
-              )}
-            </button>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <a
-              href={`mailto:${contactData.email}`}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-(--color-fg) text-(--color-bg) font-semibold text-xs hover:opacity-90 transition-all cursor-pointer min-h-[44px] shadow-xs"
-            >
-              <Mail className="w-4 h-4" aria-hidden="true" />
-              <span>{t("contact.email_cta", "Kirim Email")}</span>
-            </a>
-
-            <a
-              href={cvUrl}
-              download={cvFileName}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-(--color-surface-raised) text-(--color-fg) font-semibold text-xs border border-(--color-border) hover:bg-(--color-surface) transition-colors cursor-pointer min-h-[44px]"
-            >
-              <FileDown className="w-4 h-4 text-(--color-fg)" aria-hidden="true" />
-              <span>{t("contact.cv_cta", "Unduh CV")} ({i18n.language.toUpperCase()})</span>
-            </a>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-(--color-surface-raised) text-xs font-mono text-zinc-300">
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <span>Quick Response within 24 Hours</span>
           </div>
         </div>
+      </FadeContent>
 
-        <div className="flex flex-wrap items-center justify-center gap-6 pt-2">
-          {socialLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-(--color-muted) hover:text-(--color-fg) transition-colors py-2 px-2 cursor-pointer min-h-[44px]"
-              aria-label={link.label}
-            >
-              <span>{link.label}</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-(--color-fg)" aria-hidden="true" />
-            </a>
-          ))}
+      {/* Redesigned Dual Studio & Channels Grid (Balanced, Rich, Borderless) */}
+      <AnimatedContent distance={40} direction="vertical" duration={0.8} ease="power3.out" threshold={0.15}>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* Left Column: Interactive Project Inquiry Studio */}
+          <div className="lg:col-span-7 rounded-3xl bg-(--color-surface)/40 backdrop-blur-xl p-8 sm:p-10 space-y-8 shadow-sm flex flex-col justify-between">
+            <div className="space-y-6">
+              {/* Step 01: Inquiry Topic Selection */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between text-xs font-mono text-(--color-muted)">
+                  <span className="uppercase tracking-wider font-semibold">01 · Select Inquiry Topic</span>
+                  <span className="opacity-60">Interactive Generator</span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {intents.map((intent) => {
+                    const isSelected = selectedIntent === intent.id;
+                    return (
+                      <button
+                        key={intent.id}
+                        onClick={() => setSelectedIntent(intent.id)}
+                        className={`px-4 py-2.5 rounded-2xl text-xs font-mono transition-all cursor-pointer ${
+                          isSelected
+                            ? "bg-(--color-fg) text-(--color-bg) font-semibold shadow-xs"
+                            : "bg-(--color-surface-raised) text-(--color-muted) hover:text-(--color-fg) hover:bg-(--color-surface-raised)/80"
+                        }`}
+                      >
+                        {intent.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Step 02: Message Draft Preview Box */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between text-xs font-mono text-(--color-muted)">
+                  <span className="uppercase tracking-wider font-semibold">02 · Message Preview / Note</span>
+                  <span className="opacity-60 flex items-center gap-1.5">
+                    <Terminal className="w-3.5 h-3.5" />
+                    <span>Direct mailto generator</span>
+                  </span>
+                </div>
+
+                <div className="p-5 sm:p-6 rounded-2xl bg-(--color-surface-raised)/70 backdrop-blur-md space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-mono text-emerald-500">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                    <span className="font-semibold">{currentIntent.subject}</span>
+                  </div>
+                  <p className="font-mono text-xs sm:text-sm text-(--color-fg)/90 leading-relaxed font-light">
+                    "{currentIntent.body}"
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Step 03: Primary & Secondary Actions */}
+            <div className="pt-4 space-y-4">
+              <div className="flex flex-wrap items-center gap-3">
+                {/* Launch Mail Client */}
+                <StarBorder
+                  as="a"
+                  href={mailtoHref}
+                  color="#38bdf8"
+                  trailColor="#818cf8"
+                  radius={9999}
+                  duration={3.5}
+                  stars={1}
+                  glow={0.5}
+                  hover="brighten"
+                  clickPulse={true}
+                  backgroundColor="#ffffff"
+                  textColor="#000000"
+                  className="font-semibold text-xs sm:text-sm px-7 py-3.5 shadow-md hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200"
+                >
+                  <Send className="w-4 h-4 text-black" />
+                  <span>Launch Mail Client</span>
+                  <ArrowUpRight className="w-4 h-4 text-black" />
+                </StarBorder>
+
+                {/* Copy Address */}
+                <StarBorder
+                  as="button"
+                  onClick={handleCopyEmail}
+                  color="#10b981"
+                  trailColor="#059669"
+                  radius={9999}
+                  duration={4}
+                  stars={1}
+                  glow={0.4}
+                  hover="lap"
+                  clickPulse={true}
+                  backgroundColor="rgba(255, 255, 255, 0.05)"
+                  borderColor="rgba(255, 255, 255, 0.12)"
+                  textColor="#ffffff"
+                  className="text-xs font-mono px-5 py-3.5 backdrop-blur-md hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-4 h-4 text-emerald-400" />
+                      <span className="text-emerald-400 font-semibold">Copied to Clipboard!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-4 h-4 text-(--color-muted)" />
+                      <span>Copy Address</span>
+                    </>
+                  )}
+                </StarBorder>
+              </div>
+
+              <div className="pt-2">
+                <StarBorder
+                  as="a"
+                  href={cvUrl}
+                  download={cvFileName}
+                  color="#a78bfa"
+                  trailColor="#6366f1"
+                  radius={9999}
+                  duration={4.5}
+                  stars={1}
+                  glow={0.3}
+                  hover="reveal"
+                  clickPulse={true}
+                  backgroundColor="transparent"
+                  borderColor="rgba(255, 255, 255, 0.06)"
+                  textColor="#9ca3af"
+                  className="text-xs font-mono font-semibold tracking-wider px-4 py-2.5 hover:text-white transition-colors duration-200"
+                >
+                  <FileDown className="w-4 h-4 text-emerald-400" />
+                  <span>Download CV Document ({i18n.language.toUpperCase()})</span>
+                </StarBorder>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Direct Channels & Engineering Presence Dock */}
+          <div className="lg:col-span-5 space-y-6 flex flex-col justify-between">
+            {/* Direct Email Card */}
+            <div className="rounded-3xl bg-(--color-surface)/40 backdrop-blur-xl p-6 sm:p-8 space-y-3 shadow-sm">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-(--color-muted) block">
+                Direct Contact Email
+              </span>
+              <a
+                href={`mailto:${contactData.email}`}
+                className="font-mono text-sm sm:text-base font-semibold text-(--color-fg) hover:text-emerald-400 transition-colors block break-all"
+              >
+                {contactData.email}
+              </a>
+              <span className="text-xs font-mono text-(--color-muted) block">
+                Guaranteed response within 24 hours
+              </span>
+            </div>
+
+            {/* Base Location & Real-Time Status */}
+            <div className="rounded-3xl bg-(--color-surface)/40 backdrop-blur-xl p-6 sm:p-8 space-y-4 shadow-sm">
+              <div className="flex items-center justify-between text-xs font-mono">
+                <div className="flex items-center gap-2 text-(--color-muted)">
+                  <MapPin className="w-3.5 h-3.5 text-(--color-fg)" />
+                  <span>Base Location</span>
+                </div>
+                <span className="font-semibold text-(--color-fg)">Bandung, Indonesia</span>
+              </div>
+
+              <div className="flex items-center justify-between text-xs font-mono">
+                <div className="flex items-center gap-2 text-(--color-muted)">
+                  <Clock className="w-3.5 h-3.5 text-(--color-fg)" />
+                  <span>Local Time</span>
+                </div>
+                <span className="font-semibold text-(--color-fg)">{jakartaTime || "14:30"} WIB</span>
+              </div>
+
+              <div className="pt-2 border-t border-(--color-border)/20 flex items-center gap-2 text-xs font-mono text-emerald-400">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>Available for Q2/Q3 2026 roles</span>
+              </div>
+            </div>
+
+            {/* Professional Networks */}
+            <div className="rounded-3xl bg-(--color-surface)/40 backdrop-blur-xl p-6 sm:p-8 space-y-3.5 shadow-sm">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-(--color-muted) block">
+                Professional Profiles
+              </span>
+
+              <div className="space-y-2">
+                {socialLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-3 rounded-2xl bg-(--color-surface-raised)/60 hover:bg-(--color-surface-raised) text-xs font-mono text-(--color-fg) transition-all group"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-(--color-muted) group-hover:text-(--color-fg) transition-colors">
+                        {link.icon}
+                      </span>
+                      <span>{link.label}</span>
+                    </div>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-(--color-muted) group-hover:text-(--color-fg) transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
+      </AnimatedContent>
+    </section>
   );
 };

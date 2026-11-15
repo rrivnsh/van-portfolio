@@ -1,165 +1,215 @@
-import { useState, useEffect } from "react";
-import { experienceData } from "@/config";
 import { useTranslation } from "react-i18next";
+import { experienceData } from "@/config";
 import {
   Briefcase,
-  Calendar,
   Building2,
-  ChevronLeft,
-  ChevronRight,
-  CheckCircle2,
+  Sparkles,
 } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
-import { SpotlightCard } from "@/components/SpotlightCard";
+import { FadeContent, AnimatedContent, DarkVeil } from "@/components/bits";
+import { motion } from "motion/react";
 
 export const ExperienceSection = () => {
   const { t } = useTranslation();
-  const [selectedIndex, setSelectedIndex] = useState(0);
-
-  const selectedExp = experienceData[selectedIndex];
-
-  const handlePrev = () => {
-    setSelectedIndex((prev) => (prev > 0 ? prev - 1 : experienceData.length - 1));
-  };
-
-  const handleNext = () => {
-    setSelectedIndex((prev) => (prev < experienceData.length - 1 ? prev + 1 : 0));
-  };
-
-  // keyboard arrow navigation
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (document.body.classList.contains("modal-open")) return;
-      if (e.key === "ArrowLeft") handlePrev();
-      if (e.key === "ArrowRight") handleNext();
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedIndex]);
 
   return (
-    <div className="min-h-0 lg:min-h-[75vh] flex flex-col justify-center py-4 sm:py-6 md:py-8 w-full space-y-4 sm:space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-(--color-border) pb-3">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-caption text-(--color-muted) font-mono">
-            <Briefcase className="w-3.5 h-3.5 text-(--color-fg)" aria-hidden="true" />
-            <span>{t("journey.label", "EXPERIENCE")}</span>
-          </div>
-          <h2 className="text-headline font-bold text-(--color-fg)">
-            {t("journey.heading", "Work Experience")}
-          </h2>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-mono text-(--color-muted)">
-            <strong className="text-(--color-fg)">{String(selectedIndex + 1).padStart(2, "0")}</strong>
-            <span className="opacity-40"> / {String(experienceData.length).padStart(2, "0")}</span>
-          </span>
-
-          <div className="flex items-center gap-1.5 p-1 rounded-xl border border-(--color-border) bg-(--color-surface)">
-            <button
-              onClick={handlePrev}
-              className="p-2 rounded-lg hover:bg-(--color-surface-raised) text-(--color-muted) hover:text-(--color-fg) transition-colors cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center focus-visible:outline-2"
-              aria-label="Previous milestone (←)"
-              title="Previous milestone (←)"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
-              onClick={handleNext}
-              className="p-2 rounded-lg hover:bg-(--color-surface-raised) text-(--color-muted) hover:text-(--color-fg) transition-colors cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center focus-visible:outline-2"
-              aria-label="Next milestone (→)"
-              title="Next milestone (→)"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
+    <section id="journey" className="w-full space-y-16 sm:space-y-24 scroll-mt-28 relative">
+      {/* Full-width 100vw DarkVeil Atmospheric Canvas - Spans Entire Career Journey Seamlessly */}
+      <div className="absolute left-1/2 -translate-x-1/2 w-screen pointer-events-none z-0 -top-28 -bottom-28 h-[calc(100%+220px)] overflow-hidden select-none">
+        <DarkVeil
+          color="#10b981"
+          speed={0.35}
+          scale={1.0}
+          flow={0.8}
+          warp={0.12}
+          sheen={0.4}
+          glow={0.4}
+          brightness={1.0}
+          opacity={0.65}
+          fade={0.6}
+          grain={0.02}
+          mouseInteraction={true}
+          mouseStrength={0.7}
+          intro={false}
+        />
+        {/* Soft edge masks */}
+        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-(--color-bg) to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-(--color-bg) to-transparent" />
       </div>
 
-      <SpotlightCard className="p-5 sm:p-8 md:p-10 rounded-3xl border border-(--color-border) bg-(--color-surface) shadow-xs">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={selectedExp.id}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-start"
-          >
-            <div className="lg:col-span-5 space-y-4 sm:space-y-6">
-              <div className="space-y-2 sm:space-y-3">
-                <div className="flex items-center gap-2 text-xs font-mono text-(--color-muted)">
-                  <span className="text-(--color-fg) font-semibold">
-                    Milestone {String(selectedIndex + 1).padStart(2, "0")} / {String(experienceData.length).padStart(2, "0")}
-                  </span>
-                  <span className="opacity-40">·</span>
-                  <span>{t(selectedExp.period)}</span>
-                </div>
-
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-(--color-fg) leading-tight">
-                  {t(selectedExp.role)}
-                </h3>
-
-                <div className="flex items-center gap-2.5 text-base font-mono text-(--color-muted) pt-1">
-                  <Building2 className="w-4 h-4 text-(--color-fg)" />
-                  <span className="font-semibold text-(--color-fg)">{t(selectedExp.company)}</span>
-                </div>
-              </div>
-
-              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-(--color-border) bg-(--color-surface-raised) text-xs font-mono text-(--color-muted)">
-                <Calendar className="w-3.5 h-3.5 text-(--color-fg)" />
-                <span>{t(selectedExp.period)}</span>
-              </div>
+      {/* Section Header */}
+      <FadeContent effect="fade" duration={0.6} trigger="mount">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 relative z-10">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 text-xs text-emerald-400 font-mono tracking-wider font-semibold">
+              <Briefcase className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+              <span>{t("journey.label", "EXPERIENCE")}</span>
             </div>
+            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-normal text-white tracking-tight">
+              {t("journey.heading", "Work Experience & Track Record")}
+            </h2>
+          </div>
 
-            <div className="lg:col-span-7 space-y-5 border-t lg:border-t-0 lg:border-l border-(--color-border) pt-5 lg:pt-0 lg:pl-8">
-              <div className="space-y-2 sm:space-y-3">
-                <span className="text-xs font-mono uppercase tracking-wider text-(--color-muted) block">
-                  Responsibilities & Key Impact
-                </span>
-                <p className="text-body text-sm sm:text-base leading-relaxed text-(--color-muted)">
-                  {t(selectedExp.desc)}
-                </p>
-              </div>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-(--color-surface-raised) text-xs font-mono text-zinc-300">
+            <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+            <span>
+              <strong className="text-white">{experienceData.length}</strong> Milestones
+            </span>
+          </div>
+        </div>
+      </FadeContent>
 
-              {selectedExp.tech && selectedExp.tech.length > 0 && (
-                <div className="space-y-2.5 pt-2">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-(--color-muted) block">
-                    Core Technologies & Competencies
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedExp.tech.map((tag) => (
-                      <span
-                        key={tag}
-                        className="inline-flex items-center gap-1.5 text-xs font-mono px-3.5 py-1.5 rounded-lg border border-(--color-border) bg-(--color-surface-raised) text-(--color-fg)"
-                      >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-(--color-muted)" />
-                        <span>{tag}</span>
+      {/* Dynamic & Continuous Career Timeline Spine (Scales effortlessly for 1..N milestones) */}
+      <div className="relative z-10 space-y-12 sm:space-y-16">
+        {/* Continuous Unbroken Fiber-Optic Conduit Spine from First to Last Milestone */}
+        <div className="absolute left-[107px] sm:left-[123px] top-[26px] bottom-[36px] w-[2px] pointer-events-none hidden sm:block z-0">
+          {/* Base continuous glowing conduit line with subtle emerald aura */}
+          <div className="w-full h-full bg-gradient-to-b from-emerald-400/50 via-teal-400/30 to-emerald-400/10 rounded-full" />
+          <div className="absolute inset-0 w-full h-full bg-emerald-400/20 blur-[2px]" />
+
+          {/* Continuous cascading laser energy pulses traveling down the career journey */}
+          <motion.div
+            animate={{ y: ["-10%", "105%"] }}
+            transition={{
+              duration: 4.5,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+            className="absolute top-0 left-[-2px] w-[6px] h-40 bg-gradient-to-b from-transparent via-emerald-300 to-transparent blur-[1px] rounded-full"
+          />
+          <motion.div
+            animate={{ y: ["-10%", "105%"] }}
+            transition={{
+              duration: 4.5,
+              repeat: Infinity,
+              ease: "linear",
+              delay: 2.25,
+            }}
+            className="absolute top-0 left-[-2px] w-[6px] h-40 bg-gradient-to-b from-transparent via-teal-300 to-transparent blur-[1px] rounded-full"
+          />
+        </div>
+
+        {experienceData.map((exp, idx) => {
+          const num = String(idx + 1).padStart(2, "0");
+          const isLatest = idx === 0;
+
+          return (
+            <AnimatedContent
+              key={exp.id}
+              distance={35}
+              direction="vertical"
+              duration={0.85}
+              ease="power3.out"
+              threshold={0.12}
+            >
+              <div
+                className={`group relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start p-6 sm:p-8 -mx-4 sm:-mx-8 rounded-3xl transition-all duration-500 hover:bg-neutral-900/40 hover:backdrop-blur-xs border border-transparent hover:border-white/[0.05] hover:shadow-[0_16px_48px_-12px_rgba(0,0,0,0.5)] ${
+                  idx !== 0 ? "mt-4 sm:mt-8" : ""
+                }`}
+              >
+                {/* Left Column: Number + Ethereal Glow + Luminous Node + Period + Organization */}
+                <div className="lg:col-span-4 space-y-4 relative z-10">
+                  <div className="flex items-center gap-3">
+                    {/* Fixed-width number container with diffuse radial halo */}
+                    <div className="w-20 sm:w-24 relative flex items-center justify-start shrink-0">
+                      <div className="absolute -inset-8 bg-radial from-emerald-500/15 via-teal-500/5 to-transparent blur-2xl rounded-full pointer-events-none group-hover:from-emerald-500/30 transition-all duration-700" />
+                      <span className="font-serif text-6xl sm:text-7xl md:text-8xl font-normal text-white/25 group-hover:text-white/80 leading-none select-none transition-all duration-500 tabular-nums">
+                        {num}
                       </span>
-                    ))}
+                    </div>
+
+                    {/* Luminous Timeline Beacon Node */}
+                    <div className="relative flex items-center justify-center shrink-0 w-8 h-8">
+                      {isLatest ? (
+                        <>
+                          <span className="absolute w-8 h-8 rounded-full bg-emerald-400/25 animate-ping [animation-duration:2.8s] pointer-events-none" />
+                          <span className="absolute w-6 h-6 rounded-full bg-emerald-400/30 blur-xs pointer-events-none" />
+                          <span className="relative w-3.5 h-3.5 rounded-full bg-emerald-400 shadow-[0_0_16px_#34d399] ring-4 ring-(--color-bg) group-hover:scale-130 group-hover:shadow-[0_0_24px_#34d399] transition-all duration-300" />
+                        </>
+                      ) : (
+                        <>
+                          <span className="absolute w-6 h-6 rounded-full bg-teal-400/20 blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                          <span className="relative w-3.5 h-3.5 rounded-full bg-neutral-800 border-2 border-emerald-400/60 shadow-[0_0_10px_rgba(52,211,153,0.3)] ring-4 ring-(--color-bg) group-hover:bg-emerald-400 group-hover:border-emerald-300 group-hover:scale-130 group-hover:shadow-[0_0_20px_#34d399] transition-all duration-300" />
+                        </>
+                      )}
+                    </div>
+
+                    {/* Connector Bridge */}
+                    <div className="hidden sm:block w-3 h-[1px] bg-gradient-to-r from-emerald-400/60 to-emerald-400/10 shrink-0" />
+
+                    {/* Period tag */}
+                    <span className="text-xs font-mono text-emerald-400/90 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 shadow-xs group-hover:border-emerald-400/40 transition-colors">
+                      {t(exp.period)}
+                    </span>
+                  </div>
+
+                  <div className="space-y-1.5 pt-2">
+                    <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-400/90 block font-medium">
+                      {exp.sector ? t(exp.sector) : "Organization"}
+                    </span>
+                    <div className="flex items-center gap-2 text-base sm:text-lg font-semibold text-(--color-fg) group-hover:text-white transition-colors">
+                      <Building2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <span>{t(exp.company)}</span>
+                    </div>
                   </div>
                 </div>
-              )}
-            </div>
-          </motion.div>
-        </AnimatePresence>
-      </SpotlightCard>
 
-      <div className="flex items-center justify-center gap-2 pt-1">
-        {experienceData.map((_, idx) => (
-          <button
-            key={idx}
-            onClick={() => setSelectedIndex(idx)}
-            className={`transition-all rounded-full cursor-pointer ${
-              selectedIndex === idx
-                ? "w-8 h-2 bg-(--color-fg)"
-                : "w-2 h-2 bg-(--color-border) hover:bg-(--color-muted)"
-            }`}
-            aria-label={`Go to milestone ${idx + 1}`}
-          />
-        ))}
+                {/* Right Column: Role Title + Narrative Impact + Key Achievements + Tech Stack */}
+                <div className="lg:col-span-8 space-y-6 relative z-10">
+                  <div className="space-y-2">
+                    <h3 className="font-display text-3xl sm:text-4xl md:text-5xl font-normal text-white leading-tight group-hover:text-emerald-300 transition-colors duration-500">
+                      {t(exp.role)}
+                    </h3>
+                  </div>
+
+                  <p className="text-sm sm:text-base md:text-lg leading-relaxed text-zinc-300 font-normal">
+                    {t(exp.desc)}
+                  </p>
+
+                  {/* Key Deliverables & Achievements Highlights */}
+                  {exp.highlights && exp.highlights.length > 0 && (
+                    <div className="space-y-2.5 pt-2">
+                      <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 block font-semibold">
+                        Key Deliverables & Engineering Scope
+                      </span>
+                      <ul className="space-y-2.5 text-sm text-zinc-300 font-normal">
+                        {exp.highlights.map((hlKey, hlIdx) => (
+                          <li key={hlIdx} className="flex items-start gap-3 group/item">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0 shadow-[0_0_8px_#34d399] group-hover/item:scale-135 transition-transform duration-200" />
+                            <span className="leading-relaxed group-hover/item:text-white transition-colors duration-200">
+                              {t(hlKey)}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Tech competency pills */}
+                  {exp.tech && exp.tech.length > 0 && (
+                    <div className="pt-2 space-y-2">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block">
+                        Core Technologies & Focus
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {exp.tech.map((tag) => (
+                          <span
+                            key={tag}
+                            className="text-xs font-mono px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.06] text-(--color-muted) hover:bg-emerald-500/10 hover:border-emerald-500/30 hover:text-emerald-300 hover:scale-[1.02] active:scale-100 transition-all duration-200 cursor-default"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </AnimatedContent>
+          );
+        })}
       </div>
-    </div>
+    </section>
   );
 };
+
+export default ExperienceSection;

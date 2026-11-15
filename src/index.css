@@ -1,46 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+@import "lenis/dist/lenis.css";
+
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "DM Mono", "Fira Code", monospace;
+  --color-fg: #ffffff;
+  --color-muted: #d4d4d8;
+  --color-subtle: #a1a1aa;
+  --color-bg: #080808;
+  --color-surface: #111111;
+  --color-surface-raised: #181818;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* theme tokens */
-:root[data-theme="light"] {
-  --color-bg: #fcfcfc;
-  --color-surface: #ffffff;
-  --color-surface-raised: #f4f4f5;
-  --color-fg: #0a0a0a;
-  --color-muted: #52525b;
-  --color-subtle: #a1a1aa;
-  --color-border: #e4e4e7;
-  --color-border-subtle: #f4f4f5;
-  --color-accent: #0a0a0a;
-  --color-accent-hover: #27272a;
-  --color-accent-soft: rgba(0, 0, 0, 0.05);
-  --color-accent-contrast: #ffffff;
-  --color-card-border: rgba(0, 0, 0, 0.08);
-}
-
+/* theme tokens: permanent dark mode */
+:root,
 :root[data-theme="dark"] {
   --color-bg: #080808;
   --color-surface: #111111;
   --color-surface-raised: #181818;
   --color-fg: #ffffff;
-  --color-muted: #a1a1aa;
-  --color-subtle: #616161;
-  --color-border: #222222;
-  --color-border-subtle: #181818;
+  --color-muted: #d4d4d8;
+  --color-subtle: #a1a1aa;
+  --color-border: #27272a;
+  --color-border-subtle: #1c1c20;
   --color-accent: #ffffff;
-  --color-accent-hover: #e0e0e0;
-  --color-accent-soft: rgba(255, 255, 255, 0.08);
+  --color-accent-hover: #ffffff;
+  --color-accent-soft: rgba(255, 255, 255, 0.12);
   --color-accent-contrast: #000000;
-  --color-card-border: rgba(255, 255, 255, 0.08);
-}
-
-:root {
-  color-scheme: light dark;
+  --color-card-border: rgba(255, 255, 255, 0.1);
+  color-scheme: dark;
 }
 
 html {
@@ -80,18 +73,20 @@ body.modal-open {
 }
 
 .text-display {
-  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 400;
   text-wrap: balance;
 }
 
 .text-headline {
-  font-size: clamp(1.6rem, 2.5vw, 2.25rem);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 400;
   text-wrap: balance;
 }
 

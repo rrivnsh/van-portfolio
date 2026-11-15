@@ -1,8 +1,10 @@
 export { ProjectDetailModal } from "./ProjectDetailModal";
 export { Loading } from "./Loading";
 export { Sidebar } from "./Sidebar";
+export { Navbar } from "./Navbar";
 export { Footer } from "./Footer";
 export { InteractiveBackground } from "./InteractiveBackground";
 export { SpotlightCard } from "./SpotlightCard";
 export { BottomNavbar } from "./BottomNavbar";
+export { BackToTop } from "./BackToTop";
 export * from "./TechIcons";

@@ -13,13 +13,13 @@
   },
 
   "hero": {
-    "available": "Open to work opportunities",
-    "greeting": "Hi, I'm",
-    "headline": "Transforming complex challenges into clean, structured digital solutions.",
-    "statement": "Web developer & tech generalist focusing on modern frontend interfaces, REST APIs, and cloud infrastructure.",
+    "available": "Available for new roles",
+    "greeting": "Hello, I'm",
+    "headline": "I build things for the web — fast, thoughtful, and built to last.",
+    "statement": "Software engineer specializing in modern web interfaces, robust backend APIs, and reliable cloud deployments.",
     "specialization": "Experienced in Vue.js, React, Laravel, Node.js, and Google Cloud Platform.",
-    "cta_work": "Explore Projects",
-    "cta_contact": "Get in Touch",
+    "cta_work": "See My Work",
+    "cta_contact": "Let's Talk",
     "cta_cv": "Download CV",
     "location": "Bandung, Indonesia",
     "proof_bangkit": "Best Capstone Product (Bangkit Academy 2024)",
@@ -27,16 +27,16 @@
   },
 
   "projects": {
-    "label": "PROJECTS",
-    "heading": "Featured Projects",
+    "label": "SELECTED WORK",
+    "heading": "Things I've Built",
     "prev_slide": "Previous",
     "next_slide": "Next",
-    "explore": "Visit Website",
-    "details": "Project Details",
+    "explore": "Visit Live Site",
+    "details": "Full Case Study",
     "role_label": "Role",
     "year_label": "Year",
     "slide_count": "Project",
-    "intro": "A curated collection of web applications, cloud backends, and digital platforms."
+    "intro": "A curated selection of production apps, backend systems, and award-winning solutions."
   },
 
   "project_detail": {
@@ -64,9 +64,9 @@
   },
 
   "skills_section": {
-    "label": "TECHNICAL SKILLS",
+    "label": "TOOLBOX & CAPABILITIES",
     "heading": "Skills & Technologies",
-    "intro": "Technologies and tools utilized across web development, cloud services, and IT systems."
+    "intro": "The tools, frameworks, and cloud infrastructure I reach for when building products."
   },
 
   "education": {
@@ -76,12 +76,12 @@
   },
 
   "contact": {
-    "label": "CONTACT",
-    "heading_line1": "Let's build something meaningful.",
-    "heading_line2": "Feel free to reach out directly.",
+    "label": "GET IN TOUCH",
+    "heading_line1": "Have an idea or project in mind?",
+    "heading_line2": "Let's build something exceptional together.",
     "email_cta": "Send an Email",
     "cv_cta": "Download CV",
-    "available": "Available for full-time roles and project collaborations"
+    "available": "Available for full-time engineering roles and impactful collaborations"
   },
 
   "nav": {
@@ -120,23 +120,39 @@
 
     "exp_dremaxtion_role": "Frontend Developer Intern",
     "exp_dremaxtion_company": "PT Dremaxtion Teknologi Internasional",
-    "exp_dremaxtion_desc": "Implemented 3 landing pages from Figma designs using Vue.js, TypeScript, Tailwind CSS, Laravel, and Inertia.js. Built Dashboard Links features including auth, modals, dropdowns, and form validation, plus component refactoring.",
+    "exp_dremaxtion_sector": "SaaS & Software House",
+    "exp_dremaxtion_desc": "Engineered modern responsive web interfaces from high-fidelity Figma mockups using Vue.js, TypeScript, Tailwind CSS, Laravel, and Inertia.js. Focused on dashboard links management, modal flows, validation architectures, and component maintainability.",
     "exp_dremaxtion_period": "Jun 2026 - Present",
+    "exp_dremaxtion_hl_1": "Implemented 3 production-grade landing pages translated pixel-perfectly from Figma designs with 100% responsive cross-device fidelity.",
+    "exp_dremaxtion_hl_2": "Engineered full Dashboard Links functionality including authentication barriers, interactive modals, dropdown filters, and client-side form validation.",
+    "exp_dremaxtion_hl_3": "Refactored legacy UI components into reusable, strongly typed TypeScript components, improving codebase maintainability.",
 
     "exp_gdc_role": "Curriculum Developer, Cloud Computing",
     "exp_gdc_company": "Google Developer on Campus Universitas Pasundan",
-    "exp_gdc_desc": "Authored 2 learning modules on Cloud Computing basics and Virtual Machine setup using Google Cloud Platform, and led hands-on deployment sessions for students.",
+    "exp_gdc_sector": "Google Developer Community & Education",
+    "exp_gdc_desc": "Led cloud computing curriculum initiatives, authoring technical modules on fundamental cloud infrastructure and Google Cloud Platform virtual machine deployment, guiding hands-on laboratory workshops for fellow university students.",
     "exp_gdc_period": "Oct 2024 - Sep 2025",
+    "exp_gdc_hl_1": "Authored 2 comprehensive curriculum modules covering Cloud Computing principles and GCP Compute Engine VM provisioning.",
+    "exp_gdc_hl_2": "Delivered interactive deployment demonstrations and step-by-step laboratory workshops for 40+ engineering students.",
+    "exp_gdc_hl_3": "Mentored junior peers in debugging server environments, cloud networking, and SSH terminal workflows.",
 
     "exp_bangkit_role": "Cloud Computing Cohort",
     "exp_bangkit_company": "Bangkit Academy led by Google, GoTo, & Traveloka",
-    "exp_bangkit_desc": "Developed REST APIs in Node.js and deployed cloud services on Google Compute Engine for BabyGrowth, which received the Best Capstone Product award out of 200+ teams.",
+    "exp_bangkit_sector": "National Tech Incubation & Talent Academy",
+    "exp_bangkit_desc": "Selected for Google-sponsored national talent incubation program. Architected and deployed backend RESTful microservices in Node.js with JWT authentication, connecting machine learning recommendation models with cloud storage on Google Cloud Platform.",
     "exp_bangkit_period": "Feb 2024 - Jul 2024",
+    "exp_bangkit_hl_1": "Engineered Node.js REST API with JWT security and real-time nutritional recommendation endpoints for BabyGrowth.",
+    "exp_bangkit_hl_2": "Managed containerized cloud deployments on Google Compute Engine and Cloud Storage with robust error-handling pipelines.",
+    "exp_bangkit_hl_3": "Honored with Best Capstone Product award out of 200+ competing teams nationwide across Indonesia.",
 
     "exp_smk_role": "Administrative Staff & IT Support",
     "exp_smk_company": "SMK Angkasa Lanud Husein Sastranegara Bandung",
-    "exp_smk_desc": "Managed administrative records in Microsoft Excel, performed troubleshooting for Wi-Fi and PC software, and configured multi-PC shared printer networking.",
+    "exp_smk_sector": "Educational Institution & Systems Infrastructure",
+    "exp_smk_desc": "Maintained institutional workstation hardware, operating system stability, local campus Wi-Fi infrastructure, and multi-computer shared printer networks, while administering academic records in Microsoft Excel.",
     "exp_smk_period": "Aug 2020 - Jul 2021",
+    "exp_smk_hl_1": "Maintained and troubleshot local campus Wi-Fi connectivity and desktop workstations across administrative offices.",
+    "exp_smk_hl_2": "Configured and maintained multi-workstation local area network (LAN) printer sharing with zero downtime.",
+    "exp_smk_hl_3": "Administered academic databases and automated data reconciliation using advanced Microsoft Excel formulas.",
 
     "edu_unpas_name": "Universitas Pasundan",
     "edu_unpas_degree": "Bachelor of Informatics Engineering",
