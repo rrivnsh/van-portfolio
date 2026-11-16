@@ -1,0 +1,23 @@
+# Muhamad Rivan Sahronie Portfolio
+
+> Personal portfolio and software engineering showcase of Muhamad Rivan Sahronie (Rivan), software engineer based in Bandung, Indonesia.
+
+## About
+Muhamad Rivan Sahronie is a software engineer specializing in modern web applications, frontend architectures, RESTful APIs, and Google Cloud Platform deployments. Graduate of Informatics Engineering from Universitas Pasundan and alumnus of Bangkit Academy (Google, GoTo, Traveloka).
+
+## Core Technologies
+- Frontend: React, Vue.js, TypeScript, Tailwind CSS, Inertia.js
+- Backend: Node.js, Laravel, Express.js, REST APIs, JWT Auth
+- Databases: PostgreSQL, MySQL
+- Cloud & Infrastructure: Google Cloud Platform (Compute Engine, Cloud Storage), Docker, Linux
+
+## Key Projects
+- [Tavio.id](https://tavio.id): Link-in-bio commerce platform for creators and digital businesses. Built with React.js, Laravel, and Inertia.js.
+- [BabyGrowth](https://github.com/rrivnsh/babygrowth-backend): Child growth monitoring and nutrition recommendation API on Google Cloud. Winner of Best Capstone Product out of 200+ teams across Indonesia.
+- [SixSafe.id](https://sixsafe.id): Cybersecurity awareness training portal built with Laravel.
+
+## Contact & Links
+- Website: https://rivan.me
+- Email: muhamadrivansahronie@gmail.com
+- GitHub: https://github.com/rrivnsh
+- LinkedIn: https://linkedin.com/in/muhamadrivansahronie

@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { useTheme } from "@/context";
 import {
   ArrowDownRight,
   Mail,
@@ -15,9 +14,7 @@ import {
 } from "lucide-react";
 import {
   FadeContent,
-  AnimatedContent,
   TrueFocus,
-  RotatingText,
   ScrollVelocity,
   SoftAurora,
   ScrollStack,
@@ -36,13 +33,12 @@ interface OverviewSectionProps {
 
 export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => {
   const { t, i18n } = useTranslation();
-  const { theme } = useTheme();
 
   const focusDomains = [
-    { title: "Frontend Architecture", tag: "Design & UX" },
-    { title: "Cloud & REST APIs", tag: "Scalable Backends" },
-    { title: "Modern Web Apps", tag: "Full-Stack" },
-    { title: "Reliable Systems", tag: "DevOps & Cloud" },
+    { title: t("hero.focus_frontend", "Frontend Development"), tag: "React & Vue" },
+    { title: t("hero.focus_backend", "Backend & REST APIs"), tag: "Node.js & Laravel" },
+    { title: t("hero.focus_fullstack", "Full-Stack Web Apps"), tag: "TypeScript" },
+    { title: t("hero.focus_cloud", "Cloud & Deployment"), tag: "GCP & Docker" },
   ];
 
   const [currentFocusIndex, setCurrentFocusIndex] = useState(0);
@@ -75,39 +71,45 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
     {
       id: 0,
       number: "01",
-      title: "Clarity & Simplicity",
+      title: t("overview.pillar1_title", "Clarity & Simplicity"),
       icon: <Code2 className="w-4 h-4 text-sky-400" />,
-      tagline: "Clear logic over clever tricks",
-      description:
-        "Writing straightforward, readable code that teammates can easily understand, maintain, and build upon without unnecessary abstraction or complexity.",
-      focus: "KISS · Readable Code · Maintainability",
+      tagline: t("overview.pillar1_tagline", "Clear logic over clever tricks"),
+      description: t(
+        "overview.pillar1_desc",
+        "Writing straightforward, readable code that teammates can easily understand, maintain, and build upon without unnecessary abstraction or complexity."
+      ),
+      focus: t("overview.pillar1_focus", "KISS · Readable Code · Maintainability"),
     },
     {
       id: 1,
       number: "02",
-      title: "Attentive Craft",
+      title: t("overview.pillar2_title", "Attentive Craft"),
       icon: <Zap className="w-4 h-4 text-emerald-400" />,
-      tagline: "Focusing on user details",
-      description:
-        "Caring about responsive layouts, comfortable loading states, and smooth interactions so the software feels dependable in real daily use.",
-      focus: "Responsiveness · Flow · Polished Details",
+      tagline: t("overview.pillar2_tagline", "Focusing on user details"),
+      description: t(
+        "overview.pillar2_desc",
+        "Caring about responsive layouts, comfortable loading states, and smooth interactions so the software feels dependable in real daily use."
+      ),
+      focus: t("overview.pillar2_focus", "Responsiveness · Flow · Polished Details"),
     },
     {
       id: 2,
       number: "03",
-      title: "Continuous Growth",
+      title: t("overview.pillar3_title", "Continuous Growth"),
       icon: <ShieldCheck className="w-4 h-4 text-amber-400" />,
-      tagline: "Always learning, open to feedback",
-      description:
-        "Treating engineering as an ongoing journey. Welcoming constructive code reviews, staying curious about new tools, and steadily improving project by project.",
-      focus: "Curiosity · Code Reviews · Steady Growth",
+      tagline: t("overview.pillar3_tagline", "Always learning, open to feedback"),
+      description: t(
+        "overview.pillar3_desc",
+        "Treating software engineering as a continuous craft. Welcoming constructive code reviews, staying curious about new tools, and steadily improving project by project."
+      ),
+      focus: t("overview.pillar3_focus", "Curiosity · Code Reviews · Steady Growth"),
     },
   ];
 
   return (
     <section id="hero" className="w-full space-y-20 sm:space-y-28 lg:space-y-36 scroll-mt-28 relative">
       {/* Full-width 100vw SoftAurora Celestial Ribbon Canvas (Borderless, Edge-to-Edge) */}
-      <div className="absolute left-1/2 -translate-x-1/2 w-screen pointer-events-none z-0 -top-24 h-[840px] overflow-hidden select-none">
+      <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-24 h-[840px] overflow-hidden select-none">
         <SoftAurora
           speed={0.45}
           scale={1.5}
@@ -125,12 +127,14 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
         {/* Soft edge masks & seamless bottom fade to pure background */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-(--color-bg)" />
         <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-(--color-bg) to-transparent" />
+        <div className="absolute inset-y-0 left-0 w-28 sm:w-60 bg-gradient-to-r from-(--color-bg) to-transparent pointer-events-none z-10" />
+        <div className="absolute inset-y-0 right-0 w-28 sm:w-60 bg-gradient-to-l from-(--color-bg) to-transparent pointer-events-none z-10" />
       </div>
 
       {/* Hero Header Area */}
       <div className="min-h-[75vh] flex flex-col justify-between pt-6 sm:pt-10 md:pt-12 relative z-10">
         {/* Top Badges */}
-        <FadeContent effect="slide" duration={0.6} trigger="mount" delay={0.05}>
+        <FadeContent effect="fade" duration={0.6} trigger="mount" delay={0.05}>
           <div className="flex flex-wrap items-center gap-3 text-xs">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-(--color-surface-raised)/80 backdrop-blur-xs text-(--color-fg) font-medium shadow-xs">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
@@ -153,7 +157,7 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
         <div className="py-10 sm:py-14 md:py-16">
           <FadeContent effect="focus" duration={0.8} trigger="mount" delay={0.15}>
             <TrueFocus
-              sentence="Engineering Digital Products Built to Last."
+              sentence={t("hero.headline", "Building Clean, Dependable Web Applications.")}
               manualMode={true}
               focusStyle="brackets"
               borderColor="var(--color-fg)"
@@ -178,7 +182,7 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 </span>
                 <span className="font-mono text-[11px] uppercase tracking-wider text-emerald-400 font-medium">
-                  Engineering Specialization
+                  {t("hero.focus_stack_badge", "Focus & Stack")}
                 </span>
               </div>
               <span className="font-mono text-[10px] text-(--color-muted) tracking-wider uppercase">
@@ -207,25 +211,33 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
             {/* Structured Stack Matrix Chips */}
             <div className="space-y-2 pt-1">
               <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-(--color-muted)">
-                <span>Core Architecture</span>
-                <span className="text-emerald-400/80">Production Ready</span>
+                <span>{t("hero.core_stack", "Core Stack")}</span>
+                <span className="text-emerald-400/80">{t("hero.web_cloud", "Web & Cloud")}</span>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div className="px-3.5 py-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-all space-y-0.5 group">
-                  <span className="text-[10px] font-mono text-(--color-muted) block uppercase tracking-wider">Client / UI</span>
+                  <span className="text-[10px] font-mono text-(--color-muted) block uppercase tracking-wider">
+                    {t("hero.stack_client", "Client / UI")}
+                  </span>
                   <span className="text-xs font-mono font-medium text-white block">Vue · React · TS</span>
                 </div>
                 <div className="px-3.5 py-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-all space-y-0.5 group">
-                  <span className="text-[10px] font-mono text-(--color-muted) block uppercase tracking-wider">Backend / API</span>
+                  <span className="text-[10px] font-mono text-(--color-muted) block uppercase tracking-wider">
+                    {t("hero.stack_backend", "Backend / API")}
+                  </span>
                   <span className="text-xs font-mono font-medium text-white block">Node · Laravel · REST</span>
                 </div>
                 <div className="px-3.5 py-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-all space-y-0.5 group">
-                  <span className="text-[10px] font-mono text-(--color-muted) block uppercase tracking-wider">Data & Cloud</span>
+                  <span className="text-[10px] font-mono text-(--color-muted) block uppercase tracking-wider">
+                    {t("hero.stack_data", "Data & Cloud")}
+                  </span>
                   <span className="text-xs font-mono font-medium text-white block">PostgreSQL · GCP</span>
                 </div>
                 <div className="px-3.5 py-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-all space-y-0.5 group">
-                  <span className="text-[10px] font-mono text-(--color-muted) block uppercase tracking-wider">Styling & Engine</span>
+                  <span className="text-[10px] font-mono text-(--color-muted) block uppercase tracking-wider">
+                    {t("hero.stack_styling", "Styling & Engine")}
+                  </span>
                   <span className="text-xs font-mono font-medium text-white block">Tailwind · Inertia</span>
                 </div>
               </div>
@@ -235,7 +247,7 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
             <div className="pt-2 flex items-center justify-between text-xs font-mono text-(--color-muted)">
               <span className="flex items-center gap-1.5">
                 <GraduationCap className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Informatics · Univ. Pasundan</span>
+                <span>{t("hero.informatics_unpas", "Informatics · Univ. Pasundan")}</span>
               </span>
               <span className="text-[11px] text-amber-400 font-medium">Bangkit '24</span>
             </div>
@@ -247,34 +259,34 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-sky-400 font-medium inline-flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
-                  Software Engineer & Architecture
+                  {t("hero.title_badge", "Web Developer & Software Engineer")}
                 </span>
                 <span className="text-xs font-mono text-emerald-400/90 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
-                  Full-Stack Focus
+                  {t("hero.fullstack_badge", "Full-Stack Focus")}
                 </span>
               </div>
 
               <p className="text-base sm:text-lg md:text-xl font-normal text-zinc-200 leading-relaxed">
                 {t(
                   "hero.statement",
-                  "Software engineer specializing in modern web interfaces, robust backend APIs, and reliable cloud deployments. Transforming complex challenges into structured, elegant solutions."
+                  "Web developer based in Bandung. I build interfaces with React and Vue, develop REST APIs with Node.js and Laravel, and deploy web applications to cloud platforms."
                 )}
               </p>
 
               <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-(--color-muted) pt-1">
                 <span className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.06] text-white/90">
-                  Clean Architecture
+                  React & Vue.js
                 </span>
                 <span className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.06] text-white/90">
-                  Sub-Second Latency
+                  Node.js & Laravel
                 </span>
                 <span className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.06] text-white/90">
-                  GCP Cloud Native
+                  REST APIs & Cloud
                 </span>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-4 mt-auto">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-4 mt-auto w-full sm:w-auto">
               <StarBorder
                 as="button"
                 onClick={() => handleNavigate("work")}
@@ -288,7 +300,7 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
                 clickPulse={true}
                 backgroundColor="#ffffff"
                 textColor="#000000"
-                className="font-semibold text-sm px-6 py-3.5 shadow-md hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200"
+                className="w-full sm:w-auto justify-center font-semibold text-sm px-6 py-3.5 shadow-md active:scale-[0.98] transition-all duration-200"
               >
                 <span>{t("hero.cta_work", "See My Work")}</span>
                 <ArrowDownRight className="w-4 h-4 text-black" aria-hidden="true" />
@@ -308,7 +320,7 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
                 backgroundColor="rgba(255, 255, 255, 0.05)"
                 borderColor="rgba(255, 255, 255, 0.12)"
                 textColor="#ffffff"
-                className="font-semibold text-sm px-5 py-3.5 backdrop-blur-md hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200"
+                className="w-full sm:w-auto justify-center font-semibold text-sm px-5 py-3.5 backdrop-blur-md active:scale-[0.98] transition-all duration-200"
               >
                 <Mail className="w-4 h-4 text-emerald-400" aria-hidden="true" />
                 <span>{t("hero.cta_contact", "Let's Talk")}</span>
@@ -329,7 +341,7 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
                 backgroundColor="transparent"
                 borderColor="rgba(255, 255, 255, 0.06)"
                 textColor="#9ca3af"
-                className="font-mono text-xs font-semibold tracking-wider px-4 py-3.5 hover:text-white transition-colors duration-200"
+                className="w-full sm:w-auto justify-center font-mono text-xs font-semibold tracking-wider px-4 py-3.5 hover:text-white transition-colors duration-200"
               >
                 <FileDown className="w-4 h-4 text-emerald-400" aria-hidden="true" />
                 <span>{t("hero.cta_cv", "Download CV")} ({i18n.language.toUpperCase()})</span>
@@ -342,7 +354,7 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
       {/* Engineering Mindset (Low-profile, Grounded & Authentic) with ScrollStack & ReflectiveCard */}
       <div className="pt-16 sm:pt-20 space-y-10 sm:space-y-12 relative">
         {/* Full-width 100vw MagicRings Breathing Orbital Canvas - Spans Header and all ScrollStack Cards */}
-        <div className="absolute left-1/2 -translate-x-1/2 w-screen pointer-events-none z-0 -top-20 -bottom-24 h-[calc(100%+180px)] overflow-hidden select-none">
+        <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-20 -bottom-24 h-[calc(100%+180px)] overflow-hidden select-none">
           <MagicRings
             color="#38bdf8"
             colorTwo="#10b981"
@@ -364,21 +376,26 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
             clickBurst={true}
             theme="dark"
           />
-          {/* Soft edge masks */}
-          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-(--color-bg) to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-(--color-bg) to-transparent" />
+          {/* Soft edge masks (Vertical & Horizontal) */}
+          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-(--color-bg) to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-(--color-bg) to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-y-0 left-0 w-28 sm:w-60 bg-gradient-to-r from-(--color-bg) to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-y-0 right-0 w-28 sm:w-60 bg-gradient-to-l from-(--color-bg) to-transparent pointer-events-none z-10" />
         </div>
 
         <div className="max-w-2xl space-y-3 relative z-10">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 uppercase tracking-widest font-semibold">
             <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Working Approach</span>
+            <span>{t("overview.approach_label", "Working Approach")}</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-5xl md:text-5xl font-normal tracking-tight text-white leading-[1.12]">
-            Keep it clear, build what works, and keep learning along the way.
+            {t("overview.approach_heading", "Keep it clear, build what works, and keep learning along the way.")}
           </h2>
           <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
-            A practical, grounded approach to software engineering — focused on writing maintainable code and solving real user needs without unnecessary complexity.
+            {t(
+              "overview.approach_desc",
+              "A practical, grounded approach to software engineering — focused on writing maintainable code and solving real user needs without unnecessary complexity."
+            )}
           </p>
         </div>
 
@@ -402,8 +419,8 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
             >
               <ReflectiveCard
                 width="100%"
-                height="380px"
-                radius={28}
+                height="auto"
+                radius={24}
                 theme="dark"
                 metalness={0.65}
                 roughness={0.32}
@@ -414,36 +431,36 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
                 tiltStrength={0}
                 className="w-full min-h-[360px] sm:min-h-[380px]"
               >
-                <div className="flex flex-col justify-between h-full min-h-[330px] sm:min-h-[340px] p-2 sm:p-3 space-y-6">
+                <div className="flex flex-col justify-between h-full min-h-[330px] sm:min-h-[340px] p-4 sm:p-6 space-y-5 sm:space-y-6">
                   {/* Top Bar: Icon, Tagline, Number */}
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="p-3 rounded-2xl bg-white/[0.06] border border-white/[0.08]">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-white/[0.06] border border-white/[0.08] shrink-0">
                         {pillar.icon}
                       </div>
-                      <span className="text-xs font-mono text-emerald-400 font-medium px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+                      <span className="text-[10px] sm:text-xs font-mono text-emerald-400 font-medium px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 truncate max-w-[190px] sm:max-w-none">
                         {pillar.tagline}
                       </span>
                     </div>
-                    <span className="font-serif text-4xl sm:text-5xl font-normal text-white/35 tabular-nums select-none">
+                    <span className="font-serif text-3xl sm:text-5xl font-normal text-white/35 tabular-nums select-none shrink-0 pl-2">
                       {pillar.number}
                     </span>
                   </div>
 
                   {/* Body Content */}
-                  <div className="space-y-3 py-2">
+                  <div className="space-y-2.5 py-1">
                     <h3 className="font-serif text-2xl sm:text-4xl text-white tracking-tight">
                       {pillar.title}
                     </h3>
-                    <p className="text-base sm:text-lg text-(--color-muted) leading-relaxed font-light max-w-3xl">
+                    <p className="text-sm sm:text-lg text-(--color-muted) leading-relaxed font-light max-w-3xl">
                       {pillar.description}
                     </p>
                   </div>
 
                   {/* Footer: Focus tag */}
-                  <div className="pt-4 flex items-center justify-between border-t border-white/[0.08] text-xs font-mono text-(--color-muted)">
-                    <span className="uppercase tracking-wider text-[11px]">Core Architectural Value</span>
-                    <span className="text-white font-medium px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.06]">{pillar.focus}</span>
+                  <div className="pt-3 sm:pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-t border-white/[0.08] text-xs font-mono text-(--color-muted)">
+                    <span className="uppercase tracking-wider text-[10px] sm:text-[11px]">{t("overview.core_focus", "Core Focus")}</span>
+                    <span className="text-white font-medium text-[10px] sm:text-xs px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/[0.04] border border-white/[0.06] max-w-full truncate">{pillar.focus}</span>
                   </div>
                 </div>
               </ReflectiveCard>
@@ -456,10 +473,10 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
       <div className="py-6 overflow-hidden">
         <ScrollVelocity
           texts={[
-            "FRONTEND ARCHITECTURE",
-            "ROBUST CLOUD APIS",
-            "PERFORMANCE & FLOW",
-            "END-TO-END RELIABILITY",
+            t(
+              "overview.marquee",
+              "FRONTEND DEVELOPMENT · BACKEND & REST APIS · CLOUD DEPLOYMENTS · RESPONSIVE WEB APPS"
+            ),
           ]}
           velocity={35}
           className="font-mono text-xs sm:text-sm tracking-[0.3em] text-(--color-muted) uppercase px-8"

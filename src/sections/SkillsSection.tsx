@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { skillsData } from "@/config";
 import { useTranslation } from "react-i18next";
 import {
   Code2,
@@ -9,16 +8,14 @@ import {
   Cpu,
   Sparkles,
   Layers,
-  ArrowUpRight,
   CheckCircle2,
 } from "lucide-react";
 import { TechIcon } from "@/components";
-import { LogoLoop, FadeContent, AnimatedContent, MagicRings } from "@/components/bits";
+import { LogoLoop, FadeContent } from "@/components/bits";
 import {
   SiReact,
   SiVuedotjs,
   SiTypescript,
-  SiJavascript,
   SiTailwindcss,
   SiLaravel,
   SiNodedotjs,
@@ -37,20 +34,20 @@ export const SkillsSection = () => {
   const [activeCategory, setActiveCategory] = useState<number | "all">("all");
 
   const techLogos = [
-    { node: <SiReact />, title: "React", hoverColor: "#61dafb" },
-    { node: <SiVuedotjs />, title: "Vue.js", hoverColor: "#42b883" },
-    { node: <SiTypescript />, title: "TypeScript", hoverColor: "#3178c6" },
-    { node: <SiTailwindcss />, title: "Tailwind CSS", hoverColor: "#38bdf8" },
-    { node: <SiLaravel />, title: "Laravel", hoverColor: "#ff2d20" },
-    { node: <SiNodedotjs />, title: "Node.js", hoverColor: "#339933" },
-    { node: <SiExpress />, title: "Express.js", hoverColor: "#93c5fd" },
-    { node: <SiMysql />, title: "MySQL", hoverColor: "#4479a1" },
-    { node: <SiPostgresql />, title: "PostgreSQL", hoverColor: "#336791" },
-    { node: <SiDocker />, title: "Docker", hoverColor: "#2496ed" },
-    { node: <SiGooglecloud />, title: "Google Cloud", hoverColor: "#4285f4" },
-    { node: <SiGit />, title: "Git", hoverColor: "#f05032" },
-    { node: <SiLinux />, title: "Linux", hoverColor: "#facc15" },
-    { node: <SiFigma />, title: "Figma", hoverColor: "#f24e1e" },
+    { node: <SiReact aria-hidden="true" />, title: "React", hoverColor: "#61dafb" },
+    { node: <SiVuedotjs aria-hidden="true" />, title: "Vue.js", hoverColor: "#42b883" },
+    { node: <SiTypescript aria-hidden="true" />, title: "TypeScript", hoverColor: "#3178c6" },
+    { node: <SiTailwindcss aria-hidden="true" />, title: "Tailwind CSS", hoverColor: "#38bdf8" },
+    { node: <SiLaravel aria-hidden="true" />, title: "Laravel", hoverColor: "#ff2d20" },
+    { node: <SiNodedotjs aria-hidden="true" />, title: "Node.js", hoverColor: "#339933" },
+    { node: <SiExpress aria-hidden="true" />, title: "Express.js", hoverColor: "#93c5fd" },
+    { node: <SiMysql aria-hidden="true" />, title: "MySQL", hoverColor: "#4479a1" },
+    { node: <SiPostgresql aria-hidden="true" />, title: "PostgreSQL", hoverColor: "#336791" },
+    { node: <SiDocker aria-hidden="true" />, title: "Docker", hoverColor: "#2496ed" },
+    { node: <SiGooglecloud aria-hidden="true" />, title: "Google Cloud", hoverColor: "#4285f4" },
+    { node: <SiGit aria-hidden="true" />, title: "Git", hoverColor: "#f05032" },
+    { node: <SiLinux aria-hidden="true" />, title: "Linux", hoverColor: "#facc15" },
+    { node: <SiFigma aria-hidden="true" />, title: "Figma", hoverColor: "#f24e1e" },
   ];
 
   const domainPillars = [
@@ -59,10 +56,10 @@ export const SkillsSection = () => {
       number: "01",
       key: "skills.build",
       title: "Frontend Engineering",
-      headline: "Fluid Interfaces & Design Systems",
+      headline: "Responsive Interfaces & Clean Components",
       description:
-        "Building accessible, sub-second web applications with Vue, React, and TypeScript. Translating complex Figma designs into responsive component architectures.",
-      focus: "State Management · Component Modularity · Design Tokens",
+        "Building responsive web applications using Vue, React, and TypeScript. Translating Figma designs into clean, accessible, and maintainable UI components.",
+      focus: "State Management · Reusable Components · Responsive Layouts",
       icon: <Code2 className="w-5 h-5 text-sky-400" />,
       skills: [
         "Vue.js",
@@ -80,10 +77,10 @@ export const SkillsSection = () => {
       number: "02",
       key: "skills.data_apis",
       title: "Backend & APIs",
-      headline: "Robust REST Services & Data Flow",
+      headline: "REST Services & Database Management",
       description:
-        "Designing high-throughput backend APIs with Node.js and Laravel. Implementing JWT authentication pipelines, request validation, and relational database schemas.",
-      focus: "Auth Pipelines · Concurrency · API Contracts",
+        "Developing RESTful APIs with Node.js, Express, and Laravel. Handling authentication with JWT, input validation, and structured database queries with MySQL and PostgreSQL.",
+      focus: "JWT Auth · API Validation · Relational DBs",
       icon: <Server className="w-5 h-5 text-emerald-400" />,
       skills: [
         "Node.js",
@@ -100,10 +97,10 @@ export const SkillsSection = () => {
       number: "03",
       key: "skills.cloud_devops",
       title: "Cloud & Infrastructure",
-      headline: "Cloud Deployments & Virtual Environments",
+      headline: "Cloud Hosting & Container Deployments",
       description:
-        "Architecting containerized cloud workloads on Google Cloud Platform. Managing Virtual Machines, Google Compute Engine instances, and automated deployment pipelines.",
-      focus: "Microservices · Cloud Storage · VM Provisioning",
+        "Deploying and managing web applications on Google Cloud Platform and Docker. Setting up virtual machines, cloud storage buckets, and Linux server environments.",
+      focus: "Compute Engine · Cloud Storage · Docker Containers",
       icon: <Cloud className="w-5 h-5 text-indigo-400" />,
       skills: [
         "Google Cloud Platform",
@@ -119,10 +116,10 @@ export const SkillsSection = () => {
       number: "04",
       key: "skills.tools_support",
       title: "IT Operations & Tooling",
-      headline: "Systems Reliability & Workflow",
+      headline: "Developer Tooling & System Support",
       description:
-        "Diagnosing hardware and network systems, automating spreadsheets, and maintaining institutional IT infrastructure alongside collaborative Figma workflows.",
-      focus: "Network LAN Config · Hardware Diagnostics · Automation",
+        "Working daily with Git, Postman, and Vite for modern development workflows. Experienced with LAN network setup, hardware troubleshooting, and office automation.",
+      focus: "Git Workflows · Postman APIs · Network & Hardware",
       icon: <Wrench className="w-5 h-5 text-amber-400" />,
       skills: [
         "Figma",
@@ -144,35 +141,12 @@ export const SkillsSection = () => {
 
   return (
     <section id="capabilities" className="w-full space-y-12 sm:space-y-16 scroll-mt-28 relative">
-      {/* Full-width 100vw MagicRings Orbital Reactor Canvas - Spans Entire Skills Section Seamlessly */}
-      <div className="absolute left-1/2 -translate-x-1/2 w-screen pointer-events-none z-0 -top-28 -bottom-28 h-[calc(100%+220px)] overflow-hidden select-none">
-        <MagicRings
-          color="#10b981"
-          colorTwo="#38bdf8"
-          ringCount={7}
-          motion="pulse"
-          speed={0.8}
-          lineThickness={2.4}
-          glow={1.1}
-          baseRadius={0.32}
-          radiusStep={0.11}
-          expansion={0.1}
-          taper={1.4}
-          rotation={-15}
-          spin={0.04}
-          tilt={24}
-          dispersion={0.2}
-          grain={0.02}
-          opacity={0.65}
-          followMouse={true}
-          mouseInfluence={0.16}
-          hoverScale={1.14}
-          clickBurst={true}
-          theme="dark"
-        />
-        {/* Soft edge masks */}
-        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-(--color-bg) to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-(--color-bg) to-transparent" />
+      {/* Full-width 100vw Seamless Ambient Accent Atmosphere (Zero Clipping, Zero Cutoffs) */}
+      <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-24 -bottom-28 overflow-hidden select-none" aria-hidden="true">
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full bg-emerald-500/6 blur-[140px] pointer-events-none" />
+        <div className="absolute top-2/3 left-1/3 w-[600px] h-[350px] rounded-full bg-sky-500/5 blur-[150px] pointer-events-none" />
+        <div className="absolute inset-y-0 left-0 w-32 sm:w-72 bg-gradient-to-r from-(--color-bg) to-transparent pointer-events-none z-10" />
+        <div className="absolute inset-y-0 right-0 w-32 sm:w-72 bg-gradient-to-l from-(--color-bg) to-transparent pointer-events-none z-10" />
       </div>
 
       {/* Header */}
@@ -191,7 +165,7 @@ export const SkillsSection = () => {
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-(--color-surface-raised) text-xs font-mono text-zinc-300">
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
             <span>
-              <strong className="text-white">{totalSkillsCount}</strong> Technologies · 4 Architectural Pillars
+              {t("skills_section.badge", "{{count}} Technologies · 4 Focus Areas", { count: totalSkillsCount })}
             </span>
           </div>
         </div>
@@ -199,15 +173,15 @@ export const SkillsSection = () => {
 
       {/* Infinite LogoLoop marquee bar - Frameless & Floating Directly on Background */}
       <FadeContent effect="fade" duration={0.7} trigger="mount" delay={0.15}>
-        <div className="py-3 sm:py-4 relative">
+        <div className="py-5 sm:py-6 relative">
           <LogoLoop
             logos={techLogos}
             speed={48}
             direction="left"
-            logoHeight={42}
-            gap={64}
+            logoHeight={52}
+            gap={68}
             hoverSpeed={0}
-            scaleOnHover={true}
+            scaleOnHover={false}
             muted={0.45}
             fadeOut
             ariaLabel="Technologies marquee"
@@ -226,7 +200,7 @@ export const SkillsSection = () => {
           }`}
         >
           <Layers className="w-3.5 h-3.5" />
-          <span>All Disciplines</span>
+          <span>{t("skills_section.all_disciplines", "All Disciplines")}</span>
           <span className="opacity-60 text-[10px]">({totalSkillsCount})</span>
         </button>
 
@@ -254,15 +228,13 @@ export const SkillsSection = () => {
         }`}
       >
         {displayedPillars.map((pillar) => (
-          <AnimatedContent
+          <FadeContent
             key={pillar.id}
-            distance={40}
-            direction="vertical"
-            duration={0.8}
-            ease="power3.out"
-            threshold={0.15}
+            effect="fade"
+            duration={0.6}
+            trigger="mount"
           >
-            <div className="h-full rounded-3xl bg-(--color-surface)/40 hover:bg-(--color-surface-raised)/50 backdrop-blur-md p-8 sm:p-10 space-y-7 transition-all shadow-xs flex flex-col justify-between">
+            <div className="h-full rounded-3xl bg-(--color-surface)/40 hover:bg-(--color-surface-raised)/50 backdrop-blur-md p-6 sm:p-10 space-y-6 sm:space-y-7 transition-all shadow-xs flex flex-col justify-between">
               {/* Top Deck: Number + Icon + Domain Title */}
               <div className="space-y-4">
                 <div className="flex items-center justify-between pb-3">
@@ -272,7 +244,7 @@ export const SkillsSection = () => {
                     </div>
                     <div>
                       <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 block font-semibold">
-                        Discipline {pillar.number}
+                        {t("skills_section.domain_label", "Domain")} {pillar.number}
                       </span>
                       <h3 className="font-display text-2xl sm:text-3xl font-normal text-white">
                         {t(pillar.key, pillar.title)}
@@ -288,10 +260,10 @@ export const SkillsSection = () => {
                 {/* Subheading & Editorial Narrative */}
                 <div className="space-y-2">
                   <h4 className="text-sm sm:text-base font-semibold text-white">
-                    {pillar.headline}
+                    {t(`skills_section.pillar${pillar.id}_headline`, pillar.headline)}
                   </h4>
                   <p className="text-sm text-zinc-300 leading-relaxed font-normal">
-                    {pillar.description}
+                    {t(`skills_section.pillar${pillar.id}_desc`, pillar.description)}
                   </p>
                 </div>
               </div>
@@ -300,7 +272,7 @@ export const SkillsSection = () => {
               <div className="space-y-4 pt-2">
                 <div className="space-y-1.5">
                   <span className="text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block">
-                    Technologies & Frameworks
+                    {t("skills_section.tech_header", "Technologies & Frameworks")}
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {pillar.skills.map((skill) => (
@@ -316,18 +288,18 @@ export const SkillsSection = () => {
                 </div>
 
                 {/* Focus Bar */}
-                <div className="pt-3 flex items-center justify-between text-xs font-mono text-(--color-muted)">
-                  <span className="inline-flex items-center gap-1.5 text-emerald-500 font-medium">
+                <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs font-mono text-(--color-muted)">
+                  <span className="inline-flex items-center gap-1.5 text-emerald-500 font-medium shrink-0">
                     <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                    <span>Verified Competency</span>
+                    <span>{t("skills_section.focus_label", "Focus & Capability")}</span>
                   </span>
-                  <span className="truncate max-w-[240px] text-right font-light">
-                    {pillar.focus}
+                  <span className="font-light text-left sm:text-right text-zinc-300">
+                    {t(`skills_section.pillar${pillar.id}_focus`, pillar.focus)}
                   </span>
                 </div>
               </div>
             </div>
-          </AnimatedContent>
+          </FadeContent>
         ))}
       </div>
     </section>

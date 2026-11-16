@@ -49,14 +49,33 @@ export const useSectionNavigation = () => {
     lenis.scrollTo(0, { immediate: true });
 
     // Connect Lenis to GSAP ScrollTrigger & track scroll direction
-    lenis.on("scroll", (e: { direction: number }) => {
+    let idleTimer: ReturnType<typeof setTimeout>;
+
+    lenis.on("scroll", (e: { direction: number; velocity: number }) => {
       ScrollTrigger.update();
-      if (e.direction === 1) {
-        setScrollDirection("down");
-      } else if (e.direction === -1) {
+      clearTimeout(idleTimer);
+      if (e.direction === -1 || e.velocity < -0.1) {
         setScrollDirection("up");
+        idleTimer = setTimeout(() => {
+          setScrollDirection("down");
+        }, 1200);
+      } else if (e.direction === 1 || e.velocity > 0.1) {
+        setScrollDirection("down");
       }
     });
+
+    const handleWheel = (e: WheelEvent) => {
+      clearTimeout(idleTimer);
+      if (e.deltaY < -2) {
+        setScrollDirection("up");
+        idleTimer = setTimeout(() => {
+          setScrollDirection("down");
+        }, 1200);
+      } else if (e.deltaY > 2) {
+        setScrollDirection("down");
+      }
+    };
+    window.addEventListener("wheel", handleWheel, { passive: true });
 
     const updateTicker = (time: number) => {
       lenis.raf(time * 1000);
@@ -71,6 +90,8 @@ export const useSectionNavigation = () => {
     window.addEventListener("beforeunload", handleBeforeUnload);
 
     return () => {
+      clearTimeout(idleTimer);
+      window.removeEventListener("wheel", handleWheel);
       window.removeEventListener("beforeunload", handleBeforeUnload);
       gsap.ticker.remove(updateTicker);
       lenis.destroy();

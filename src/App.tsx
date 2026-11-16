@@ -1,4 +1,5 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   OverviewSection,
   ProjectsSection,
@@ -10,15 +11,28 @@ import {
 import { Navbar, Footer, Loading, InteractiveBackground, BackToTop } from "@/components";
 import { AnimatePresence } from "motion/react";
 import { useSectionNavigation } from "@/hooks/useSectionNavigation";
-import { GlowCursor, Galaxy } from "@/components/bits";
+import { GlowCursor } from "@/components/bits";
 import { useTheme } from "@/context";
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
+  const [hasMouse, setHasMouse] = useState(false);
   const { theme } = useTheme();
+
+  useEffect(() => {
+    // Only enable WebGL cursor trail on devices with fine pointer (desktop mouse)
+    const media = window.matchMedia("(pointer: fine)");
+    setHasMouse(media.matches);
+    const handler = (e: MediaQueryListEvent) => setHasMouse(e.matches);
+    media.addEventListener("change", handler);
+    return () => media.removeEventListener("change", handler);
+  }, []);
 
   const handleLoadingComplete = useCallback(() => {
     setIsLoading(false);
+    setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 150);
   }, []);
 
   const {
@@ -29,21 +43,23 @@ function App() {
 
   return (
     <div className="min-h-screen bg-(--color-bg) text-(--color-fg) flex flex-col relative selection:bg-(--color-fg) selection:text-(--color-bg) overflow-x-clip">
-      {/* WebGL Glow Cursor Background Trail */}
-      <GlowCursor
-        color={theme === "dark" ? "#a78bfa" : "#6366f1"}
-        secondaryColor={theme === "dark" ? "#6366f1" : "#8b5cf6"}
-        intensity={theme === "dark" ? 0.9 : 0.7}
-        trailWidth={2.5}
-        linger={1.2}
-        glow={0.8}
-        hotspot={0.6}
-        followSpeed={0.65}
-        clickBurst
-        theme={theme === "dark" ? "dark" : "light"}
-        quality="medium"
-        className="fixed inset-0 pointer-events-none z-0"
-      />
+      {/* WebGL Glow Cursor Background Trail (Desktop only with fine pointer) */}
+      {hasMouse && (
+        <GlowCursor
+          color={theme === "dark" ? "#a78bfa" : "#6366f1"}
+          secondaryColor={theme === "dark" ? "#6366f1" : "#8b5cf6"}
+          intensity={theme === "dark" ? 0.9 : 0.7}
+          trailWidth={2.5}
+          linger={1.2}
+          glow={0.8}
+          hotspot={0.6}
+          followSpeed={0.65}
+          clickBurst
+          theme={theme === "dark" ? "dark" : "light"}
+          quality="medium"
+          className="fixed inset-0 pointer-events-none z-0"
+        />
+      )}
 
       {/* Initial Loading Screen */}
       <AnimatePresence>
@@ -65,36 +81,11 @@ function App() {
       <div className="flex-1 flex flex-col justify-between relative z-10 w-full">
         <main className="w-full max-w-7xl mx-auto px-6 sm:px-10 md:px-14 lg:px-16 pt-24 sm:pt-28 pb-16 sm:pb-24 space-y-24 sm:space-y-36 lg:space-y-44">
           <OverviewSection onNavigateSection={handleNavigateSection} />
-          <ProjectsSection />
+          <ProjectsSection scrollDirection={scrollDirection} />
           <ExperienceSection />
           <SkillsSection />
-
-          {/* Continuous Cosmic Galaxy Atmosphere: Education through Contact */}
-          <div className="relative">
-            <div className="absolute left-1/2 -translate-x-1/2 w-screen pointer-events-none z-0 -top-32 -bottom-36 overflow-hidden select-none">
-              <Galaxy
-                density={1}
-                glowIntensity={0.35}
-                flareIntensity={1}
-                starSpeed={0.4}
-                mouseRepulsion={true}
-                clickWarp={true}
-                starColors={["#10b981", "#38bdf8", "#818cf8", "#c084fc"]}
-                transparent={true}
-                intro={false}
-                opacity={0.8}
-                direction={scrollDirection === "up" ? "backward" : "forward"}
-              />
-              {/* Soft edge masks */}
-              <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-(--color-bg) to-transparent pointer-events-none" />
-              <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-(--color-bg) to-transparent pointer-events-none" />
-            </div>
-
-            <div className="space-y-24 sm:space-y-36 lg:space-y-44 relative z-10">
-              <EducationSection hideBackground />
-              <ContactSection hideBackground />
-            </div>
-          </div>
+          <EducationSection />
+          <ContactSection />
         </main>
 
         <Footer />

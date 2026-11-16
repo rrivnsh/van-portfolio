@@ -1,50 +1,96 @@
 {
   "overview": {
     "welcome": "Welcome",
-    "intro": "Informatics graduate with experience in modern web development, REST APIs, and cloud deployments.",
-    "projects_desc": "Selected systems and applications",
-    "journey_desc": "Work experience and professional background",
-    "skills_desc": "Technical skills and tools",
-    "foundations_desc": "Academic education",
+    "intro": "Informatics graduate with practical experience in frontend development, REST APIs, and web application deployments.",
+    "projects_desc": "Selected projects and web systems",
+    "journey_desc": "Work experience and career timeline",
+    "skills_desc": "Technologies and tools used daily",
+    "foundations_desc": "Academic degree and education",
     "nav_projects": "Projects",
     "nav_journey": "Experience",
     "nav_skills": "Skills",
-    "nav_foundations": "Education"
+    "nav_foundations": "Education",
+
+    "approach_label": "Working Approach",
+    "approach_heading": "Clean code, practical solutions, and continuous learning.",
+    "approach_desc": "A grounded and dependable approach to software engineering — focused on writing maintainable code, responsive user interfaces, and learning steadily from code reviews and team feedback.",
+    "core_focus": "Core Focus",
+    "marquee": "FRONTEND DEVELOPMENT · BACKEND & REST APIS · CLOUD DEPLOYMENTS · RESPONSIVE WEB APPS",
+
+    "pillar1_title": "Clear & Maintainable Code",
+    "pillar1_tagline": "Simple logic teammates can build upon",
+    "pillar1_desc": "Writing clean, readable code so teammates can easily understand, maintain, and extend features without unnecessary abstraction.",
+    "pillar1_focus": "Clean Code · Readability · Maintainability",
+
+    "pillar2_title": "Interface Attention",
+    "pillar2_tagline": "Caring about how users interact",
+    "pillar2_desc": "Paying attention to responsive layouts, clean loading states, and sensible interactions so applications feel dependable across devices.",
+    "pillar2_focus": "Responsive Layouts · Performance · Accessibility",
+
+    "pillar3_title": "Steady Learning",
+    "pillar3_tagline": "Open to feedback and new standards",
+    "pillar3_desc": "Treating engineering as a continuous craft. Welcoming constructive code reviews, adopting industry conventions, and refining skills project by project.",
+    "pillar3_focus": "Code Reviews · Web Standards · Team Collaboration"
   },
 
   "hero": {
-    "available": "Available for new roles",
+    "available": "Available for roles & web projects",
     "greeting": "Hello, I'm",
-    "headline": "I build things for the web — fast, thoughtful, and built to last.",
-    "statement": "Software engineer specializing in modern web interfaces, robust backend APIs, and reliable cloud deployments.",
-    "specialization": "Experienced in Vue.js, React, Laravel, Node.js, and Google Cloud Platform.",
-    "cta_work": "See My Work",
-    "cta_contact": "Let's Talk",
+    "headline": "Building Clean, Dependable Web Applications.",
+    "statement": "Software engineer based in Bandung. I build web interfaces with React and Vue, develop REST APIs with Node.js and Laravel, and manage cloud deployments.",
+    "specialization": "Core technologies: React, Vue, TypeScript, Node.js, Laravel, and Google Cloud.",
+    "cta_work": "View Projects",
+    "cta_contact": "Get in Touch",
     "cta_cv": "Download CV",
     "location": "Bandung, Indonesia",
-    "proof_bangkit": "Best Capstone Product (Bangkit Academy 2024)",
-    "proof_focus": "Frontend, Cloud Backend, & IT Support"
+    "proof_bangkit": "Best Capstone Product · Bangkit Academy 2024",
+    "proof_focus": "Frontend & Backend Web Development",
+
+    "focus_frontend": "Frontend Development",
+    "focus_backend": "Backend & REST APIs",
+    "focus_fullstack": "Full-Stack Web Development",
+    "focus_cloud": "Cloud & Deployment",
+
+    "focus_stack_badge": "Focus & Stack",
+    "core_stack": "Core Stack",
+    "web_cloud": "Web & Cloud",
+    "stack_client": "Frontend / UI",
+    "stack_backend": "Backend / API",
+    "stack_data": "Database & Cloud",
+    "stack_styling": "Styling & Tools",
+    "informatics_unpas": "Informatics · Univ. Pasundan",
+    "title_badge": "Web Developer & Software Engineer",
+    "fullstack_badge": "Full-Stack Development"
   },
 
   "projects": {
-    "label": "SELECTED WORK",
-    "heading": "Things I've Built",
+    "label": "SELECTED PROJECTS",
+    "heading": "Featured Projects",
     "prev_slide": "Previous",
     "next_slide": "Next",
     "explore": "Visit Live Site",
-    "details": "Full Case Study",
+    "details": "Details & Documentation",
     "role_label": "Role",
     "year_label": "Year",
     "slide_count": "Project",
-    "intro": "A curated selection of production apps, backend systems, and award-winning solutions."
+    "intro": "A selection of production and real-world web applications built with React, Vue, Laravel, Node.js, and cloud services.",
+    "core_tech": "Core Technologies",
+    "stage1_tag": "01 · Production E-Commerce Platform",
+    "stage2_tag": "02 · National Capstone Winner (Bangkit '24)",
+    "stage3_tag": "03 · Cybersecurity Training Portal",
+    "best_capstone": "Best Capstone Product · Bangkit '24",
+    "top_distinction": "Top Distinction (200+ Teams)",
+    "full_case_study": "Details & Documentation",
+    "more_label": "MORE SELECTED WORK",
+    "more_heading": "Management Systems & Progressive Web Apps"
   },
 
   "project_detail": {
-    "overview": "Overview",
-    "contribution": "Key Contributions",
-    "technologies": "Technologies",
+    "overview": "Project Overview",
+    "contribution": "Role & Contributions",
+    "technologies": "Technologies & Frameworks",
     "context": "Background",
-    "outcome": "Results",
+    "outcome": "Implementation & Results",
     "live": "Visit Live Site",
     "repository": "GitHub Repository",
     "close": "Close",
@@ -54,34 +100,139 @@
     "reset": "Reset",
     "close_zoom": "Close zoom",
     "role_label": "Role",
-    "next_project": "Next Project"
+    "next_project": "Next Project",
+    "live_button": "Visit Live Product",
+    "source_button": "View Source",
+    "metrics_title": "Technical Summary",
+    "modal_tag": "Technical Overview & Documentation",
+    "role_prefix": "Role",
+    "status_production": "Production",
+    "technologies_title": "Core Technologies"
   },
 
   "journey": {
     "label": "EXPERIENCE",
     "heading": "Work Experience",
-    "intro": "Professional track record in web engineering, cloud curriculum development, and IT operations."
+    "intro": "Professional experience across frontend development, cloud computing mentoring, and IT support.",
+    "milestones": "Milestones",
+    "milestones_count": "{{count}} Milestones",
+    "deliverables_heading": "Scope & Technical Responsibilities",
+    "technologies_heading": "Core Technologies & Focus"
+  },
+
+  "skills": {
+    "build": "Frontend Development",
+    "data_apis": "Backend & REST APIs",
+    "cloud_devops": "Cloud & Infrastructure",
+    "tools_support": "IT Operations & Tooling"
   },
 
   "skills_section": {
-    "label": "TOOLBOX & CAPABILITIES",
+    "label": "SKILLS & TOOLS",
     "heading": "Skills & Technologies",
-    "intro": "The tools, frameworks, and cloud infrastructure I reach for when building products."
+    "intro": "Technologies and tools I routinely use to develop, test, and deploy web applications.",
+    "badge": "{{count}} Technologies · 4 Focus Areas",
+    "all_disciplines": "All Disciplines",
+    "domain_label": "Domain",
+    "tech_header": "Technologies & Frameworks",
+    "focus_label": "Capability Focus",
+
+    "pillar1_headline": "Frontend Development & Responsive UI Components",
+    "pillar1_desc": "Building modern web interfaces with React, Vue, and TypeScript. Translating Figma designs into structured, responsive, and maintainable UI components.",
+    "pillar1_focus": "State Management · Reusable Components · Responsive Design",
+
+    "pillar2_headline": "Backend REST APIs & Database Management",
+    "pillar2_desc": "Developing RESTful APIs with Node.js (Express) and Laravel. Handling JWT authentication, request validation, and relational database operations with MySQL and PostgreSQL.",
+    "pillar2_focus": "REST APIs · JWT Authentication · MySQL & PostgreSQL",
+
+    "pillar3_headline": "Cloud Hosting & Container Deployments",
+    "pillar3_desc": "Deploying web applications on Google Cloud Platform (Compute Engine, Cloud Storage) and Docker containers. Configuring Linux servers for staging and production environments.",
+    "pillar3_focus": "GCP Compute Engine · Cloud Storage · Docker",
+
+    "pillar4_headline": "Developer Tooling & Technical Support",
+    "pillar4_desc": "Working daily with Git for version control, Postman for API testing, and Vite for asset bundling. Experienced with hardware troubleshooting and local network configuration.",
+    "pillar4_focus": "Git Workflows · Postman API Testing · Linux & Hardware"
   },
 
   "education": {
     "label": "EDUCATION",
-    "heading": "Education & Achievements",
-    "intro": "Academic background and technical development programs."
+    "heading": "Education & Background",
+    "intro": "Formal academic background and professional tech development programs.",
+    "badge": "Academic Background",
+    "institution_label": "University / Institution",
+    "degree_badge": "Bachelor's Graduate (2021 — 2025)",
+    "program_label": "Undergraduate Degree Program",
+    "summary": "Undergraduate coursework in Informatics (Computer Science) focused on software engineering, web development, relational databases, data structures & algorithms, and computer networks.",
+    "highlights_heading": "Academic Highlights & Activities",
+    "hl1_title": "Best Capstone Product - Bangkit Academy 2024",
+    "hl1_desc": "Selected for the Google-led Bangkit Academy Cloud Computing track and collaborated in a team that was awarded Best Capstone Product among hundreds of university teams in Indonesia.",
+    "hl2_title": "Curriculum Developer - Google Developer on Campus",
+    "hl2_desc": "Served as Cloud Computing curriculum developer at GDGoC Universitas Pasundan, preparing introductory GCP modules and guiding hands-on lab sessions for fellow students.",
+    "hl3_title": "Practical Web Projects",
+    "hl3_desc": "Applied academic concepts directly to real web applications, including Tavio.id (e-commerce frontend), BabyGrowth (cloud backend), and SixSafe.id (training portal).",
+    "disciplines_heading": "Core Academic Disciplines",
+    "disciplines": {
+      "software_engineering": "Software Engineering",
+      "distributed_systems": "Distributed Systems",
+      "cloud_infrastructure": "Cloud Infrastructure",
+      "relational_databases": "Relational Databases",
+      "algorithms_data_structures": "Algorithms & Data Structures",
+      "computer_networks": "Computer Networks"
+    }
   },
 
   "contact": {
-    "label": "GET IN TOUCH",
-    "heading_line1": "Have an idea or project in mind?",
-    "heading_line2": "Let's build something exceptional together.",
-    "email_cta": "Send an Email",
+    "label": "CONTACT",
+    "heading_line1": "Let's Connect",
+    "heading_line2": "Open for full-time software engineering roles, web development projects, and technical discussions.",
+    "response_badge": "Quick Response within 24 Hours",
+    "email_cta": "Send Email",
     "cv_cta": "Download CV",
-    "available": "Available for full-time engineering roles and impactful collaborations"
+    "available": "Available for full-time software engineering roles and web projects",
+
+    "step1_title": "01 · Select Inquiry Topic",
+    "step1_subtitle": "Interactive Message Generator",
+    "step2_title": "02 · Message Preview",
+    "step2_subtitle": "Direct mailto draft ready to send",
+
+    "intent_fulltime_label": "Full-Time Role Opportunity",
+    "intent_fulltime_subject": "Software Engineering Opportunity Inquiry",
+    "intent_fulltime_body": "Hi Rivan, I came across your portfolio and would like to discuss an engineering role with our team.",
+
+    "intent_project_label": "Web Development Project",
+    "intent_project_subject": "Project Inquiry: Web Development",
+    "intent_project_body": "Hi Rivan, we are looking for a developer to help build a responsive web application for our project.",
+
+    "intent_chat_label": "General Chat & Networking",
+    "intent_chat_subject": "Hello Rivan - Connecting from your portfolio",
+    "intent_chat_body": "Hi Rivan, wanted to connect regarding your recent software engineering and web development work.",
+
+    "launch_mail": "Launch Mail Client",
+    "copy_email": "Copy Address",
+    "copied": "Copied to Clipboard",
+    "direct_email": "Direct Contact Email",
+    "response_guarantee": "Guaranteed response within 24 hours",
+    "base_location": "Base Location",
+    "local_time": "Local Time",
+    "status_available": "Available for full-time roles & projects",
+    "professional_profiles": "Professional Profiles"
+  },
+
+  "footer": {
+    "stay_in_touch": "Stay In Touch",
+    "heading": "Let's Build Something Dependable Together.",
+    "subheading": "Based in Bandung, Indonesia. Open for full-time software engineering roles, web development projects, and technical discussions.",
+    "direct_contact": "Direct Contact",
+    "reach_out": "Send Email",
+    "sitemap": "Sitemap",
+    "sections": "Sections",
+    "profiles": "Profiles",
+    "resources": "Resources",
+    "github_repos": "GitHub Repositories",
+    "location_tz": "Bandung, Indonesia (WIB)",
+    "capstone_badge": "Best Capstone · Bangkit '24",
+    "built_with": "Built with React, TypeScript & Tailwind CSS.",
+    "local_time": "Local Time"
   },
 
   "nav": {
@@ -94,73 +245,73 @@
   },
 
   "sidebar": {
-    "subtitle": "Web & Cloud Developer"
+    "subtitle": "Web Developer"
   },
 
   "data": {
-    "tavio_desc": "Link-in-bio commerce platform for creators and digital businesses.",
-    "tavio_full_desc": "Built the frontend of Tavio.id v1 using React.js, Laravel, and Inertia.js, currently live in production. Implemented product link management, store features, and contributed to requirements for v2.",
-    "tavio_contribution": "Developed the complete v1 user interface, integrated frontend with backend APIs, and assisted in planning the v2 architecture.",
+    "tavio_desc": "Link-in-bio e-commerce platform for creators and digital businesses.",
+    "tavio_full_desc": "Tavio.id is a link-in-bio commerce platform enabling creators and small businesses to manage digital and physical product storefronts. On this project, I was responsible for engineering the v1 web interface using React.js, Laravel, and Inertia.js, which is currently live in production.",
+    "tavio_contribution": "Built responsive storefront and product management screens, integrated client components with Laravel backend APIs, and assisted in preparing technical requirements for subsequent versions.",
 
-    "sixsafe_desc": "Cybersecurity awareness training platform.",
-    "sixsafe_full_desc": "Implemented the landing page, admin dashboard, and trainee portal using Laravel Blade templates. Provided user experience feedback during feature testing.",
-    "sixsafe_contribution": "Built responsive layouts for landing and dashboard pages, ensuring smooth navigation across cybersecurity training modules.",
+    "sixsafe_desc": "Training and awareness platform for organizational cybersecurity education.",
+    "sixsafe_full_desc": "SixSafe.id is an online learning portal designed to improve security awareness among employees. I developed the responsive web interface, including interactive landing pages, module viewers, quiz assessments, and participant dashboards using Laravel Blade.",
+    "sixsafe_contribution": "Implemented responsive UI layouts for training modules, interactive quiz evaluations, and participant progress dashboards.",
 
-    "babygrowth_desc": "Child growth monitoring application developed during Bangkit Academy 2024.",
-    "babygrowth_full_desc": "Developed a Node.js REST API with JWT authentication for food recommendation features, and deployed backend services to Google Compute Engine and Cloud Storage. Awarded Best Capstone Product among 200+ teams.",
-    "babygrowth_contribution": "Created backend API endpoints, configured authentication, and handled cloud deployment on Google Cloud Platform.",
+    "babygrowth_desc": "Child nutritional tracking application for stunting prevention (Bangkit Academy 2024).",
+    "babygrowth_full_desc": "BabyGrowth is a child nutritional tracking application created as a capstone project during Bangkit Academy 2024. Working as the backend engineer in the team, I developed REST APIs using Node.js and Express, integrated JWT authentication, and deployed services to Google Compute Engine. The project received the Best Capstone Product award among 200+ teams nationwide.",
+    "babygrowth_contribution": "Designed and built REST API endpoints for nutritional tracking and dietary recommendations, configured JWT authentication, and managed backend deployment on Google Cloud Platform.",
 
-    "apotek_desc": "Digital management system for pharmacy inventory and sales.",
-    "apotek_full_desc": "Served as project lead coordinating team progress and building responsive user interfaces for inventory tracking and transaction records.",
-    "apotek_contribution": "Led project coordination and implemented frontend interfaces for stock management and sales reporting.",
+    "apotek_desc": "Pharmacy management system for inventory control and sales records.",
+    "apotek_full_desc": "An internal web application designed to help pharmacy staff manage medicine inventory, record daily point-of-sale transactions, and generate sales summaries. Focused on a fast, intuitive interface for front-desk operation.",
+    "apotek_contribution": "Coordinated the student project team, designed user-friendly input forms for inventory management, and ensured smooth usability on pharmacy desktop and tablet screens.",
 
-    "ewastepas_desc": "Progressive Web App for electronic waste collection.",
-    "ewastepas_full_desc": "Responsive web app for scheduling electronic waste pickups, built with React and Tailwind CSS.",
-    "ewastepas_contribution": "Implemented user request forms and responsive pickup schedules.",
+    "ewastepas_desc": "Progressive Web App for electronic waste collection and public awareness.",
+    "ewastepas_full_desc": "EWastepas is a Progressive Web App (PWA) facilitating e-waste collection across campus and local communities. Users can request scheduled pickups for electronic waste and find nearby drop-off points.",
+    "ewastepas_contribution": "Developed the responsive PWA interface using React and Tailwind CSS, implementing pickup request forms and input validation.",
 
     "exp_dremaxtion_role": "Frontend Developer Intern",
     "exp_dremaxtion_company": "PT Dremaxtion Teknologi Internasional",
-    "exp_dremaxtion_sector": "SaaS & Software House",
-    "exp_dremaxtion_desc": "Engineered modern responsive web interfaces from high-fidelity Figma mockups using Vue.js, TypeScript, Tailwind CSS, Laravel, and Inertia.js. Focused on dashboard links management, modal flows, validation architectures, and component maintainability.",
+    "exp_dremaxtion_sector": "Software House & SaaS",
+    "exp_dremaxtion_desc": "Engineered responsive web interfaces from Figma designs using Vue.js, TypeScript, Tailwind CSS, Laravel, and Inertia.js. Worked on dashboard links management, modal interaction flows, and component maintainability.",
     "exp_dremaxtion_period": "Jun 2026 - Present",
-    "exp_dremaxtion_hl_1": "Implemented 3 production-grade landing pages translated pixel-perfectly from Figma designs with 100% responsive cross-device fidelity.",
-    "exp_dremaxtion_hl_2": "Engineered full Dashboard Links functionality including authentication barriers, interactive modals, dropdown filters, and client-side form validation.",
-    "exp_dremaxtion_hl_3": "Refactored legacy UI components into reusable, strongly typed TypeScript components, improving codebase maintainability.",
+    "exp_dremaxtion_hl_1": "Implemented 3 production landing pages from Figma mockups with responsive cross-device fidelity.",
+    "exp_dremaxtion_hl_2": "Built Dashboard Links features including authentication barriers, interactive modals, and client-side form validation.",
+    "exp_dremaxtion_hl_3": "Refactored legacy UI components into reusable, strongly typed TypeScript components for easier maintenance.",
 
     "exp_gdc_role": "Curriculum Developer, Cloud Computing",
     "exp_gdc_company": "Google Developer on Campus Universitas Pasundan",
-    "exp_gdc_sector": "Google Developer Community & Education",
-    "exp_gdc_desc": "Led cloud computing curriculum initiatives, authoring technical modules on fundamental cloud infrastructure and Google Cloud Platform virtual machine deployment, guiding hands-on laboratory workshops for fellow university students.",
+    "exp_gdc_sector": "Developer Community & Education",
+    "exp_gdc_desc": "Authored foundational cloud computing modules and virtual machine provisioning tutorials on Google Cloud Platform, and facilitated hands-on workshops for students.",
     "exp_gdc_period": "Oct 2024 - Sep 2025",
-    "exp_gdc_hl_1": "Authored 2 comprehensive curriculum modules covering Cloud Computing principles and GCP Compute Engine VM provisioning.",
-    "exp_gdc_hl_2": "Delivered interactive deployment demonstrations and step-by-step laboratory workshops for 40+ engineering students.",
-    "exp_gdc_hl_3": "Mentored junior peers in debugging server environments, cloud networking, and SSH terminal workflows.",
+    "exp_gdc_hl_1": "Authored 2 practical learning modules on Cloud Computing fundamentals and VM provisioning with GCP Compute Engine.",
+    "exp_gdc_hl_2": "Facilitated step-by-step hands-on laboratory sessions for 40+ undergraduate students.",
+    "exp_gdc_hl_3": "Assisted students in configuring server environments, cloud networking, and SSH terminal access.",
 
     "exp_bangkit_role": "Cloud Computing Cohort",
     "exp_bangkit_company": "Bangkit Academy led by Google, GoTo, & Traveloka",
-    "exp_bangkit_sector": "National Tech Incubation & Talent Academy",
-    "exp_bangkit_desc": "Selected for Google-sponsored national talent incubation program. Architected and deployed backend RESTful microservices in Node.js with JWT authentication, connecting machine learning recommendation models with cloud storage on Google Cloud Platform.",
+    "exp_bangkit_sector": "Tech Talent Incubator",
+    "exp_bangkit_desc": "Completed Google's technical curriculum in Cloud Computing. Developed Node.js REST APIs with JWT authentication for BabyGrowth and deployed backend services to Google Cloud Platform.",
     "exp_bangkit_period": "Feb 2024 - Jul 2024",
-    "exp_bangkit_hl_1": "Engineered Node.js REST API with JWT security and real-time nutritional recommendation endpoints for BabyGrowth.",
-    "exp_bangkit_hl_2": "Managed containerized cloud deployments on Google Compute Engine and Cloud Storage with robust error-handling pipelines.",
-    "exp_bangkit_hl_3": "Honored with Best Capstone Product award out of 200+ competing teams nationwide across Indonesia.",
+    "exp_bangkit_hl_1": "Developed Node.js REST APIs with JWT authentication and nutrition recommendation endpoints for BabyGrowth.",
+    "exp_bangkit_hl_2": "Deployed and maintained backend services on Google Compute Engine and Cloud Storage.",
+    "exp_bangkit_hl_3": "Received the Best Capstone Product distinction together with the capstone team among 200+ teams in Indonesia.",
 
     "exp_smk_role": "Administrative Staff & IT Support",
     "exp_smk_company": "SMK Angkasa Lanud Husein Sastranegara Bandung",
-    "exp_smk_sector": "Educational Institution & Systems Infrastructure",
-    "exp_smk_desc": "Maintained institutional workstation hardware, operating system stability, local campus Wi-Fi infrastructure, and multi-computer shared printer networks, while administering academic records in Microsoft Excel.",
+    "exp_smk_sector": "Educational Institution",
+    "exp_smk_desc": "Maintained office computers, local Wi-Fi networks, and shared printers, while managing student administration data in Microsoft Excel.",
     "exp_smk_period": "Aug 2020 - Jul 2021",
-    "exp_smk_hl_1": "Maintained and troubleshot local campus Wi-Fi connectivity and desktop workstations across administrative offices.",
-    "exp_smk_hl_2": "Configured and maintained multi-workstation local area network (LAN) printer sharing with zero downtime.",
-    "exp_smk_hl_3": "Administered academic databases and automated data reconciliation using advanced Microsoft Excel formulas.",
+    "exp_smk_hl_1": "Maintained computer hardware and stable Wi-Fi connectivity across administrative office facilities.",
+    "exp_smk_hl_2": "Configured and maintained local area network (LAN) printer sharing across multiple workstations.",
+    "exp_smk_hl_3": "Organized and maintained student records and administrative recaps using advanced spreadsheet formulas.",
 
     "edu_unpas_name": "Universitas Pasundan",
-    "edu_unpas_degree": "Bachelor of Informatics Engineering",
+    "edu_unpas_degree": "Bachelor of Computer Science (Informatics)",
     "edu_unpas_period": "2021 - 2025",
 
-    "skills.build": "Frontend Engineering",
-    "skills.data_apis": "Backend & APIs",
+    "skills.build": "Frontend Development",
+    "skills.data_apis": "Backend & API",
     "skills.cloud_devops": "Cloud & Infrastructure",
-    "skills.tools_support": "IT Operations & Support"
+    "skills.tools_support": "IT Operations & Tooling"
   }
 }

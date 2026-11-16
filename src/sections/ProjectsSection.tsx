@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Github,
@@ -7,10 +7,19 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { projectsData, type ProjectData } from "@/config";
-import { ProjectDetailModal } from "@/components/ProjectDetailModal";
-import { AnimatedContent, FadeContent, StarBorder, LaserFlow } from "@/components/bits";
+import { FadeContent, StarBorder, LaserFlow } from "@/components/bits";
 
-export const ProjectsSection = () => {
+const ProjectDetailModal = lazy(() =>
+  import("@/components/ProjectDetailModal").then((m) => ({
+    default: m.ProjectDetailModal,
+  }))
+);
+
+export interface ProjectsSectionProps {
+  scrollDirection?: "down" | "up";
+}
+
+export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionProps) => {
   const { t } = useTranslation();
   const [activeModalProject, setActiveModalProject] = useState<ProjectData | null>(null);
 
@@ -36,14 +45,14 @@ export const ProjectsSection = () => {
               <span>{t("projects.label", "SELECTED WORK")}</span>
             </div>
             <h2 className="font-serif text-4xl sm:text-6xl md:text-7xl font-normal text-white tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
-              {t("projects.heading", "Featured Systems & Products")}
+              {t("projects.heading", "Featured Projects")}
             </h2>
           </div>
 
           <p className="max-w-md text-sm sm:text-base text-zinc-300 leading-relaxed font-normal drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
             {t(
               "projects.intro",
-              "A curated collection of production web applications, scalable cloud backends, and award-winning solutions."
+              "A selection of web applications and projects built with React, Vue, Laravel, and cloud services."
             )}
           </p>
         </div>
@@ -54,7 +63,7 @@ export const ProjectsSection = () => {
           ========================================================================= */}
       <div className="relative">
         {/* Full-width LaserFlow Illuminator on Tavio */}
-        <div className="absolute left-1/2 -translate-x-1/2 w-screen pointer-events-none z-0 -top-24 -bottom-28 overflow-hidden select-none">
+        <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-24 -bottom-28 overflow-hidden select-none">
           <LaserFlow
             surfaceRef={tavioCardRef}
             color="#38bdf8"
@@ -68,17 +77,21 @@ export const ProjectsSection = () => {
             streaks={1.5}
             dots={1}
             pulse={1.5}
-            speed={1.0}
+            speed={scrollDirection === "up" ? 2.5 : 1.0}
+            direction={scrollDirection === "up" ? "backward" : "forward"}
+            scrollDirection={scrollDirection}
             intro={true}
             theme="dark"
             mouseInteraction={true}
           />
           {/* Seamless gradient edge transitions */}
-          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-(--color-bg) to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-(--color-bg) to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-y-0 left-0 w-44 sm:w-96 bg-gradient-to-r from-(--color-bg) via-(--color-bg)/60 to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-y-0 right-0 w-44 sm:w-96 bg-gradient-to-l from-(--color-bg) via-(--color-bg)/60 to-transparent pointer-events-none z-10" />
         </div>
 
-        <AnimatedContent distance={50} direction="vertical" duration={0.8} ease="power3.out" threshold={0.1}>
+        <FadeContent effect="fade" duration={0.6} trigger="mount">
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
             {/* Visual Media */}
             <div
@@ -89,7 +102,8 @@ export const ProjectsSection = () => {
               <img
                 src={tavio.image}
                 alt={tavio.title}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
+                decoding="async"
+                className="w-full h-full object-cover transition-opacity duration-300"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
               <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs font-mono text-white/90">
@@ -106,13 +120,13 @@ export const ProjectsSection = () => {
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-2">
                 <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-500 block">
-                  01 · Production E-Commerce Platform
+                  {t("projects.stage1_tag", "01 · Production E-Commerce Platform")}
                 </span>
                 <h3 className="font-serif text-4xl sm:text-5xl font-normal text-white leading-tight">
                   {tavio.title}
                 </h3>
                 <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
-                  <span>Role: <strong className="text-white">{tavio.role}</strong></span>
+                  <span>{t("projects.role_label", "Role")}: <strong className="text-white">{tavio.role}</strong></span>
                   <span>·</span>
                   <span>{tavio.year}</span>
                 </div>
@@ -128,13 +142,13 @@ export const ProjectsSection = () => {
 
               {/* Metrics chips */}
               {tavio.metrics && (
-                <div className="grid grid-cols-3 gap-2.5 pt-1">
+                <div className="grid grid-cols-3 gap-2 sm:gap-2.5 pt-1">
                   {tavio.metrics.map((m) => (
-                    <div key={m.label} className="p-3 rounded-2xl bg-(--color-surface-raised)/70 space-y-1">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block">
+                    <div key={m.label} className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-(--color-surface-raised)/70 space-y-0.5 sm:space-y-1">
+                      <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block truncate">
                         {m.label}
                       </span>
-                      <span className="font-mono text-xs sm:text-sm font-semibold text-(--color-fg) block">
+                      <span className="font-mono text-xs sm:text-sm font-semibold text-(--color-fg) block truncate">
                         {m.value}
                       </span>
                     </div>
@@ -144,7 +158,7 @@ export const ProjectsSection = () => {
 
               <div className="space-y-2 pt-1">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block">
-                  Core Technologies
+                  {t("projects.core_tech", "Core Technologies")}
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {tavio.tech.map((tech) => (
@@ -158,7 +172,7 @@ export const ProjectsSection = () => {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 w-full sm:w-auto">
                 {tavio.link && (
                   <StarBorder
                     as="a"
@@ -175,9 +189,9 @@ export const ProjectsSection = () => {
                     clickPulse={true}
                     backgroundColor="#ffffff"
                     textColor="#000000"
-                    className="font-semibold text-xs px-6 py-3 shadow-xs hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200"
+                    className="w-full sm:w-auto justify-center font-semibold text-xs px-6 py-3 shadow-xs active:scale-[0.98] transition-all duration-200"
                   >
-                    <span>Visit Live Platform</span>
+                    <span>{t("projects.explore", "Visit Live Site")}</span>
                     <ArrowUpRight className="w-4 h-4 text-black" />
                   </StarBorder>
                 )}
@@ -195,14 +209,14 @@ export const ProjectsSection = () => {
                   backgroundColor="rgba(255, 255, 255, 0.05)"
                   borderColor="rgba(255, 255, 255, 0.1)"
                   textColor="#ffffff"
-                  className="text-xs font-semibold px-5 py-3 backdrop-blur-md hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200"
+                  className="w-full sm:w-auto justify-center text-xs font-semibold px-5 py-3 backdrop-blur-md active:scale-[0.98] transition-all duration-200"
                 >
-                  Full Case Study
+                  {t("projects.full_case_study", "Full Case Study")}
                 </StarBorder>
               </div>
             </div>
           </div>
-        </AnimatedContent>
+        </FadeContent>
       </div>
 
       {/* =========================================================================
@@ -210,7 +224,7 @@ export const ProjectsSection = () => {
           ========================================================================= */}
       <div className="relative">
         {/* Full-width LaserFlow Illuminator on BabyGrowth */}
-        <div className="absolute left-1/2 -translate-x-1/2 w-screen pointer-events-none z-0 -top-36 -bottom-28 overflow-hidden select-none">
+        <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-36 -bottom-28 overflow-hidden select-none">
           <LaserFlow
             surfaceRef={babygrowthCardRef}
             color="#10b981"
@@ -224,32 +238,36 @@ export const ProjectsSection = () => {
             streaks={1.5}
             dots={1}
             pulse={1.5}
-            speed={1.0}
+            speed={scrollDirection === "up" ? 2.5 : 1.0}
+            direction={scrollDirection === "up" ? "backward" : "forward"}
+            scrollDirection={scrollDirection}
             intro={true}
             theme="dark"
             mouseInteraction={true}
           />
-          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-(--color-bg) to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-(--color-bg) to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-y-0 left-0 w-44 sm:w-96 bg-gradient-to-r from-(--color-bg) via-(--color-bg)/60 to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-y-0 right-0 w-44 sm:w-96 bg-gradient-to-l from-(--color-bg) via-(--color-bg)/60 to-transparent pointer-events-none z-10" />
         </div>
 
-        <AnimatedContent distance={50} direction="vertical" duration={0.8} ease="power3.out" threshold={0.1}>
+        <FadeContent effect="fade" duration={0.6} trigger="mount">
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
             {/* Narrative & Context */}
             <div className="lg:col-span-5 space-y-6 order-2 lg:order-1">
               <div className="space-y-2">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-500 text-xs font-mono font-medium">
                   <Award className="w-3.5 h-3.5" />
-                  <span>Best Capstone Product · Bangkit '24</span>
+                  <span>{t("projects.best_capstone", "Best Capstone Product · Bangkit '24")}</span>
                 </div>
                 <span className="text-[11px] font-mono uppercase tracking-widest text-indigo-400 block pt-1">
-                  02 · Cloud Backend & AI Recommendation
+                  {t("projects.stage2_tag", "02 · National Capstone Winner (Bangkit '24)")}
                 </span>
                 <h3 className="font-serif text-4xl sm:text-5xl font-normal text-white leading-tight">
                   {babygrowth.title}
                 </h3>
                 <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
-                  <span>Role: <strong className="text-white">{babygrowth.role}</strong></span>
+                  <span>{t("projects.role_label", "Role")}: <strong className="text-white">{babygrowth.role}</strong></span>
                   <span>·</span>
                   <span>{babygrowth.year}</span>
                 </div>
@@ -265,13 +283,13 @@ export const ProjectsSection = () => {
 
               {/* Metrics chips */}
               {babygrowth.metrics && (
-                <div className="grid grid-cols-3 gap-2.5 pt-1">
+                <div className="grid grid-cols-3 gap-2 sm:gap-2.5 pt-1">
                   {babygrowth.metrics.map((m) => (
-                    <div key={m.label} className="p-3 rounded-2xl bg-(--color-surface-raised)/70 space-y-1">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block">
+                    <div key={m.label} className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-(--color-surface-raised)/70 space-y-0.5 sm:space-y-1">
+                      <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block truncate">
                         {m.label}
                       </span>
-                      <span className="font-mono text-xs sm:text-sm font-semibold text-(--color-fg) block">
+                      <span className="font-mono text-xs sm:text-sm font-semibold text-(--color-fg) block truncate">
                         {m.value}
                       </span>
                     </div>
@@ -281,7 +299,7 @@ export const ProjectsSection = () => {
 
               <div className="space-y-2 pt-1">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block">
-                  Cloud & Backend Stack
+                  {t("projects.core_tech", "Core Technologies")}
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {babygrowth.tech.map((tech) => (
@@ -295,7 +313,7 @@ export const ProjectsSection = () => {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 w-full sm:w-auto">
                 {babygrowth.repo && (
                   <StarBorder
                     as="a"
@@ -312,10 +330,10 @@ export const ProjectsSection = () => {
                     clickPulse={true}
                     backgroundColor="#ffffff"
                     textColor="#000000"
-                    className="font-semibold text-xs px-6 py-3 shadow-xs hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200"
+                    className="w-full sm:w-auto justify-center font-semibold text-xs px-6 py-3 shadow-xs active:scale-[0.98] transition-all duration-200"
                   >
                     <Github className="w-4 h-4 text-black" />
-                    <span>View GitHub Repo</span>
+                    <span>{t("project_detail.source_button", "View Source")}</span>
                     <ArrowUpRight className="w-4 h-4 text-black" />
                   </StarBorder>
                 )}
@@ -333,9 +351,9 @@ export const ProjectsSection = () => {
                   backgroundColor="rgba(255, 255, 255, 0.05)"
                   borderColor="rgba(255, 255, 255, 0.1)"
                   textColor="#ffffff"
-                  className="text-xs font-semibold px-5 py-3 backdrop-blur-md hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200"
+                  className="w-full sm:w-auto justify-center text-xs font-semibold px-5 py-3 backdrop-blur-md active:scale-[0.98] transition-all duration-200"
                 >
-                  Architecture & Details
+                  {t("projects.full_case_study", "Full Case Study")}
                 </StarBorder>
               </div>
             </div>
@@ -349,7 +367,9 @@ export const ProjectsSection = () => {
               <img
                 src={babygrowth.image}
                 alt={babygrowth.title}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover transition-opacity duration-300"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
               <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs font-mono text-white/90">
@@ -357,12 +377,12 @@ export const ProjectsSection = () => {
                   {babygrowth.category}
                 </span>
                 <span className="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md">
-                  Top Distinction (200+ Teams)
+                  {t("projects.top_distinction", "Top Distinction (200+ Teams)")}
                 </span>
               </div>
             </div>
           </div>
-        </AnimatedContent>
+        </FadeContent>
       </div>
 
       {/* =========================================================================
@@ -370,7 +390,7 @@ export const ProjectsSection = () => {
           ========================================================================= */}
       <div className="relative">
         {/* Full-width LaserFlow Illuminator on SixSafe */}
-        <div className="absolute left-1/2 -translate-x-1/2 w-screen pointer-events-none z-0 -top-36 -bottom-28 overflow-hidden select-none">
+        <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-36 -bottom-28 overflow-hidden select-none">
           <LaserFlow
             surfaceRef={sixsafeCardRef}
             color="#6366f1"
@@ -384,16 +404,20 @@ export const ProjectsSection = () => {
             streaks={1.5}
             dots={1}
             pulse={1.5}
-            speed={1.0}
+            speed={scrollDirection === "up" ? 2.5 : 1.0}
+            direction={scrollDirection === "up" ? "backward" : "forward"}
+            scrollDirection={scrollDirection}
             intro={true}
             theme="dark"
             mouseInteraction={true}
           />
-          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-(--color-bg) to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-(--color-bg) to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-y-0 left-0 w-44 sm:w-96 bg-gradient-to-r from-(--color-bg) via-(--color-bg)/60 to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-y-0 right-0 w-44 sm:w-96 bg-gradient-to-l from-(--color-bg) via-(--color-bg)/60 to-transparent pointer-events-none z-10" />
         </div>
 
-        <AnimatedContent distance={50} direction="vertical" duration={0.8} ease="power3.out" threshold={0.1}>
+        <FadeContent effect="fade" duration={0.6} trigger="mount">
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
             {/* Visual Media */}
             <div
@@ -404,7 +428,9 @@ export const ProjectsSection = () => {
               <img
                 src={sixsafe.image}
                 alt={sixsafe.title}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover transition-opacity duration-300"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
               <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs font-mono text-white/90">
@@ -421,13 +447,13 @@ export const ProjectsSection = () => {
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-2">
                 <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-400 block">
-                  03 · Cybersecurity Training Portal
+                  {t("projects.stage3_tag", "03 · Cybersecurity Training Portal")}
                 </span>
                 <h3 className="font-serif text-4xl sm:text-5xl font-normal text-white leading-tight">
                   {sixsafe.title}
                 </h3>
                 <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
-                  <span>Role: <strong className="text-white">{sixsafe.role}</strong></span>
+                  <span>{t("projects.role_label", "Role")}: <strong className="text-white">{sixsafe.role}</strong></span>
                   <span>·</span>
                   <span>{sixsafe.year}</span>
                 </div>
@@ -443,13 +469,13 @@ export const ProjectsSection = () => {
 
               {/* Metrics chips */}
               {sixsafe.metrics && (
-                <div className="grid grid-cols-3 gap-2.5 pt-1">
+                <div className="grid grid-cols-3 gap-2 sm:gap-2.5 pt-1">
                   {sixsafe.metrics.map((m) => (
-                    <div key={m.label} className="p-3 rounded-2xl bg-(--color-surface-raised)/70 space-y-1">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block">
+                    <div key={m.label} className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-(--color-surface-raised)/70 space-y-0.5 sm:space-y-1">
+                      <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block truncate">
                         {m.label}
                       </span>
-                      <span className="font-mono text-xs sm:text-sm font-semibold text-(--color-fg) block">
+                      <span className="font-mono text-xs sm:text-sm font-semibold text-(--color-fg) block truncate">
                         {m.value}
                       </span>
                     </div>
@@ -459,7 +485,7 @@ export const ProjectsSection = () => {
 
               <div className="space-y-2 pt-1">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block">
-                  Core Technologies
+                  {t("projects.core_tech", "Core Technologies")}
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {sixsafe.tech.map((tech) => (
@@ -473,7 +499,7 @@ export const ProjectsSection = () => {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 w-full sm:w-auto">
                 {sixsafe.link && (
                   <StarBorder
                     as="a"
@@ -490,9 +516,9 @@ export const ProjectsSection = () => {
                     clickPulse={true}
                     backgroundColor="#ffffff"
                     textColor="#000000"
-                    className="font-semibold text-xs px-6 py-3 shadow-xs hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200"
+                    className="w-full sm:w-auto justify-center font-semibold text-xs px-6 py-3 shadow-xs active:scale-[0.98] transition-all duration-200"
                   >
-                    <span>Visit Live Portal</span>
+                    <span>{t("projects.explore", "Visit Live Site")}</span>
                     <ArrowUpRight className="w-4 h-4 text-black" />
                   </StarBorder>
                 )}
@@ -510,14 +536,14 @@ export const ProjectsSection = () => {
                   backgroundColor="rgba(255, 255, 255, 0.05)"
                   borderColor="rgba(255, 255, 255, 0.1)"
                   textColor="#ffffff"
-                  className="text-xs font-semibold px-5 py-3 backdrop-blur-md hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200"
+                  className="w-full sm:w-auto justify-center text-xs font-semibold px-5 py-3 backdrop-blur-md active:scale-[0.98] transition-all duration-200"
                 >
-                  Full Details
+                  {t("projects.full_case_study", "Full Case Study")}
                 </StarBorder>
               </div>
             </div>
           </div>
-        </AnimatedContent>
+        </FadeContent>
       </div>
 
 
@@ -528,16 +554,16 @@ export const ProjectsSection = () => {
       <div className="relative space-y-8">
         <div className="relative z-20 space-y-1.5">
           <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 block font-semibold">
-            More Selected Work
+            {t("projects.more_label", "MORE SELECTED WORK")}
           </span>
           <h3 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-white tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
-            Management Systems & Progressive Web Apps
+            {t("projects.more_heading", "Management Systems & Progressive Web Apps")}
           </h3>
         </div>
 
         <div className="relative">
           {/* Full-width LaserFlow Illuminator for More Selected Work Cards */}
-          <div className="absolute left-1/2 -translate-x-1/2 w-screen pointer-events-none z-0 -top-20 -bottom-28 overflow-hidden select-none">
+          <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-20 -bottom-28 overflow-hidden select-none">
             <LaserFlow
               surfaceRef={moreProjectsRef}
               color="#0ea5e9"
@@ -551,16 +577,20 @@ export const ProjectsSection = () => {
               streaks={1.5}
               dots={1}
               pulse={1.5}
-              speed={1.0}
+              speed={scrollDirection === "up" ? 2.5 : 1.0}
+              direction={scrollDirection === "up" ? "backward" : "forward"}
+              scrollDirection={scrollDirection}
               intro={true}
               theme="dark"
               mouseInteraction={true}
             />
-            <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-(--color-bg) to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-(--color-bg) to-transparent" />
+            <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
+            <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
+            <div className="absolute inset-y-0 left-0 w-44 sm:w-96 bg-gradient-to-r from-(--color-bg) via-(--color-bg)/60 to-transparent pointer-events-none z-10" />
+            <div className="absolute inset-y-0 right-0 w-44 sm:w-96 bg-gradient-to-l from-(--color-bg) via-(--color-bg)/60 to-transparent pointer-events-none z-10" />
           </div>
 
-          <AnimatedContent distance={40} direction="vertical" duration={0.8} ease="power3.out" stagger={0.15} threshold={0.1}>
+          <FadeContent effect="fade" duration={0.6} trigger="mount">
             <div ref={moreProjectsRef} className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8">
             {[apotek, ewastepas].map((proj, idx) => (
               <div
@@ -572,7 +602,9 @@ export const ProjectsSection = () => {
                   <img
                     src={proj.image}
                     alt={proj.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-opacity duration-300"
                   />
                 </div>
 
@@ -620,16 +652,20 @@ export const ProjectsSection = () => {
               </div>
             ))}
           </div>
-        </AnimatedContent>
+        </FadeContent>
         </div>
       </div>
 
-      {/* Case Study Modal */}
-      <ProjectDetailModal
-        isOpen={!!activeModalProject}
-        project={activeModalProject}
-        onClose={() => setActiveModalProject(null)}
-      />
+      {/* Case Study Modal (Code-split on demand) */}
+      {activeModalProject && (
+        <Suspense fallback={null}>
+          <ProjectDetailModal
+            isOpen={true}
+            project={activeModalProject}
+            onClose={() => setActiveModalProject(null)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 };

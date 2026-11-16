@@ -2,5 +2,18 @@
 User-agent: *
 Allow: /
 
+# Search & AI Search Bot Policies
+User-agent: Googlebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 # Sitemaps
 Sitemap: https://rivan.me/sitemap.xml

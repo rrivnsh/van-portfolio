@@ -3,7 +3,6 @@ import { contactData, socialLinks } from "@/config";
 import { useTranslation } from "react-i18next";
 import {
   ArrowUpRight,
-  Mail,
   FileDown,
   Copy,
   Check,
@@ -13,19 +12,14 @@ import {
   Clock,
   MessageSquare,
   Terminal,
-  ExternalLink,
 } from "lucide-react";
 import { useJakartaTime } from "@/hooks";
-import { FadeContent, AnimatedContent, StarBorder, Galaxy } from "@/components/bits";
+import { FadeContent, StarBorder } from "@/components/bits";
 
 import cvEn from "@/assets/cv/CV_M Rivan Sahronie.pdf";
 import cvId from "@/assets/cv/CV_Muhamad Rivan Sahronie.pdf";
 
-interface ContactSectionProps {
-  hideBackground?: boolean;
-}
-
-export const ContactSection = ({ hideBackground = false }: ContactSectionProps) => {
+export const ContactSection = () => {
   const { t, i18n } = useTranslation();
   const [copied, setCopied] = useState(false);
   const [selectedIntent, setSelectedIntent] = useState<string>("fulltime");
@@ -40,21 +34,21 @@ export const ContactSection = ({ hideBackground = false }: ContactSectionProps) 
   const intents = [
     {
       id: "fulltime",
-      label: "Full-Time Engineering Role",
-      subject: "Inquiry: Software Engineering Opportunity",
-      body: "Hi Rivan, I came across your portfolio and would like to discuss an engineering role with our team.",
+      label: t("contact.intent_fulltime_label", "Full-Time Engineering Role"),
+      subject: t("contact.intent_fulltime_subject", "Inquiry: Software Engineering Opportunity"),
+      body: t("contact.intent_fulltime_body", "Hi Rivan, I came across your portfolio and would like to discuss an engineering role with our team."),
     },
     {
       id: "architecture",
-      label: "Web & Cloud Architecture",
-      subject: "Project Inquiry: Web & Cloud Architecture",
-      body: "Hi Rivan, we are looking for a developer to help architect and build a high-performance web platform.",
+      label: t("contact.intent_project_label", "Web Development Project"),
+      subject: t("contact.intent_project_subject", "Project Inquiry: Web Development"),
+      body: t("contact.intent_project_body", "Hi Rivan, we are looking for a developer to help build a responsive web application."),
     },
     {
       id: "collaboration",
-      label: "Open Collaboration & Chat",
-      subject: "Hello from your portfolio",
-      body: "Hi Rivan, wanted to connect regarding your recent software engineering work.",
+      label: t("contact.intent_chat_label", "Open Collaboration & Chat"),
+      subject: t("contact.intent_chat_subject", "Hello from your portfolio"),
+      body: t("contact.intent_chat_body", "Hi Rivan, wanted to connect regarding your recent software engineering work."),
     },
   ];
 
@@ -72,27 +66,6 @@ export const ContactSection = ({ hideBackground = false }: ContactSectionProps) 
 
   return (
     <section id="contact" className="w-full space-y-12 sm:space-y-16 scroll-mt-28 relative">
-      {/* Full-width 100vw Volumetric Galaxy Canvas - Standalone Fallback */}
-      {!hideBackground && (
-        <div className="absolute left-1/2 -translate-x-1/2 w-screen pointer-events-none z-0 -top-28 -bottom-28 h-[calc(100%+220px)] overflow-hidden select-none">
-          <Galaxy
-            density={1}
-            glowIntensity={0.35}
-            flareIntensity={1}
-            starSpeed={0.4}
-            mouseRepulsion={true}
-            clickWarp={true}
-            starColors={["#10b981", "#38bdf8", "#818cf8", "#c084fc"]}
-            transparent={true}
-            intro={false}
-            opacity={0.8}
-          />
-          {/* Soft edge masks */}
-          <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-(--color-bg) to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-(--color-bg) to-transparent" />
-        </div>
-      )}
-
       {/* Header Deck */}
       <FadeContent effect="fade" duration={0.6} trigger="mount">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6">
@@ -108,22 +81,24 @@ export const ContactSection = ({ hideBackground = false }: ContactSectionProps) 
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-(--color-surface-raised) text-xs font-mono text-zinc-300">
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            <span>Quick Response within 24 Hours</span>
+            <span>{t("contact.response_badge", "Quick Response within 24 Hours")}</span>
           </div>
         </div>
       </FadeContent>
 
       {/* Redesigned Dual Studio & Channels Grid (Balanced, Rich, Borderless) */}
-      <AnimatedContent distance={40} direction="vertical" duration={0.8} ease="power3.out" threshold={0.15}>
+      <FadeContent effect="fade" duration={0.6} trigger="mount">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           {/* Left Column: Interactive Project Inquiry Studio */}
-          <div className="lg:col-span-7 rounded-3xl bg-(--color-surface)/40 backdrop-blur-xl p-8 sm:p-10 space-y-8 shadow-sm flex flex-col justify-between">
+          <div className="lg:col-span-7 rounded-3xl bg-(--color-surface)/40 backdrop-blur-xl p-6 sm:p-10 space-y-7 sm:space-y-8 shadow-sm flex flex-col justify-between">
             <div className="space-y-6">
               {/* Step 01: Inquiry Topic Selection */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-xs font-mono text-(--color-muted)">
-                  <span className="uppercase tracking-wider font-semibold">01 · Select Inquiry Topic</span>
-                  <span className="opacity-60">Interactive Generator</span>
+                  <span className="uppercase tracking-wider font-semibold">
+                    {t("contact.step1_title", "01 · Select Inquiry Topic")}
+                  </span>
+                  <span className="opacity-60">{t("contact.step1_subtitle", "Interactive Generator")}</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {intents.map((intent) => {
@@ -148,10 +123,12 @@ export const ContactSection = ({ hideBackground = false }: ContactSectionProps) 
               {/* Step 02: Message Draft Preview Box */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-xs font-mono text-(--color-muted)">
-                  <span className="uppercase tracking-wider font-semibold">02 · Message Preview / Note</span>
+                  <span className="uppercase tracking-wider font-semibold">
+                    {t("contact.step2_title", "02 · Message Preview / Note")}
+                  </span>
                   <span className="opacity-60 flex items-center gap-1.5">
                     <Terminal className="w-3.5 h-3.5" />
-                    <span>Direct mailto generator</span>
+                    <span>{t("contact.step2_subtitle", "Direct mailto generator")}</span>
                   </span>
                 </div>
 
@@ -169,7 +146,7 @@ export const ContactSection = ({ hideBackground = false }: ContactSectionProps) 
 
             {/* Step 03: Primary & Secondary Actions */}
             <div className="pt-4 space-y-4">
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
                 {/* Launch Mail Client */}
                 <StarBorder
                   as="a"
@@ -184,10 +161,10 @@ export const ContactSection = ({ hideBackground = false }: ContactSectionProps) 
                   clickPulse={true}
                   backgroundColor="#ffffff"
                   textColor="#000000"
-                  className="font-semibold text-xs sm:text-sm px-7 py-3.5 shadow-md hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200"
+                  className="w-full sm:w-auto justify-center font-semibold text-xs sm:text-sm px-7 py-3.5 shadow-md active:scale-[0.98] transition-all duration-200"
                 >
                   <Send className="w-4 h-4 text-black" />
-                  <span>Launch Mail Client</span>
+                  <span>{t("contact.launch_mail", "Launch Mail Client")}</span>
                   <ArrowUpRight className="w-4 h-4 text-black" />
                 </StarBorder>
 
@@ -206,17 +183,17 @@ export const ContactSection = ({ hideBackground = false }: ContactSectionProps) 
                   backgroundColor="rgba(255, 255, 255, 0.05)"
                   borderColor="rgba(255, 255, 255, 0.12)"
                   textColor="#ffffff"
-                  className="text-xs font-mono px-5 py-3.5 backdrop-blur-md hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200"
+                  className="w-full sm:w-auto justify-center text-xs font-mono px-5 py-3.5 backdrop-blur-md active:scale-[0.98] transition-all duration-200"
                 >
                   {copied ? (
                     <>
                       <Check className="w-4 h-4 text-emerald-400" />
-                      <span className="text-emerald-400 font-semibold">Copied to Clipboard!</span>
+                      <span className="text-emerald-400 font-semibold">{t("contact.copied", "Copied to Clipboard!")}</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-4 h-4 text-(--color-muted)" />
-                      <span>Copy Address</span>
+                      <span>{t("contact.copy_email", "Copy Address")}</span>
                     </>
                   )}
                 </StarBorder>
@@ -238,10 +215,10 @@ export const ContactSection = ({ hideBackground = false }: ContactSectionProps) 
                   backgroundColor="transparent"
                   borderColor="rgba(255, 255, 255, 0.06)"
                   textColor="#9ca3af"
-                  className="text-xs font-mono font-semibold tracking-wider px-4 py-2.5 hover:text-white transition-colors duration-200"
+                  className="w-full sm:w-auto justify-center text-xs font-mono font-semibold tracking-wider px-4 py-2.5 hover:text-white transition-colors duration-200"
                 >
                   <FileDown className="w-4 h-4 text-emerald-400" />
-                  <span>Download CV Document ({i18n.language.toUpperCase()})</span>
+                  <span>{t("hero.cta_cv", "Download CV")} ({i18n.language.toUpperCase()})</span>
                 </StarBorder>
               </div>
             </div>
@@ -252,7 +229,7 @@ export const ContactSection = ({ hideBackground = false }: ContactSectionProps) 
             {/* Direct Email Card */}
             <div className="rounded-3xl bg-(--color-surface)/40 backdrop-blur-xl p-6 sm:p-8 space-y-3 shadow-sm">
               <span className="text-[10px] font-mono uppercase tracking-widest text-(--color-muted) block">
-                Direct Contact Email
+                {t("contact.direct_email", "Direct Contact Email")}
               </span>
               <a
                 href={`mailto:${contactData.email}`}
@@ -261,7 +238,7 @@ export const ContactSection = ({ hideBackground = false }: ContactSectionProps) 
                 {contactData.email}
               </a>
               <span className="text-xs font-mono text-(--color-muted) block">
-                Guaranteed response within 24 hours
+                {t("contact.response_guarantee", "Guaranteed response within 24 hours")}
               </span>
             </div>
 
@@ -270,29 +247,29 @@ export const ContactSection = ({ hideBackground = false }: ContactSectionProps) 
               <div className="flex items-center justify-between text-xs font-mono">
                 <div className="flex items-center gap-2 text-(--color-muted)">
                   <MapPin className="w-3.5 h-3.5 text-(--color-fg)" />
-                  <span>Base Location</span>
+                  <span>{t("contact.base_location", "Base Location")}</span>
                 </div>
-                <span className="font-semibold text-(--color-fg)">Bandung, Indonesia</span>
+                <span className="font-semibold text-(--color-fg)">{t("hero.location", "Bandung, Indonesia")}</span>
               </div>
 
               <div className="flex items-center justify-between text-xs font-mono">
                 <div className="flex items-center gap-2 text-(--color-muted)">
                   <Clock className="w-3.5 h-3.5 text-(--color-fg)" />
-                  <span>Local Time</span>
+                  <span>{t("contact.local_time", "Local Time")}</span>
                 </div>
                 <span className="font-semibold text-(--color-fg)">{jakartaTime || "14:30"} WIB</span>
               </div>
 
               <div className="pt-2 border-t border-(--color-border)/20 flex items-center gap-2 text-xs font-mono text-emerald-400">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Available for Q2/Q3 2026 roles</span>
+                <span>{t("contact.status_available", "Available for select opportunities")}</span>
               </div>
             </div>
 
             {/* Professional Networks */}
             <div className="rounded-3xl bg-(--color-surface)/40 backdrop-blur-xl p-6 sm:p-8 space-y-3.5 shadow-sm">
               <span className="text-[10px] font-mono uppercase tracking-widest text-(--color-muted) block">
-                Professional Profiles
+                {t("contact.professional_profiles", "Professional Profiles")}
               </span>
 
               <div className="space-y-2">
@@ -317,7 +294,7 @@ export const ContactSection = ({ hideBackground = false }: ContactSectionProps) 
             </div>
           </div>
         </div>
-      </AnimatedContent>
+      </FadeContent>
     </section>
   );
 };

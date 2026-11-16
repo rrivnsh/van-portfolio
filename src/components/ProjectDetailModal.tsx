@@ -131,7 +131,7 @@ export const ProjectDetailModal = ({
                 {/* Direct Action Buttons */}
                 <div className="space-y-2.5">
                   <span className="text-[11px] font-mono uppercase tracking-wider text-(--color-muted) block">
-                    Direct Exploration
+                    {t("projects.details", "Direct Exploration")}
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {project.link && (
@@ -150,11 +150,11 @@ export const ProjectDetailModal = ({
                         clickPulse={true}
                         backgroundColor="#ffffff"
                         textColor="#000000"
-                        className="w-full flex items-center justify-between px-4 py-3 font-semibold text-xs shadow-xs hover:scale-[1.01] active:scale-[0.99] transition-transform duration-200"
+                        className="w-full flex items-center justify-between px-4 py-3 font-semibold text-xs shadow-xs active:scale-[0.99] transition-all duration-200"
                       >
                         <span className="flex items-center gap-2">
                           <ExternalLink className="w-3.5 h-3.5 text-black" />
-                          <span>Visit Live Product</span>
+                          <span>{t("project_detail.live_button", "Visit Live Product")}</span>
                         </span>
                         <ArrowUpRight className="w-3.5 h-3.5 text-black" />
                       </StarBorder>
@@ -176,11 +176,11 @@ export const ProjectDetailModal = ({
                         backgroundColor="rgba(255, 255, 255, 0.05)"
                         borderColor="rgba(255, 255, 255, 0.1)"
                         textColor="#ffffff"
-                        className="w-full flex items-center justify-between px-4 py-3 font-semibold text-xs backdrop-blur-md hover:scale-[1.01] active:scale-[0.99] transition-transform duration-200"
+                        className="w-full flex items-center justify-between px-4 py-3 font-semibold text-xs backdrop-blur-md active:scale-[0.99] transition-all duration-200"
                       >
                         <span className="flex items-center gap-2">
                           <Github className="w-3.5 h-3.5 text-emerald-400" />
-                          <span>View Source</span>
+                          <span>{t("project_detail.source_button", "View Source")}</span>
                         </span>
                         <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400" />
                       </StarBorder>
@@ -192,7 +192,7 @@ export const ProjectDetailModal = ({
                 {project.metrics && project.metrics.length > 0 && (
                   <div className="space-y-2.5 pt-1">
                     <span className="text-[11px] font-mono uppercase tracking-wider text-(--color-muted) block">
-                      Key Metrics & Impact
+                      {t("project_detail.metrics_title", "Key Metrics & Impact")}
                     </span>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                       {project.metrics.map((m) => (
@@ -219,7 +219,7 @@ export const ProjectDetailModal = ({
                 <div className="space-y-2.5">
                   <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-(--color-muted)">
                     <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                    <span>Case Study & Technical Overview</span>
+                    <span>{t("project_detail.modal_tag", "Case Study & Technical Overview")}</span>
                   </div>
                   <h2
                     id="modal-title"
@@ -230,7 +230,7 @@ export const ProjectDetailModal = ({
                   <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-(--color-muted) pt-1">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-(--color-surface-raised)">
                       <UserCheck className="w-3.5 h-3.5 text-(--color-fg)" />
-                      <span>Role: <strong className="text-(--color-fg)">{project.role}</strong></span>
+                      <span>{t("project_detail.role_prefix", "Role")}: <strong className="text-(--color-fg)">{project.role}</strong></span>
                     </span>
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-(--color-surface-raised)">
                       <Calendar className="w-3.5 h-3.5 text-(--color-fg)" />
@@ -238,7 +238,7 @@ export const ProjectDetailModal = ({
                     </span>
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 font-medium">
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>Production</span>
+                      <span>{t("project_detail.status_production", "Production")}</span>
                     </span>
                   </div>
                 </div>
@@ -293,7 +293,7 @@ export const ProjectDetailModal = ({
                 onClick={onClose}
                 className="px-4 py-1.5 rounded-full bg-(--color-surface-raised) hover:bg-(--color-surface) text-(--color-fg) transition-colors cursor-pointer"
               >
-                Close Case Study
+                {t("project_detail.close", "Close")}
               </button>
             </div>
           </div>

@@ -111,7 +111,7 @@ export const Navbar = ({ activeSection, onNavigateSection }: NavbarProps) => {
             damping: 28,
             mass: 0.6,
           }}
-          className="pointer-events-auto w-full flex items-center justify-between rounded-full select-none py-2 px-4 sm:py-2.5 sm:px-6 bg-neutral-950/90 backdrop-blur-2xl shadow-[0_20px_50px_-12px_rgba(0,0,0,0.7)] gap-2 sm:gap-4 border border-white/[0.08]"
+          className="pointer-events-auto w-full flex items-center justify-between rounded-full select-none py-2 pl-4 pr-5 sm:py-2.5 sm:pl-6 sm:pr-7 bg-neutral-950/90 backdrop-blur-2xl shadow-[0_20px_50px_-12px_rgba(0,0,0,0.7)] gap-2 sm:gap-4 border border-white/[0.08]"
         >
           {/* Brand mark */}
           <button
@@ -122,7 +122,7 @@ export const Navbar = ({ activeSection, onNavigateSection }: NavbarProps) => {
               <img
                 src={ppvan}
                 alt="rrivnsh"
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover"
               />
               <span
                 className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-neutral-950 animate-pulse"
@@ -170,7 +170,7 @@ export const Navbar = ({ activeSection, onNavigateSection }: NavbarProps) => {
             <button
               onClick={toggleLanguage}
               className="px-2.5 py-1 text-[11px] font-mono font-semibold rounded-full bg-white/[0.08] text-neutral-300 hover:text-white hover:bg-white/[0.14] transition-colors duration-200 cursor-pointer min-h-[32px] min-w-[32px] flex items-center justify-center shrink-0 border border-white/[0.06]"
-              aria-label="Toggle language"
+              aria-label={`${i18n.language.toUpperCase()} - Switch language`}
               title="Toggle language"
             >
               {i18n.language.toUpperCase()}
@@ -190,7 +190,7 @@ export const Navbar = ({ activeSection, onNavigateSection }: NavbarProps) => {
               clickPulse={true}
               backgroundColor="#ffffff"
               textColor="#000000"
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-mono font-medium shadow-xs min-h-[32px] shrink-0 whitespace-nowrap hover:scale-[1.02] active:scale-[0.98] transition-transform duration-200"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-mono font-medium shadow-xs min-h-[32px] shrink-0 whitespace-nowrap active:scale-[0.98] transition-all duration-200"
             >
               <span>{t("hero.cta_contact", "Let's Talk")}</span>
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -221,7 +221,7 @@ export const Navbar = ({ activeSection, onNavigateSection }: NavbarProps) => {
                 <img
                   src={ppvan}
                   alt="rrivnsh"
-                  className="w-7 h-7 rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="w-7 h-7 rounded-full object-cover"
                 />
                 <span
                   className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-neutral-950 animate-pulse"
@@ -237,7 +237,7 @@ export const Navbar = ({ activeSection, onNavigateSection }: NavbarProps) => {
             <button
               onClick={toggleLanguage}
               className="px-2.5 py-1 text-[11px] font-mono font-semibold rounded-full bg-white/[0.08] text-neutral-300 hover:text-white hover:bg-white/[0.14] transition-colors duration-200 cursor-pointer min-h-[30px] min-w-[30px] flex items-center justify-center shrink-0 border border-white/[0.06]"
-              aria-label="Toggle language"
+              aria-label={`${i18n.language.toUpperCase()} - Switch language`}
               title="Toggle language"
             >
               {i18n.language.toUpperCase()}
@@ -258,7 +258,7 @@ export const Navbar = ({ activeSection, onNavigateSection }: NavbarProps) => {
                 clickPulse={true}
                 backgroundColor="#ffffff"
                 textColor="#000000"
-                className="w-full py-3.5 px-6 font-semibold text-sm flex items-center justify-center gap-2 shadow-xs cursor-pointer hover:scale-[1.01] active:scale-[0.99] transition-transform duration-200"
+                className="w-full py-3.5 px-6 font-semibold text-sm flex items-center justify-center gap-2 shadow-xs cursor-pointer active:scale-[0.99] transition-all duration-200"
               >
                 <span>{t("hero.cta_contact", "Let's Talk")}</span>
                 <ArrowUpRight className="w-4 h-4 text-black" />

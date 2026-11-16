@@ -41,9 +41,9 @@ export const projectsData: ProjectData[] = [
     year: "2024 - Present",
     role: "Frontend Developer",
     metrics: [
-      { label: "Avg Page Load", value: "< 1.0s" },
-      { label: "Payment Webhooks", value: "100%" },
-      { label: "SKU Catalog", value: "500+ Items" },
+      { label: "Frontend", value: "React & Inertia" },
+      { label: "Status", value: "Production" },
+      { label: "Platform", value: "E-Commerce" },
     ],
   },
   {
@@ -63,9 +63,9 @@ export const projectsData: ProjectData[] = [
     role: "Backend & Cloud Engineer",
     award: "Best Capstone Product (Bangkit 2024)",
     metrics: [
-      { label: "Capstone Distinction", value: "Top 1 of 200+" },
-      { label: "GCP Microservices", value: "99.9% Uptime" },
-      { label: "AI Latency", value: "< 180ms" },
+      { label: "Capstone Award", value: "Best of 200+" },
+      { label: "Backend", value: "Node.js REST" },
+      { label: "Cloud Platform", value: "GCP Compute" },
     ],
   },
   {
@@ -84,9 +84,9 @@ export const projectsData: ProjectData[] = [
     year: "2024 - 2025",
     role: "Frontend Developer",
     metrics: [
-      { label: "Exploit Labs", value: "4 Modules" },
-      { label: "Sandbox Security", value: "Zero-Risk" },
-      { label: "Trainee Feedback", value: "Real-Time" },
+      { label: "Framework", value: "Laravel Blade" },
+      { label: "Role", value: "Frontend Dev" },
+      { label: "Platform", value: "Cybersecurity" },
     ],
   },
   {
@@ -105,8 +105,8 @@ export const projectsData: ProjectData[] = [
     year: "2024 - 2025",
     role: "Project Lead",
     metrics: [
-      { label: "Inventory Sync", value: "Real-Time" },
-      { label: "Access Roles", value: "Multi-Tier" },
+      { label: "Scope", value: "Inventory & POS" },
+      { label: "Role", value: "Team Lead & UI" },
     ],
   },
   {
@@ -125,8 +125,8 @@ export const projectsData: ProjectData[] = [
     year: "2023 - 2024",
     role: "Frontend Developer",
     metrics: [
-      { label: "App Cache", value: "Offline-Ready" },
-      { label: "Pickup Dispatch", value: "Automated" },
+      { label: "Format", value: "PWA Web App" },
+      { label: "Stack", value: "React + Tailwind" },
     ],
   },
 ];

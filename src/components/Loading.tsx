@@ -9,7 +9,7 @@ export const Loading = ({ onLoadingComplete }: LoadingProps) => {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const duration = 1500; // simulated initial load time
+    const duration = 850; // optimized initial load animation
     const interval = 20;
     const steps = duration / interval;
     let currentStep = 0;
@@ -26,7 +26,7 @@ export const Loading = ({ onLoadingComplete }: LoadingProps) => {
         clearInterval(timer);
         setTimeout(() => {
           onLoadingComplete();
-        }, 150);
+        }, 120);
       }
     }, interval);
 
@@ -67,7 +67,7 @@ export const Loading = ({ onLoadingComplete }: LoadingProps) => {
           transition={{ delay: 0.15, duration: 0.5 }}
           className="text-sm md:text-base font-normal max-w-lg text-(--color-muted)"
         >
-          Transforming complex challenges into clean, structured digital solutions.
+          Building fast, dependable web applications with modern frontend & cloud architecture.
         </motion.p>
       </div>
 

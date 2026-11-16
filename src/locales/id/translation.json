@@ -1,50 +1,96 @@
 {
   "overview": {
     "welcome": "Selamat Datang",
-    "intro": "Lulusan Teknik Informatika dengan pengalaman dalam pengembangan web modern, REST API, dan deployment cloud.",
-    "projects_desc": "Proyek dan sistem yang pernah saya kembangkan",
-    "journey_desc": "Pengalaman kerja dan rekam jejak profesional",
-    "skills_desc": "Teknologi dan keterampilan teknis",
-    "foundations_desc": "Latar belakang pendidikan",
+    "intro": "Lulusan Teknik Informatika dengan pengalaman praktis dalam Frontend Development, REST API, dan deployment aplikasi web.",
+    "projects_desc": "Proyek dan sistem yang pernah saya bangun",
+    "journey_desc": "Pengalaman kerja dan rekam jejak",
+    "skills_desc": "Teknologi dan tools yang digunakan",
+    "foundations_desc": "Latar belakang pendidikan formal",
     "nav_projects": "Proyek",
     "nav_journey": "Pengalaman",
     "nav_skills": "Keahlian",
-    "nav_foundations": "Pendidikan"
+    "nav_foundations": "Pendidikan",
+
+    "approach_label": "Prinsip Kerja",
+    "approach_heading": "Kode yang rapi, fungsional, dan mudah dirawat.",
+    "approach_desc": "Fokus pada kode yang jelas dan maintainable, antarmuka yang nyaman digunakan, serta kemauan untuk terus belajar dari rekan tim dan evaluasi teknis.",
+    "core_focus": "Fokus Utama",
+    "marquee": "FRONTEND DEVELOPMENT · BACKEND & REST API · CLOUD DEPLOYMENT · RESPONSIVE WEB APPS",
+
+    "pillar1_title": "Kode yang Jelas & Rapi",
+    "pillar1_tagline": "Logika yang mudah dipahami rekan tim",
+    "pillar1_desc": "Menulis kode yang bersih dan terstruktur agar mudah dibaca, dirawat, dan dikembangkan bersama tanpa abstraksi yang berlebihan.",
+    "pillar1_focus": "Clean Code · Keterbacaan · Maintainability",
+
+    "pillar2_title": "Detail Antarmuka",
+    "pillar2_tagline": "Fokus pada kenyamanan pengguna",
+    "pillar2_desc": "Memperhatikan tata letak responsif, performa loading, dan interaksi yang wajar agar web nyaman diakses di ponsel maupun desktop.",
+    "pillar2_focus": "Tata Letak Responsif · Performa · Aksesibilitas",
+
+    "pillar3_title": "Belajar & Evaluasi",
+    "pillar3_tagline": "Terbuka masukan dan terus berkembang",
+    "pillar3_desc": "Menghargai code review yang konstruktif, mempelajari standar baru, dan terus mengasah kemampuan teknis di setiap proyek nyata.",
+    "pillar3_focus": "Code Review · Standar Industri · Kolaborasi"
   },
 
   "hero": {
-    "available": "Terbuka untuk peluang baru",
+    "available": "Terbuka untuk posisi kerja & proyek web",
     "greeting": "Halo, saya",
-    "headline": "Membangun solusi digital untuk web — cepat, rapi, dan teruji.",
-    "statement": "Software engineer dengan fokus pada antarmuka web modern, REST API yang tangguh, dan arsitektur cloud terpercaya.",
-    "specialization": "Berpengalaman dengan Vue.js, React, Laravel, Node.js, dan Google Cloud Platform.",
-    "cta_work": "Lihat Karya",
-    "cta_contact": "Mari Berdiskusi",
+    "headline": "Membangun Aplikasi Web yang Rapi, Cepat, dan Andal.",
+    "statement": "Software engineer berbasis di Bandung. Terbiasa membangun antarmuka web dengan React dan Vue, mengembangkan REST API dengan Node.js dan Laravel, serta mengelola deployment ke cloud.",
+    "specialization": "Fokus teknologi: React, Vue, TypeScript, Node.js, Laravel, dan Google Cloud.",
+    "cta_work": "Lihat Proyek",
+    "cta_contact": "Hubungi Saya",
     "cta_cv": "Unduh CV",
     "location": "Bandung, Indonesia",
-    "proof_bangkit": "Best Capstone Product (Bangkit Academy 2024)",
-    "proof_focus": "Frontend, Cloud Backend, & IT Support"
+    "proof_bangkit": "Best Capstone Product · Bangkit Academy 2024",
+    "proof_focus": "Frontend & Backend Web Development",
+
+    "focus_frontend": "Frontend Development",
+    "focus_backend": "Backend & REST API",
+    "focus_fullstack": "Full-Stack Web Development",
+    "focus_cloud": "Cloud & Deployment",
+
+    "focus_stack_badge": "Fokus & Keahlian",
+    "core_stack": "Stack Utama",
+    "web_cloud": "Web & Cloud",
+    "stack_client": "Frontend / UI",
+    "stack_backend": "Backend / API",
+    "stack_data": "Database & Cloud",
+    "stack_styling": "Styling & Tools",
+    "informatics_unpas": "Teknik Informatika · Univ. Pasundan",
+    "title_badge": "Web Developer & Software Engineer",
+    "fullstack_badge": "Full-Stack Development"
   },
 
   "projects": {
-    "label": "KARYA TERPILIH",
-    "heading": "Proyek yang Pernah Saya Bangun",
+    "label": "PROYEK PILIHAN",
+    "heading": "Proyek Terpilih",
     "prev_slide": "Sebelumnya",
     "next_slide": "Berikutnya",
     "explore": "Kunjungi Website",
-    "details": "Detail Kasus",
+    "details": "Detail & Dokumentasi",
     "role_label": "Peran",
     "year_label": "Tahun",
     "slide_count": "Proyek",
-    "intro": "Koleksi aplikasi produksi, sistem backend, dan solusi pemenang kompetisi."
+    "intro": "Kumpulan aplikasi web nyata yang pernah saya bangun menggunakan React, Vue, Laravel, Node.js, dan layanan cloud.",
+    "core_tech": "Teknologi Utama",
+    "stage1_tag": "01 · Platform E-Commerce (Production)",
+    "stage2_tag": "02 · National Capstone Winner (Bangkit '24)",
+    "stage3_tag": "03 · Portal Pelatihan Keamanan Siber",
+    "best_capstone": "Best Capstone Product · Bangkit '24",
+    "top_distinction": "Penghargaan Terbaik (200+ Tim)",
+    "full_case_study": "Detail & Dokumentasi",
+    "more_label": "PROYEK PILIHAN LAINNYA",
+    "more_heading": "Sistem Manajemen & Progressive Web Apps"
   },
 
   "project_detail": {
-    "overview": "Ringkasan",
-    "contribution": "Kontribusi Saya",
-    "technologies": "Teknologi",
+    "overview": "Ringkasan Proyek",
+    "contribution": "Kontribusi & Tanggung Jawab",
+    "technologies": "Teknologi & Framework",
     "context": "Latar Belakang",
-    "outcome": "Hasil",
+    "outcome": "Hasil & Implementasi",
     "live": "Kunjungi Website",
     "repository": "Repositori GitHub",
     "close": "Tutup",
@@ -54,38 +100,143 @@
     "reset": "Reset",
     "close_zoom": "Tutup zoom",
     "role_label": "Peran",
-    "next_project": "Proyek Berikutnya"
+    "next_project": "Proyek Berikutnya",
+    "live_button": "Kunjungi Website",
+    "source_button": "Lihat Kode Sumber",
+    "metrics_title": "Ringkasan Teknis",
+    "modal_tag": "Dokumentasi & Studi Kasus Teknis",
+    "role_prefix": "Peran",
+    "status_production": "Production",
+    "technologies_title": "Teknologi Utama"
   },
 
   "journey": {
-    "label": "PENGALAMAN",
-    "heading": "Pengalaman Kerja",
-    "intro": "Rekam jejak pengalaman kerja di bidang pengembangan web, pelatihan cloud, dan operasional IT."
+    "label": "PENGALAMAN KERJA",
+    "heading": "Pengalaman & Riwayat Kerja",
+    "intro": "Pengalaman kerja di bidang frontend web development, mentoring cloud computing, dan operasional IT.",
+    "milestones": "Pengalaman",
+    "milestones_count": "{{count}} Pengalaman",
+    "deliverables_heading": "Ruang Lingkup & Tanggung Jawab Teknis",
+    "technologies_heading": "Teknologi & Fokus Utama"
+  },
+
+  "skills": {
+    "build": "Frontend Development",
+    "data_apis": "Backend & REST API",
+    "cloud_devops": "Cloud & Infrastructure",
+    "tools_support": "IT Operations & Tooling"
   },
 
   "skills_section": {
-    "label": "TOOLBOX & TEKNOLOGI",
+    "label": "KEAHLIAN & TOOLS",
     "heading": "Keahlian & Teknologi",
-    "intro": "Tools, framework, dan infrastruktur cloud yang saya gunakan dalam membangun produk digital."
+    "intro": "Teknologi dan tools yang rutin saya gunakan untuk membangun, menguji, dan mendeploy aplikasi web.",
+    "badge": "{{count}} Teknologi · 4 Bidang Keahlian",
+    "all_disciplines": "Semua Bidang",
+    "domain_label": "Bidang",
+    "tech_header": "Teknologi & Framework",
+    "focus_label": "Fokus Kemampuan",
+
+    "pillar1_headline": "Frontend Development & Komponen UI Responsif",
+    "pillar1_desc": "Membangun antarmuka web modern dengan React, Vue, dan TypeScript. Mengonversi rancangan Figma menjadi komponen UI yang terstruktur, responsif, dan mudah dirawat.",
+    "pillar1_focus": "State Management · Komponen Reusable · Desain Responsif",
+
+    "pillar2_headline": "Backend REST API & Manajemen Database",
+    "pillar2_desc": "Mengembangkan layanan REST API menggunakan Node.js (Express) dan Laravel. Mengelola autentikasi JWT, validasi request, serta manipulasi data relasional dengan MySQL dan PostgreSQL.",
+    "pillar2_focus": "REST API · Autentikasi JWT · MySQL & PostgreSQL",
+
+    "pillar3_headline": "Cloud Hosting & Container Deployment",
+    "pillar3_desc": "Mendeploy aplikasi web ke Google Cloud Platform (Compute Engine, Cloud Storage) dan container Docker. Mengonfigurasi server Linux untuk kebutuhan staging dan production.",
+    "pillar3_focus": "GCP Compute Engine · Cloud Storage · Docker",
+
+    "pillar4_headline": "Developer Tooling & Dukungan Teknis",
+    "pillar4_desc": "Memanfaatkan Git untuk kolaborasi versi kode, Postman untuk pengujian API, dan Vite untuk bundling aplikasi. Terbiasa dengan troubleshooting hardware dan jaringan kantor.",
+    "pillar4_focus": "Git Workflow · Postman API Testing · Linux & Hardware"
   },
 
   "education": {
     "label": "PENDIDIKAN",
-    "heading": "Pendidikan & Penghargaan",
-    "intro": "Pendidikan formal dan program pelatihan teknis yang telah saya selesaikan."
+    "heading": "Pendidikan & Akademik",
+    "intro": "Latar belakang pendidikan formal dan program pelatihan teknologi yang telah diselesaikan.",
+    "badge": "Latar Belakang Akademik",
+    "institution_label": "Perguruan Tinggi / Institusi",
+    "degree_badge": "Lulusan Sarjana (2021 — 2025)",
+    "program_label": "Program Studi Sarjana",
+    "summary": "Menempuh perkuliahan S1 Teknik Informatika dengan fokus studi pada software engineering, pengembangan web, basis data, algoritma & struktur data, dan jaringan komputer.",
+    "highlights_heading": "Pencapaian & Aktivitas Akademik",
+    "hl1_title": "Best Capstone Product - Bangkit Academy 2024",
+    "hl1_desc": "Terpilih mengikuti program Bangkit Academy alur Cloud Computing dan bersama tim meraih penghargaan Best Capstone Product dari ratusan tim lintas kampus di Indonesia.",
+    "hl2_title": "Curriculum Developer - Google Developer on Campus",
+    "hl2_desc": "Menjadi penyusun kurikulum bidang Cloud Computing di GDGoC Universitas Pasundan, membuat materi pengenalan GCP dan mendampingi sesi praktik rekan mahasiswa.",
+    "hl3_title": "Pengerjaan Proyek Web Nyata",
+    "hl3_desc": "Menerapkan ilmu perkuliahan langsung pada aplikasi nyata, termasuk Tavio.id (frontend e-commerce), BabyGrowth (backend cloud), dan SixSafe.id (portal pelatihan).",
+    "disciplines_heading": "Bidang Studi Utama",
+    "disciplines": {
+      "software_engineering": "Software Engineering",
+      "distributed_systems": "Sistem Terdistribusi",
+      "cloud_infrastructure": "Infrastruktur Cloud",
+      "relational_databases": "Basis Data Relasional",
+      "algorithms_data_structures": "Algoritma & Struktur Data",
+      "computer_networks": "Jaringan Komputer"
+    }
   },
 
   "contact": {
-    "label": "HUBUNGI SAYA",
-    "heading_line1": "Punya ide atau proyek menarik?",
-    "heading_line2": "Mari ciptakan solusi luar biasa bersama.",
+    "label": "KONTAK",
+    "heading_line1": "Mari Terhubung",
+    "heading_line2": "Terbuka untuk posisi full-time software engineer, proyek web development, dan diskusi teknis.",
+    "response_badge": "Respon Cepat dalam 24 Jam",
     "email_cta": "Kirim Email",
     "cv_cta": "Unduh CV",
-    "available": "Terbuka untuk posisi full-time maupun kolaborasi proyek strategis"
+    "available": "Terbuka untuk posisi full-time software engineer dan proyek web",
+
+    "step1_title": "01 · Pilih Topik Diskusi",
+    "step1_subtitle": "Generator Pesan Otomatis",
+    "step2_title": "02 · Pratinjau Pesan",
+    "step2_subtitle": "Format pesan siap kirim",
+
+    "intent_fulltime_label": "Peluang Kerja / Full-Time",
+    "intent_fulltime_subject": "Diskusi Peluang Kerja Software Engineer",
+    "intent_fulltime_body": "Halo Rivan, kami melihat portofolio Anda dan tertarik untuk mendiskusikan peluang kerja sama di tim engineering kami.",
+
+    "intent_project_label": "Proyek Pengembangan Web",
+    "intent_project_subject": "Pertanyaan Proyek Web Development",
+    "intent_project_body": "Halo Rivan, kami ingin mendiskusikan kebutuhan pembuatan aplikasi web untuk proyek kami.",
+
+    "intent_chat_label": "Diskusi & Diskusi Santai",
+    "intent_chat_subject": "Halo Rivan - Salam Kenal",
+    "intent_chat_body": "Halo Rivan, salam kenal. Saya ingin terhubung untuk berdiskusi seputar web development dan software engineering.",
+
+    "launch_mail": "Buka Aplikasi Email",
+    "copy_email": "Salin Alamat Email",
+    "copied": "Alamat Email Tersalin",
+    "direct_email": "Alamat Email",
+    "response_guarantee": "Biasanya dibalas dalam 24 jam",
+    "base_location": "Lokasi Domisili",
+    "local_time": "Waktu Lokal",
+    "status_available": "Tersedia untuk pekerjaan full-time & proyek",
+    "professional_profiles": "Tautan Profesional"
+  },
+
+  "footer": {
+    "stay_in_touch": "Tetap Terhubung",
+    "heading": "Mari Bangun Sesuatu yang Bermanfaat Bersama.",
+    "subheading": "Berdomisili di Bandung, Indonesia. Terbuka untuk peluang kerja full-time, proyek web development, dan diskusi seputar teknologi.",
+    "direct_contact": "Kontak Langsung",
+    "reach_out": "Kirim Email",
+    "sitemap": "Peta Situs",
+    "sections": "Halaman",
+    "profiles": "Profil",
+    "resources": "Tautan",
+    "github_repos": "GitHub Repositories",
+    "location_tz": "Bandung, Indonesia (WIB)",
+    "capstone_badge": "Best Capstone · Bangkit '24",
+    "built_with": "Dibangun dengan React, TypeScript & Tailwind CSS.",
+    "local_time": "Waktu Lokal"
   },
 
   "nav": {
-    "overview": "Ringkasan",
+    "overview": "Overview",
     "work": "Proyek",
     "journey": "Pengalaman",
     "skills": "Keahlian",
@@ -94,73 +245,73 @@
   },
 
   "sidebar": {
-    "subtitle": "Web & Cloud Developer"
+    "subtitle": "Web Developer"
   },
 
   "data": {
-    "tavio_desc": "Platform link-in-bio commerce untuk kreator konten dan bisnis digital.",
-    "tavio_full_desc": "Mengembangkan antarmuka frontend Tavio.id versi 1 menggunakan React.js, Laravel, dan Inertia.js yang saat ini sudah berjalan di production. Mengerjakan fitur manajemen tautan, katalog produk, serta memberikan masukan untuk pengembangan versi 2.",
-    "tavio_contribution": "Membangun seluruh tampilan frontend versi 1, mengintegrasikan frontend dengan API backend, dan membantu perancangan kebutuhan teknis versi 2.",
+    "tavio_desc": "Platform link-in-bio e-commerce untuk kreator dan pelaku usaha digital.",
+    "tavio_full_desc": "Tavio.id adalah platform e-commerce berbasis link-in-bio yang membantu kreator dan UMKM mengelola etalase produk digital maupun fisik. Pada proyek ini, saya bertanggung jawab membangun antarmuka web versi 1 menggunakan React.js, Laravel, dan Inertia.js yang saat ini aktif digunakan di lingkungan production.",
+    "tavio_contribution": "Mengimplementasikan halaman storefront dan manajemen tautan produk yang responsif, mengintegrasikan komponen frontend dengan API backend Laravel, serta menyusun kebutuhan teknis untuk pengembangan versi selanjutnya.",
 
-    "sixsafe_desc": "Platform pelatihan kesadaran keamanan siber (cybersecurity awareness).",
-    "sixsafe_full_desc": "Mengimplementasikan halaman landing page, dashboard admin, dan dashboard peserta pelatihan menggunakan template Laravel Blade. Memberikan saran perbaikan antarmuka selama pengujian fitur.",
-    "sixsafe_contribution": "Membangun antarmuka landing page dan dashboard yang responsif dan mudah digunakan oleh peserta pelatihan.",
+    "sixsafe_desc": "Portal edukasi dan pelatihan kesadaran keamanan siber (cybersecurity awareness).",
+    "sixsafe_full_desc": "SixSafe.id merupakan platform pelatihan online yang ditujukan untuk meningkatkan kesadaran keamanan informasi bagi karyawan dan organisasi. Saya mengembangkan tampilan web mencakup landing page interaktif, modul pembelajaran, kuis evaluasi, serta dashboard peserta menggunakan arsitektur Laravel Blade.",
+    "sixsafe_contribution": "Membangun antarmuka pengguna responsif untuk modul pelatihan, halaman latihan kuis interaktif, dan dasbor ringkasan hasil belajar peserta.",
 
-    "babygrowth_desc": "Aplikasi pemantauan tumbuh kembang anak pada program Bangkit Academy 2024.",
-    "babygrowth_full_desc": "Mengembangkan REST API menggunakan Node.js dan autentikasi JWT untuk fitur rekomendasi makanan anak, serta melakukan deployment ke Google Compute Engine dan Cloud Storage. Berhasil meraih penghargaan Best Capstone Product dari 200+ tim.",
-    "babygrowth_contribution": "Membuat endpoint REST API backend, mengelola autentikasi JWT, dan melakukan konfigurasi deployment di Google Cloud Platform.",
+    "babygrowth_desc": "Aplikasi monitoring tumbuh kembang anak untuk pencegahan stunting (Bangkit Academy 2024).",
+    "babygrowth_full_desc": "BabyGrowth adalah aplikasi pemantauan gizi dan perkembangan anak yang dibangun sebagai proyek capstone pada program Bangkit Academy 2024. Bertindak sebagai backend engineer dalam tim, saya mengembangkan REST API dengan Node.js dan Express, mengimplementasikan autentikasi JWT, serta mendeploy layanan ke Google Compute Engine. Proyek ini dianugerahi penghargaan Best Capstone Product di antara 200+ tim se-Indonesia.",
+    "babygrowth_contribution": "Merancang dan membangun endpoint REST API untuk fitur pencatatan dan rekomendasi gizi, mengelola autentikasi berbasis JWT, serta melakukan deployment backend ke Google Cloud Platform.",
 
-    "apotek_desc": "Sistem informasi manajemen stok dan penjualan apotek.",
-    "apotek_full_desc": "Berperan sebagai koordinator tim proyek dan mengembangkan antarmuka web responsif untuk pencatatan inventaris obat dan transaksi penjualan.",
-    "apotek_contribution": "Mengkoordinasikan tim dan mengimplementasikan tampilan web manajemen stok serta rekap penjualan.",
+    "apotek_desc": "Sistem informasi manajemen inventaris obat dan transaksi apotek.",
+    "apotek_full_desc": "Aplikasi web internal untuk membantu apotek mengelola stok obat, mencatat transaksi penjualan harian, dan menghasilkan laporan rekapitulasi. Mengembangkan antarmuka pengguna yang sederhana dan cepat digunakan oleh staf apotek.",
+    "apotek_contribution": "Mengkoordinasikan tim pengembang, merancang antarmuka formulir input stok dan transaksi kasir, serta memastikan sistem nyaman digunakan di perangkat desktop maupun tablet apotek.",
 
-    "ewastepas_desc": "Progressive Web App untuk layanan penjemputan sampah elektronik.",
-    "ewastepas_full_desc": "Aplikasi web responsif untuk pengelolaan dan penjadwalan penjemputan sampah elektronik berbasis React dan Tailwind CSS.",
-    "ewastepas_contribution": "Membuat formulir permohonan penjemputan sampah dan halaman jadwal yang responsif.",
+    "ewastepas_desc": "Progressive Web App untuk layanan penjemputan dan edukasi sampah elektronik.",
+    "ewastepas_full_desc": "EWastepas adalah platform berbasis Progressive Web App (PWA) yang memfasilitasi pengumpulan sampah elektronik di lingkungan kampus dan masyarakat. Pengguna dapat mengajukan jadwal penjemputan barang elektronik bekas dan melihat lokasi drop-off terdekat.",
+    "ewastepas_contribution": "Membangun antarmuka PWA menggunakan React dan Tailwind CSS, termasuk formulir permintaan penjemputan, validasi data pengguna, dan tata letak responsif.",
 
     "exp_dremaxtion_role": "Frontend Developer Intern",
     "exp_dremaxtion_company": "PT Dremaxtion Teknologi Internasional",
-    "exp_dremaxtion_sector": "SaaS & Software House",
-    "exp_dremaxtion_desc": "Mengembangkan antarmuka web modern dari desain Figma menggunakan Vue.js, TypeScript, Tailwind CSS, Laravel, dan Inertia.js. Berfokus pada arsitektur fitur Dashboard Links, modal workflow, validasi form, dan maintainability komponen.",
+    "exp_dremaxtion_sector": "Software House & SaaS",
+    "exp_dremaxtion_desc": "Mengembangkan antarmuka web responsif dari desain Figma menggunakan Vue.js, TypeScript, Tailwind CSS, Laravel, dan Inertia.js. Mengerjakan fitur pengelolaan tautan dashboard, alur modal dialog, dan maintainability komponen.",
     "exp_dremaxtion_period": "Jun 2026 - Sekarang",
-    "exp_dremaxtion_hl_1": "Mengimplementasikan 3 halaman landing page production dari mock-up Figma dengan akurasi tata letak responsif 100%.",
-    "exp_dremaxtion_hl_2": "Membangun fitur Dashboard Links mencakup kontrol autentikasi, modal interaktif, dropdown filter, dan validasi formulir sisi klien.",
-    "exp_dremaxtion_hl_3": "Melakukan refaktor komponen UI menjadi komponen reusable dengan TypeScript bertipe ketat demi kemudahan pemeliharaan kode.",
+    "exp_dremaxtion_hl_1": "Membangun 3 landing page dari mock-up Figma dengan akurasi tata letak responsif.",
+    "exp_dremaxtion_hl_2": "Mengembangkan fitur Dashboard Links mencakup kontrol autentikasi, modal interaktif, dan validasi formulir sisi klien.",
+    "exp_dremaxtion_hl_3": "Melakukan refaktor komponen UI menjadi komponen reusable dengan TypeScript agar kode lebih mudah dirawat.",
 
     "exp_gdc_role": "Curriculum Developer, Cloud Computing",
     "exp_gdc_company": "Google Developer on Campus Universitas Pasundan",
-    "exp_gdc_sector": "Komunitas Developer Google & Edukasi",
-    "exp_gdc_desc": "Memimpin penyusunan kurikulum komputasi awan, menulis modul teknis pengenalan infrastruktur cloud dan konfigurasi Google Cloud Platform Virtual Machine, serta memandu sesi workshop laboratorium untuk mahasiswa teknik informatika.",
+    "exp_gdc_sector": "Komunitas Developer & Edukasi",
+    "exp_gdc_desc": "Menulis modul pembelajaran dasar komputasi awan dan konfigurasi virtual machine di Google Cloud Platform, serta memandu sesi praktik laboratorium untuk mahasiswa.",
     "exp_gdc_period": "Okt 2024 - Sep 2025",
-    "exp_gdc_hl_1": "Menyusun 2 modul pembelajaran komprehensif terkait dasar-dasar Cloud Computing dan provisioning VM di GCP Compute Engine.",
-    "exp_gdc_hl_2": "Menyajikan demonstrasi deployment interaktif serta memandu sesi praktik laboratorium langkah-demi-langkah bagi 40+ mahasiswa.",
-    "exp_gdc_hl_3": "Membimbing rekan mahasiswa dalam konfigurasi environment server, jaringan cloud, dan workflow terminal SSH.",
+    "exp_gdc_hl_1": "Menyusun 2 modul pembelajaran praktis terkait dasar Cloud Computing dan provisioning VM di GCP Compute Engine.",
+    "exp_gdc_hl_2": "Memandu sesi praktik laboratorium langkah-demi-langkah bagi 40+ mahasiswa.",
+    "exp_gdc_hl_3": "Membantu rekan mahasiswa dalam konfigurasi environment server, jaringan cloud, dan akses terminal SSH.",
 
     "exp_bangkit_role": "Cloud Computing Cohort",
     "exp_bangkit_company": "Bangkit Academy led by Google, GoTo, & Traveloka",
-    "exp_bangkit_sector": "Inkubasi Talenta Digital Nasional",
-    "exp_bangkit_desc": "Terpilih dalam program inkubasi talenta teknologi nasional yang didukung Google. Merancang dan mendeploy RESTful microservices berbasis Node.js dengan keamanan autentikasi JWT, mengintegrasikan model machine learning dan Google Cloud Platform.",
+    "exp_bangkit_sector": "Program Inkubasi Talenta Teknologi",
+    "exp_bangkit_desc": "Mengikuti pelatihan teknis Google dalam bidang Cloud Computing. Mengembangkan REST API backend berbasis Node.js dengan autentikasi JWT untuk aplikasi BabyGrowth dan mendeploy ke Google Cloud Platform.",
     "exp_bangkit_period": "Feb 2024 - Jul 2024",
-    "exp_bangkit_hl_1": "Mengembangkan REST API Node.js dengan autentikasi JWT dan endpoint rekomendasi nutrisi real-time untuk aplikasi BabyGrowth.",
-    "exp_bangkit_hl_2": "Mengelola deployment container di Google Compute Engine dan Cloud Storage dengan penanganan error yang andal.",
-    "exp_bangkit_hl_3": "Meraih penghargaan bergengsi Best Capstone Product di antara 200+ tim mahasiswa se-Indonesia.",
+    "exp_bangkit_hl_1": "Mengembangkan REST API Node.js dengan autentikasi JWT dan endpoint rekomendasi nutrisi untuk aplikasi BabyGrowth.",
+    "exp_bangkit_hl_2": "Mendeploy dan mengelola layanan backend di Google Compute Engine dan Cloud Storage.",
+    "exp_bangkit_hl_3": "Meraih penghargaan Best Capstone Product bersama tim di antara 200+ tim se-Indonesia.",
 
     "exp_smk_role": "Staff Administrasi & IT Support",
     "exp_smk_company": "SMK Angkasa Lanud Husein Sastranegara Bandung",
-    "exp_smk_sector": "Institusi Pendidikan & Infrastruktur Sistem",
-    "exp_smk_desc": "Memelihara keandalan perangkat keras komputer, stabilitas sistem operasi, jaringan Wi-Fi lokal sekolah, dan sistem sharing printer multi-PC, serta mengelola data kesiswaan di Microsoft Excel.",
+    "exp_smk_sector": "Institusi Pendidikan",
+    "exp_smk_desc": "Memelihara keandalan komputer kantor, jaringan Wi-Fi lokal, dan printer sharing, serta membantu pengelolaan data kesiswaan di Microsoft Excel.",
     "exp_smk_period": "Agt 2020 - Jul 2021",
-    "exp_smk_hl_1": "Memelihara stabilitas konektivitas jaringan Wi-Fi dan stasiun kerja PC di lingkungan kantor administrasi sekolah.",
-    "exp_smk_hl_2": "Mengonfigurasi dan memelihara pembagian printer jaringan lokal (LAN) multi-komputer tanpa kendala operasional.",
-    "exp_smk_hl_3": "Mengelola arsip data kesiswaan serta mengotomatisasi rekapitulasi data menggunakan formula lanjutan Microsoft Excel.",
+    "exp_smk_hl_1": "Memelihara stabilitas konektivitas jaringan Wi-Fi dan komputer di lingkungan kantor administrasi.",
+    "exp_smk_hl_2": "Mengonfigurasi dan memelihara pembagian printer jaringan lokal (LAN) multi-komputer.",
+    "exp_smk_hl_3": "Mengelola data kesiswaan serta rekapitulasi data menggunakan formula Microsoft Excel.",
 
     "edu_unpas_name": "Universitas Pasundan",
     "edu_unpas_degree": "Sarjana Teknik Informatika",
     "edu_unpas_period": "2021 - 2025",
 
-    "skills.build": "Pengembangan Frontend",
+    "skills.build": "Frontend Development",
     "skills.data_apis": "Backend & API",
-    "skills.cloud_devops": "Cloud & Infrastruktur",
-    "skills.tools_support": "Operasional IT & Tools"
+    "skills.cloud_devops": "Cloud & Infrastructure",
+    "skills.tools_support": "IT Operations & Tooling"
   }
 }

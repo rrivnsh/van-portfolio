@@ -5,7 +5,7 @@ import {
   Building2,
   Sparkles,
 } from "lucide-react";
-import { FadeContent, AnimatedContent, DarkVeil } from "@/components/bits";
+import { FadeContent, DarkVeil } from "@/components/bits";
 import { motion } from "motion/react";
 
 export const ExperienceSection = () => {
@@ -14,7 +14,7 @@ export const ExperienceSection = () => {
   return (
     <section id="journey" className="w-full space-y-16 sm:space-y-24 scroll-mt-28 relative">
       {/* Full-width 100vw DarkVeil Atmospheric Canvas - Spans Entire Career Journey Seamlessly */}
-      <div className="absolute left-1/2 -translate-x-1/2 w-screen pointer-events-none z-0 -top-28 -bottom-28 h-[calc(100%+220px)] overflow-hidden select-none">
+      <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-28 -bottom-28 h-[calc(100%+220px)] overflow-hidden select-none">
         <DarkVeil
           color="#10b981"
           speed={0.35}
@@ -31,9 +31,11 @@ export const ExperienceSection = () => {
           mouseStrength={0.7}
           intro={false}
         />
-        {/* Soft edge masks */}
-        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-(--color-bg) to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-(--color-bg) to-transparent" />
+        {/* Soft edge masks (Vertical & Horizontal to prevent cutoffs on wide screens) */}
+        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-(--color-bg) to-transparent pointer-events-none z-10" />
+        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-(--color-bg) to-transparent pointer-events-none z-10" />
+        <div className="absolute inset-y-0 left-0 w-28 sm:w-60 bg-gradient-to-r from-(--color-bg) to-transparent pointer-events-none z-10" />
+        <div className="absolute inset-y-0 right-0 w-28 sm:w-60 bg-gradient-to-l from-(--color-bg) to-transparent pointer-events-none z-10" />
       </div>
 
       {/* Section Header */}
@@ -45,14 +47,14 @@ export const ExperienceSection = () => {
               <span>{t("journey.label", "EXPERIENCE")}</span>
             </div>
             <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-normal text-white tracking-tight">
-              {t("journey.heading", "Work Experience & Track Record")}
+              {t("journey.heading", "Work Experience")}
             </h2>
           </div>
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-(--color-surface-raised) text-xs font-mono text-zinc-300">
             <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
             <span>
-              <strong className="text-white">{experienceData.length}</strong> Milestones
+              <strong className="text-white">{experienceData.length}</strong> {t("journey.milestones", "Milestones")}
             </span>
           </div>
         </div>
@@ -93,13 +95,12 @@ export const ExperienceSection = () => {
           const isLatest = idx === 0;
 
           return (
-            <AnimatedContent
+            <FadeContent
               key={exp.id}
-              distance={35}
-              direction="vertical"
-              duration={0.85}
-              ease="power3.out"
-              threshold={0.12}
+              effect="fade"
+              duration={0.6}
+              trigger="mount"
+              delay={idx * 0.1}
             >
               <div
                 className={`group relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start p-6 sm:p-8 -mx-4 sm:-mx-8 rounded-3xl transition-all duration-500 hover:bg-neutral-900/40 hover:backdrop-blur-xs border border-transparent hover:border-white/[0.05] hover:shadow-[0_16px_48px_-12px_rgba(0,0,0,0.5)] ${
@@ -123,12 +124,12 @@ export const ExperienceSection = () => {
                         <>
                           <span className="absolute w-8 h-8 rounded-full bg-emerald-400/25 animate-ping [animation-duration:2.8s] pointer-events-none" />
                           <span className="absolute w-6 h-6 rounded-full bg-emerald-400/30 blur-xs pointer-events-none" />
-                          <span className="relative w-3.5 h-3.5 rounded-full bg-emerald-400 shadow-[0_0_16px_#34d399] ring-4 ring-(--color-bg) group-hover:scale-130 group-hover:shadow-[0_0_24px_#34d399] transition-all duration-300" />
+                          <span className="relative w-3.5 h-3.5 rounded-full bg-emerald-400 shadow-[0_0_16px_#34d399] ring-4 ring-(--color-bg) group-hover:shadow-[0_0_24px_#34d399] transition-all duration-300" />
                         </>
                       ) : (
                         <>
                           <span className="absolute w-6 h-6 rounded-full bg-teal-400/20 blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-                          <span className="relative w-3.5 h-3.5 rounded-full bg-neutral-800 border-2 border-emerald-400/60 shadow-[0_0_10px_rgba(52,211,153,0.3)] ring-4 ring-(--color-bg) group-hover:bg-emerald-400 group-hover:border-emerald-300 group-hover:scale-130 group-hover:shadow-[0_0_20px_#34d399] transition-all duration-300" />
+                          <span className="relative w-3.5 h-3.5 rounded-full bg-neutral-800 border-2 border-emerald-400/60 shadow-[0_0_10px_rgba(52,211,153,0.3)] ring-4 ring-(--color-bg) group-hover:bg-emerald-400 group-hover:border-emerald-300 group-hover:shadow-[0_0_20px_#34d399] transition-all duration-300" />
                         </>
                       )}
                     </div>
@@ -169,7 +170,7 @@ export const ExperienceSection = () => {
                   {exp.highlights && exp.highlights.length > 0 && (
                     <div className="space-y-2.5 pt-2">
                       <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 block font-semibold">
-                        Key Deliverables & Engineering Scope
+                        {t("journey.deliverables_heading", "Key Deliverables & Scope")}
                       </span>
                       <ul className="space-y-2.5 text-sm text-zinc-300 font-normal">
                         {exp.highlights.map((hlKey, hlIdx) => (
@@ -188,13 +189,13 @@ export const ExperienceSection = () => {
                   {exp.tech && exp.tech.length > 0 && (
                     <div className="pt-2 space-y-2">
                       <span className="text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block">
-                        Core Technologies & Focus
+                        {t("journey.technologies_heading", "Core Technologies & Focus")}
                       </span>
                       <div className="flex flex-wrap gap-2">
                         {exp.tech.map((tag) => (
                           <span
                             key={tag}
-                            className="text-xs font-mono px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.06] text-(--color-muted) hover:bg-emerald-500/10 hover:border-emerald-500/30 hover:text-emerald-300 hover:scale-[1.02] active:scale-100 transition-all duration-200 cursor-default"
+                            className="text-xs font-mono px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.06] text-(--color-muted) hover:bg-emerald-500/10 hover:border-emerald-500/30 hover:text-emerald-300 transition-colors duration-200 cursor-default"
                           >
                             {tag}
                           </span>
@@ -204,7 +205,7 @@ export const ExperienceSection = () => {
                   )}
                 </div>
               </div>
-            </AnimatedContent>
+            </FadeContent>
           );
         })}
       </div>

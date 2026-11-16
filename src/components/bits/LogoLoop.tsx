@@ -109,7 +109,7 @@ export default function LogoLoop({
       role="region"
       aria-label={ariaLabel}
       className={`relative overflow-hidden ${className}`}
-      style={{ height: logoHeight + 16, ...style }}
+      style={{ height: logoHeight + 20, ...style }}
     >
       {/* Fade edges */}
       {fadeOut && (
@@ -143,10 +143,11 @@ export default function LogoLoop({
           return (
             <div
               key={i}
+              role="img"
               onMouseEnter={() => handleEnter(i)}
               onMouseLeave={handleLeave}
               title={logo.title}
-              aria-label={logo.title}
+              aria-label={logo.title || "Technology logo"}
               style={{
                 height: logoHeight,
                 display: 'inline-flex',
@@ -156,8 +157,8 @@ export default function LogoLoop({
                 flexShrink: 0,
                 opacity: isHovered ? 1 : muted,
                 color: isHovered && logo.hoverColor ? logo.hoverColor : 'currentColor',
-                transform: isHovered && scaleOnHover ? 'scale(1.2)' : 'scale(1)',
-                transition: 'opacity 0.25s, color 0.25s, transform 0.25s',
+                transform: 'none',
+                transition: 'opacity 0.25s, color 0.25s',
                 cursor: 'default',
               }}
             >

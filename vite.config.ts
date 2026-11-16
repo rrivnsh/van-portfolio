@@ -38,8 +38,18 @@ export default defineConfig({
             if (id.includes("i18next") || id.includes("react-i18next")) {
               return "i18n";
             }
-            if (id.includes("lucide-react")) {
+            if (
+              id.includes("lucide-react") ||
+              id.includes("react-icons")
+            ) {
               return "icons";
+            }
+            if (
+              id.includes("motion") ||
+              id.includes("gsap") ||
+              id.includes("lenis")
+            ) {
+              return "animations";
             }
             return "vendor";
           }

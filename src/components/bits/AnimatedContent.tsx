@@ -72,7 +72,7 @@ export const AnimatedContent = ({
   stagger = 0,
   staggerFrom = 'start',
   trigger = 'scroll',
-  once = false,
+  once = true,
   scrub = false,
   disappearAfter = 0,
   disappearDuration = 0.5,
@@ -184,6 +184,7 @@ export const AnimatedContent = ({
       }
 
       const start = `top ${(1 - threshold) * 100}%`;
+      const end = `bottom top`;
 
       if (scrub) {
         ScrollTrigger.create({
@@ -201,16 +202,17 @@ export const AnimatedContent = ({
         trigger: el,
         scroller,
         start,
-        once,
+        end,
+        once: true,
         onEnter: () => tl.play(),
-        onLeaveBack: once
-          ? undefined
-          : () => {
-              if (mask) gsap.set(targets, { maskImage: mask, webkitMaskImage: mask });
-              tl.reverse();
-            },
-        onEnterBack: once ? undefined : () => tl.play()
+        onEnterBack: () => tl.play(),
       });
+
+      // If already within or past trigger boundary on init, play immediately
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * (1 - threshold)) {
+        tl.play();
+      }
     }, el);
 
     return () => ctx.revert();

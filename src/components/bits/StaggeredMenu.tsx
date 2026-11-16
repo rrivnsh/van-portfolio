@@ -542,6 +542,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           ref={panelRef}
           className="staggered-menu-panel absolute top-0 right-0 h-full flex flex-col overflow-y-auto z-50 pointer-events-auto"
           aria-hidden={!open}
+          inert={!open ? true : undefined}
         >
           <div className="sm-panel-inner flex-1 flex flex-col justify-between">
             {/* Navigation links */}

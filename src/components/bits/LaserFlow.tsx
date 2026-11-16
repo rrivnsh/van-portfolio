@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, type HTMLAttributes, type RefObject } from 'react';
 
+export type LaserFlowDirection = 'forward' | 'backward';
+
 export interface LaserFlowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color'> {
   surfaceRef?: RefObject<HTMLElement | null>;
   beamPosition?: number;
@@ -27,6 +29,9 @@ export interface LaserFlowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'co
   theme?: 'dark' | 'light';
   paused?: boolean;
   dpr?: number;
+  direction?: LaserFlowDirection;
+  reverse?: boolean;
+  scrollDirection?: 'up' | 'down' | null;
 }
 
 type Settings = {
@@ -54,6 +59,9 @@ type Settings = {
   theme: 'dark' | 'light';
   paused: boolean;
   dpr?: number;
+  direction: LaserFlowDirection;
+  reverse: boolean;
+  scrollDirection?: 'up' | 'down' | null;
 };
 
 type Surface = {
@@ -504,6 +512,9 @@ export const LaserFlow = ({
   theme = 'dark',
   paused = false,
   dpr,
+  direction = 'forward',
+  reverse = false,
+  scrollDirection,
   ...rest
 }: LaserFlowProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -534,7 +545,10 @@ export const LaserFlow = ({
     intro,
     theme,
     paused,
-    dpr
+    dpr,
+    direction,
+    reverse,
+    scrollDirection
   };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
@@ -847,7 +861,11 @@ export const LaserFlow = ({
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
       const moving = !s.paused && !reduce;
-      if (moving) state.time += dt * s.speed;
+      const isBackward = s.direction === 'backward' || s.reverse || s.scrollDirection === 'up';
+      if (moving) {
+        const flight = isBackward ? -2.2 : 1.0;
+        state.time += dt * s.speed * flight;
+      }
       const introducing = state.introTime < INTRO_END;
       if (introducing) state.introTime = Math.min(INTRO_END, state.introTime + dt);
 
@@ -909,15 +927,18 @@ export const LaserFlow = ({
       if (isNowVisible) {
         if (!visible) {
           visible = true;
-          if (!hasIntroduced && settingsRef.current.intro && !reduce) {
+          const s = settingsRef.current;
+          const isBackward = s.direction === 'backward' || s.reverse || s.scrollDirection === 'up';
+          if (!hasIntroduced && s.intro && !reduce) {
             hasIntroduced = true;
-            state.introTime = 0;
+            state.introTime = isBackward ? INTRO_END : 0;
           }
           last = 0;
           wake();
         }
       } else {
         visible = false;
+        hasIntroduced = false;
       }
     }, { threshold: 0.05 });
     intersection.observe(container);
