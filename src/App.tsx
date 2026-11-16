@@ -1,5 +1,4 @@
 import { useState, useCallback, useEffect } from "react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   OverviewSection,
   ProjectsSection,
@@ -30,9 +29,6 @@ function App() {
 
   const handleLoadingComplete = useCallback(() => {
     setIsLoading(false);
-    setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 150);
   }, []);
 
   const {

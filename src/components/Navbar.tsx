@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import ppvan from "@/assets/images/ppvan.png";
+import ppvan from "@/assets/images/ppvan.webp";
 import { StaggeredMenu, StarBorder } from "@/components/bits";
 import { contactData } from "@/config/contactData";
 
