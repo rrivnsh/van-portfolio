@@ -174,9 +174,9 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch pt-8 sm:pt-10">
           {/* Left Meta Column: Refined Engineering Dossier & Capability Card */}
           <div className="lg:col-span-5 p-6 sm:p-7 rounded-3xl bg-neutral-900/70 border border-white/[0.08] backdrop-blur-md flex flex-col justify-between shadow-[0_16px_48px_-12px_rgba(0,0,0,0.6)] space-y-4">
-            {/* Header: Pulsing status & domain badge */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
+            {/* Header: Pulsing status & dynamic domain tech badge */}
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 shrink-0">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -185,26 +185,31 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
                   {t("hero.focus_stack_badge", "Focus & Stack")}
                 </span>
               </div>
-              <span className="font-mono text-[10px] text-(--color-muted) tracking-wider uppercase">
-                Bandung, ID
-              </span>
-            </div>
-
-            {/* Rotating Engineering Focus Title - Fluid CSS Slide & Crossfade */}
-            <div className="h-10 flex items-center overflow-hidden">
               <div
-                className={`flex items-baseline justify-between w-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                className={`transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   fadeState === "in"
                     ? "opacity-100 translate-y-0"
-                    : "opacity-0 -translate-y-2 pointer-events-none"
+                    : "opacity-0 -translate-y-1 pointer-events-none"
                 }`}
               >
-                <span className="font-serif text-2xl sm:text-3xl text-white tracking-tight">
-                  {focusDomains[currentFocusIndex].title}
-                </span>
-                <span className="text-xs font-mono text-emerald-400/90 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
+                <span className="text-xs font-mono text-emerald-400/90 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20 shrink-0">
                   {focusDomains[currentFocusIndex].tag}
                 </span>
+              </div>
+            </div>
+
+            {/* Rotating Engineering Focus Title - Full Width Editorial Heading */}
+            <div className="py-1">
+              <div
+                className={`transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  fadeState === "in"
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 -translate-y-1 pointer-events-none"
+                }`}
+              >
+                <h3 className="font-serif text-2xl sm:text-3xl text-white tracking-tight leading-tight">
+                  {focusDomains[currentFocusIndex].title}
+                </h3>
               </div>
             </div>
 
