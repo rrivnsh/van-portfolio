@@ -165,7 +165,7 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
               borderWidth={2}
               blurAmount={0}
               unfocusedOpacity={0.85}
-              className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[7.2rem] font-normal tracking-tight text-(--color-fg) leading-[1.05]"
+              className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[7.2rem] font-normal tracking-normal text-(--color-fg) leading-[1.05]"
             />
           </FadeContent>
         </div>
@@ -220,26 +220,26 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
                 <span className="text-emerald-400/80">{t("hero.web_cloud", "Web & Cloud")}</span>
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
-                <div className="px-3.5 py-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-all space-y-0.5 group">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                <div className="px-4 py-3 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-all space-y-0.5 group">
                   <span className="text-[10px] font-mono text-(--color-muted) block uppercase tracking-wider">
                     {t("hero.stack_client", "Client / UI")}
                   </span>
                   <span className="text-xs font-mono font-medium text-white block">Vue · React · TS</span>
                 </div>
-                <div className="px-3.5 py-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-all space-y-0.5 group">
+                <div className="px-4 py-3 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-all space-y-0.5 group">
                   <span className="text-[10px] font-mono text-(--color-muted) block uppercase tracking-wider">
                     {t("hero.stack_backend", "Backend / API")}
                   </span>
                   <span className="text-xs font-mono font-medium text-white block">Node · Laravel · REST</span>
                 </div>
-                <div className="px-3.5 py-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-all space-y-0.5 group">
+                <div className="px-4 py-3 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-all space-y-0.5 group">
                   <span className="text-[10px] font-mono text-(--color-muted) block uppercase tracking-wider">
                     {t("hero.stack_data", "Data & Cloud")}
                   </span>
                   <span className="text-xs font-mono font-medium text-white block">PostgreSQL · GCP</span>
                 </div>
-                <div className="px-3.5 py-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-all space-y-0.5 group">
+                <div className="px-4 py-3 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-all space-y-0.5 group">
                   <span className="text-[10px] font-mono text-(--color-muted) block uppercase tracking-wider">
                     {t("hero.stack_styling", "Styling & Engine")}
                   </span>
@@ -291,7 +291,7 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-4 mt-auto w-full sm:w-auto">
+            <div className="flex flex-wrap items-center gap-3 pt-5 mt-auto">
               <StarBorder
                 as="button"
                 onClick={() => handleNavigate("work")}
@@ -393,7 +393,7 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
             <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
             <span>{t("overview.approach_label", "Working Approach")}</span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-5xl md:text-5xl font-normal tracking-tight text-white leading-[1.12]">
+          <h2 className="font-serif text-3xl sm:text-5xl md:text-5xl font-normal tracking-normal text-white leading-[1.12]">
             {t("overview.approach_heading", "Keep it clear, build what works, and keep learning along the way.")}
           </h2>
           <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
@@ -436,14 +436,14 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
                 tiltStrength={0}
                 className="w-full min-h-[360px] sm:min-h-[380px]"
               >
-                <div className="flex flex-col justify-between h-full min-h-[330px] sm:min-h-[340px] p-4 sm:p-6 space-y-5 sm:space-y-6">
+                <div className="flex flex-col justify-between h-full min-h-[330px] sm:min-h-[340px] p-6 sm:p-8 space-y-6 sm:space-y-7">
                   {/* Top Bar: Icon, Tagline, Number */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-white/[0.06] border border-white/[0.08] shrink-0">
                         {pillar.icon}
                       </div>
-                      <span className="text-[10px] sm:text-xs font-mono text-emerald-400 font-medium px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 truncate max-w-[190px] sm:max-w-none">
+                      <span className="text-[10px] sm:text-xs font-mono text-emerald-400 font-medium px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 whitespace-nowrap shrink-0">
                         {pillar.tagline}
                       </span>
                     </div>
@@ -454,7 +454,7 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
 
                   {/* Body Content */}
                   <div className="space-y-2.5 py-1">
-                    <h3 className="font-serif text-2xl sm:text-4xl text-white tracking-tight">
+                    <h3 className="font-serif text-2xl sm:text-4xl text-white tracking-normal">
                       {pillar.title}
                     </h3>
                     <p className="text-sm sm:text-lg text-(--color-muted) leading-relaxed font-light max-w-3xl">

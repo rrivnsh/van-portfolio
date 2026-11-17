@@ -474,7 +474,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                   draggable={false}
                 />
               ) : (
-                <span className="font-mono text-base font-semibold tracking-tight text-white">
+                <span className="font-mono text-base font-semibold text-white">
                   rrivnsh
                 </span>
               )}

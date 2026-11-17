@@ -46,7 +46,7 @@ export const ExperienceSection = () => {
               <Briefcase className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
               <span>{t("journey.label", "EXPERIENCE")}</span>
             </div>
-            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-normal text-white tracking-tight">
+            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-normal text-white tracking-normal">
               {t("journey.heading", "Work Experience")}
             </h2>
           </div>
@@ -168,13 +168,13 @@ export const ExperienceSection = () => {
 
                   {/* Key Deliverables & Achievements Highlights */}
                   {exp.highlights && exp.highlights.length > 0 && (
-                    <div className="space-y-2.5 pt-2">
+                    <div className="space-y-3 pt-3">
                       <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 block font-semibold">
                         {t("journey.deliverables_heading", "Key Deliverables & Scope")}
                       </span>
-                      <ul className="space-y-2.5 text-sm text-zinc-300 font-normal">
+                      <ul className="space-y-3 text-sm sm:text-[15px] text-zinc-300 font-normal">
                         {exp.highlights.map((hlKey, hlIdx) => (
-                          <li key={hlIdx} className="flex items-start gap-3 group/item">
+                          <li key={hlIdx} className="flex items-start gap-3.5 group/item">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0 shadow-[0_0_8px_#34d399] group-hover/item:scale-135 transition-transform duration-200" />
                             <span className="leading-relaxed group-hover/item:text-white transition-colors duration-200">
                               {t(hlKey)}
@@ -187,11 +187,11 @@ export const ExperienceSection = () => {
 
                   {/* Tech competency pills */}
                   {exp.tech && exp.tech.length > 0 && (
-                    <div className="pt-2 space-y-2">
+                    <div className="pt-3 space-y-2.5">
                       <span className="text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block">
                         {t("journey.technologies_heading", "Core Technologies & Focus")}
                       </span>
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap gap-2.5">
                         {exp.tech.map((tag) => (
                           <span
                             key={tag}

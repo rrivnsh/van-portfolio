@@ -21,7 +21,6 @@ export interface LogoLoopProps {
   logoHeight?: number;
   gap?: number;
   hoverSpeed?: number;
-  scaleOnHover?: boolean;
   muted?: number;
   fadeOut?: boolean;
   ariaLabel?: string;
@@ -36,7 +35,6 @@ export default function LogoLoop({
   logoHeight = 32,
   gap = 40,
   hoverSpeed = 0,
-  scaleOnHover = false,
   muted = 0.4,
   fadeOut = true,
   ariaLabel = 'Logo loop',

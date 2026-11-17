@@ -223,7 +223,7 @@ export const ProjectDetailModal = ({
                   </div>
                   <h2
                     id="modal-title"
-                    className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-(--color-fg) leading-tight"
+                    className="font-serif text-3xl sm:text-4xl font-normal tracking-normal text-(--color-fg) leading-tight"
                   >
                     {project.title}
                   </h2>

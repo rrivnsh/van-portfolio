@@ -129,7 +129,7 @@ export const Navbar = ({ activeSection, onNavigateSection }: NavbarProps) => {
                 aria-hidden="true"
               />
             </div>
-            <span className="font-mono text-sm sm:text-base font-semibold tracking-tight text-white group-hover:opacity-80 transition-opacity">
+            <span className="font-mono text-sm sm:text-base font-semibold text-white group-hover:opacity-80 transition-opacity">
               rrivnsh
             </span>
           </button>
@@ -228,7 +228,7 @@ export const Navbar = ({ activeSection, onNavigateSection }: NavbarProps) => {
                   aria-hidden="true"
                 />
               </div>
-              <span className="font-mono text-sm font-semibold tracking-tight text-white group-hover:opacity-80 transition-opacity">
+              <span className="font-mono text-sm font-semibold text-white group-hover:opacity-80 transition-opacity">
                 rrivnsh
               </span>
             </button>

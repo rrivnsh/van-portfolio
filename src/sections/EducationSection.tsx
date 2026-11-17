@@ -23,7 +23,7 @@ export const EducationSection = () => {
               <GraduationCap className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
               <span>{t("education.label", "EDUCATION & ACADEMICS")}</span>
             </div>
-            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-normal text-white tracking-tight">
+            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-normal text-white tracking-normal">
               {t("education.heading", "Education & Background")}
             </h2>
           </div>
@@ -104,22 +104,22 @@ export const EducationSection = () => {
                     <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 block font-semibold">
                       {t("education.highlights_heading", "Key Academic Highlights & Honors")}
                     </span>
-                    <ul className="space-y-2.5 text-sm text-zinc-300 font-normal">
-                      <li className="flex items-start gap-2.5">
+                    <ul className="space-y-3 text-sm text-zinc-300 font-normal">
+                      <li className="flex items-start gap-3.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0" />
                         <span className="leading-relaxed">
                           <strong className="font-semibold text-white">{t("education.hl1_title")}:</strong>{" "}
                           {t("education.hl1_desc")}
                         </span>
                       </li>
-                      <li className="flex items-start gap-2.5">
+                      <li className="flex items-start gap-3.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0" />
                         <span className="leading-relaxed">
                           <strong className="font-semibold text-white">{t("education.hl2_title")}:</strong>{" "}
                           {t("education.hl2_desc")}
                         </span>
                       </li>
-                      <li className="flex items-start gap-2.5">
+                      <li className="flex items-start gap-3.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
                         <span className="leading-relaxed">
                           <strong className="font-medium text-(--color-fg)">{t("education.hl3_title")}:</strong>{" "}
@@ -130,11 +130,11 @@ export const EducationSection = () => {
                   </div>
 
                   {/* Core Academic Competency Pills */}
-                  <div className="pt-2 space-y-2">
+                  <div className="pt-3 space-y-2.5">
                     <span className="text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block">
                       {t("education.disciplines_heading", "Core Academic Disciplines")}
                     </span>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2.5">
                       {[
                         { key: "software_engineering", fallback: "Software Engineering" },
                         { key: "distributed_systems", fallback: "Distributed Systems" },

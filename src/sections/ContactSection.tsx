@@ -74,7 +74,7 @@ export const ContactSection = () => {
               <MessageSquare className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
               <span>{t("contact.label", "START A CONVERSATION")}</span>
             </div>
-            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-normal text-white tracking-tight">
+            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-normal text-white tracking-normal">
               {t("contact.heading_line1", "Have an idea or project in mind?")}
             </h2>
           </div>
@@ -100,7 +100,7 @@ export const ContactSection = () => {
                   </span>
                   <span className="opacity-60">{t("contact.step1_subtitle", "Interactive Generator")}</span>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2.5">
                   {intents.map((intent) => {
                     const isSelected = selectedIntent === intent.id;
                     return (
@@ -145,8 +145,8 @@ export const ContactSection = () => {
             </div>
 
             {/* Step 03: Primary & Secondary Actions */}
-            <div className="pt-4 space-y-4">
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+            <div className="pt-5 space-y-4">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto">
                 {/* Launch Mail Client */}
                 <StarBorder
                   as="a"

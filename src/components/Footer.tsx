@@ -56,7 +56,7 @@ export const Footer = () => {
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span>{t("footer.stay_in_touch", "Stay In Touch")}</span>
               </div>
-              <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight text-white leading-[1.05] text-balance">
+              <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-normal tracking-normal text-white leading-[1.05] text-balance">
                 {t("footer.heading", "Let's Build Something Great Together.")}
               </h2>
               <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed max-w-lg">

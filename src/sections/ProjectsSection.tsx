@@ -41,7 +41,7 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
               <Sparkles className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
               <span>{t("projects.label", "SELECTED WORK")}</span>
             </div>
-            <h2 className="font-serif text-4xl sm:text-6xl md:text-7xl font-normal text-white tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+            <h2 className="font-serif text-4xl sm:text-6xl md:text-7xl font-normal text-white tracking-normal drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
               {t("projects.heading", "Featured Projects")}
             </h2>
           </div>
@@ -142,10 +142,10 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
 
               {/* Metrics chips */}
               {tavio.metrics && (
-                <div className="grid grid-cols-3 gap-2 sm:gap-2.5 pt-1">
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1.5">
                   {tavio.metrics.map((m) => (
-                    <div key={m.label} className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-(--color-surface-raised)/70 space-y-0.5 sm:space-y-1">
-                      <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block truncate">
+                    <div key={m.label} className="p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-(--color-surface-raised)/70 space-y-0.5 sm:space-y-1">
+                      <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-(--color-muted) block truncate">
                         {m.label}
                       </span>
                       <span className="font-mono text-xs sm:text-sm font-semibold text-(--color-fg) block truncate">
@@ -262,10 +262,10 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
 
               {/* Metrics chips */}
               {babygrowth.metrics && (
-                <div className="grid grid-cols-3 gap-2 sm:gap-2.5 pt-1">
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1.5">
                   {babygrowth.metrics.map((m) => (
-                    <div key={m.label} className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-(--color-surface-raised)/70 space-y-0.5 sm:space-y-1">
-                      <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block truncate">
+                    <div key={m.label} className="p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-(--color-surface-raised)/70 space-y-0.5 sm:space-y-1">
+                      <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-(--color-muted) block truncate">
                         {m.label}
                       </span>
                       <span className="font-mono text-xs sm:text-sm font-semibold text-(--color-fg) block truncate">
@@ -429,10 +429,10 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
 
               {/* Metrics chips */}
               {sixsafe.metrics && (
-                <div className="grid grid-cols-3 gap-2 sm:gap-2.5 pt-1">
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1.5">
                   {sixsafe.metrics.map((m) => (
-                    <div key={m.label} className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-(--color-surface-raised)/70 space-y-0.5 sm:space-y-1">
-                      <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block truncate">
+                    <div key={m.label} className="p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-(--color-surface-raised)/70 space-y-0.5 sm:space-y-1">
+                      <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-(--color-muted) block truncate">
                         {m.label}
                       </span>
                       <span className="font-mono text-xs sm:text-sm font-semibold text-(--color-fg) block truncate">
@@ -516,7 +516,7 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
           <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 block font-semibold">
             {t("projects.more_label", "MORE SELECTED WORK")}
           </span>
-          <h3 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-white tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+          <h3 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-white tracking-normal drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
             {t("projects.more_heading", "Management Systems & Progressive Web Apps")}
           </h3>
         </div>
@@ -565,9 +565,9 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
 
                   {/* Metrics chips */}
                   {proj.metrics && (
-                    <div className="grid grid-cols-2 gap-2 pt-1">
+                    <div className="grid grid-cols-2 gap-2.5 pt-1.5">
                       {proj.metrics.map((m) => (
-                        <div key={m.label} className="p-2.5 rounded-xl bg-(--color-surface-raised)/80 space-y-0.5">
+                        <div key={m.label} className="p-3 rounded-xl bg-(--color-surface-raised)/80 space-y-0.5">
                           <span className="text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block">
                             {m.label}
                           </span>
@@ -579,11 +579,11 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
                     </div>
                   )}
 
-                  <div className="flex flex-wrap gap-1.5 pt-1">
+                  <div className="flex flex-wrap gap-2 pt-1.5">
                     {proj.tech.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-(--color-surface-raised) text-(--color-fg)"
+                        className="text-xs font-mono px-3 py-1 rounded-full bg-(--color-surface-raised) text-(--color-fg)"
                       >
                         {tag}
                       </span>

@@ -157,7 +157,7 @@ export const SkillsSection = () => {
               <Cpu className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
               <span>{t("skills_section.label", "TOOLBOX & CAPABILITIES")}</span>
             </div>
-            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-normal text-white tracking-tight">
+            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-normal text-white tracking-normal">
               {t("skills_section.heading", "Skills & Technologies")}
             </h2>
           </div>
@@ -181,7 +181,6 @@ export const SkillsSection = () => {
             logoHeight={52}
             gap={68}
             hoverSpeed={0}
-            scaleOnHover={false}
             muted={0.45}
             fadeOut
             ariaLabel="Technologies marquee"
@@ -274,7 +273,7 @@ export const SkillsSection = () => {
                   <span className="text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block">
                     {t("skills_section.tech_header", "Technologies & Frameworks")}
                   </span>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2.5">
                     {pillar.skills.map((skill) => (
                       <div
                         key={skill}
@@ -288,7 +287,7 @@ export const SkillsSection = () => {
                 </div>
 
                 {/* Focus Bar */}
-                <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs font-mono text-(--color-muted)">
+                <div className="pt-4 mt-1 border-t border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs font-mono text-(--color-muted)">
                   <span className="inline-flex items-center gap-1.5 text-emerald-500 font-medium shrink-0">
                     <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                     <span>{t("skills_section.focus_label", "Focus & Capability")}</span>
