@@ -24,6 +24,9 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
   const [activeModalProject, setActiveModalProject] = useState<ProjectData | null>(null);
 
   const tavioCardRef = useRef<HTMLDivElement>(null);
+  const babygrowthCardRef = useRef<HTMLDivElement>(null);
+  const sixsafeCardRef = useRef<HTMLDivElement>(null);
+  const moreProjectsRef = useRef<HTMLDivElement>(null);
 
   const tavio = projectsData[0]; // Tavio.id
   const babygrowth = projectsData[1]; // BabyGrowth
@@ -223,11 +226,33 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
           WATERFALL STAGE 02: BabyGrowth (Story Left, Visual Right)
           ========================================================================= */}
       <div className="relative">
-        {/* Full-width Ambient Atmosphere on BabyGrowth (Emerald/Teal Aura) */}
-        <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-28 -bottom-28 overflow-hidden select-none" aria-hidden="true">
-          <div className="absolute top-1/3 right-1/4 w-[700px] h-[400px] rounded-full bg-emerald-500/8 blur-[140px] pointer-events-none" />
-          <div className="absolute inset-y-0 left-0 w-44 sm:w-96 bg-gradient-to-r from-(--color-bg) to-transparent pointer-events-none z-10" />
-          <div className="absolute inset-y-0 right-0 w-44 sm:w-96 bg-gradient-to-l from-(--color-bg) to-transparent pointer-events-none z-10" />
+        {/* Full-width LaserFlow Illuminator on BabyGrowth */}
+        <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-24 -bottom-28 overflow-hidden select-none">
+          <LaserFlow
+            surfaceRef={babygrowthCardRef}
+            color="#10b981"
+            beamPosition={0.72}
+            intensity={1.8}
+            flare={1.5}
+            spread={1.5}
+            spill={1.0}
+            fog={0.25}
+            dust={1.6}
+            streaks={1.5}
+            dots={1}
+            pulse={1.5}
+            speed={scrollDirection === "up" ? 2.5 : 1.0}
+            direction={scrollDirection === "up" ? "backward" : "forward"}
+            scrollDirection={scrollDirection}
+            intro={true}
+            theme="dark"
+            mouseInteraction={true}
+          />
+          {/* Seamless gradient edge transitions */}
+          <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-y-0 left-0 w-44 sm:w-96 bg-gradient-to-r from-(--color-bg) via-(--color-bg)/60 to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-y-0 right-0 w-44 sm:w-96 bg-gradient-to-l from-(--color-bg) via-(--color-bg)/60 to-transparent pointer-events-none z-10" />
         </div>
 
         <FadeContent effect="fade" duration={0.6} trigger="mount">
@@ -339,6 +364,7 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
 
             {/* Visual Media */}
             <div
+              ref={babygrowthCardRef}
               onClick={() => setActiveModalProject(babygrowth)}
               className="lg:col-span-7 group relative rounded-3xl overflow-hidden aspect-[16/10] bg-(--color-surface-raised) cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-300 order-1 lg:order-2"
             >
@@ -369,17 +395,40 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
           WATERFALL STAGE 03: SixSafe.id (Visual Left, Story Right)
           ========================================================================= */}
       <div className="relative">
-        {/* Full-width Ambient Atmosphere on SixSafe (Indigo/Purple Aura) */}
-        <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-28 -bottom-28 overflow-hidden select-none" aria-hidden="true">
-          <div className="absolute top-1/3 left-1/4 w-[700px] h-[400px] rounded-full bg-indigo-500/8 blur-[140px] pointer-events-none" />
-          <div className="absolute inset-y-0 left-0 w-44 sm:w-96 bg-gradient-to-r from-(--color-bg) to-transparent pointer-events-none z-10" />
-          <div className="absolute inset-y-0 right-0 w-44 sm:w-96 bg-gradient-to-l from-(--color-bg) to-transparent pointer-events-none z-10" />
+        {/* Full-width LaserFlow Illuminator on SixSafe */}
+        <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-24 -bottom-28 overflow-hidden select-none">
+          <LaserFlow
+            surfaceRef={sixsafeCardRef}
+            color="#6366f1"
+            beamPosition={0.28}
+            intensity={1.8}
+            flare={1.5}
+            spread={1.5}
+            spill={1.0}
+            fog={0.25}
+            dust={1.6}
+            streaks={1.5}
+            dots={1}
+            pulse={1.5}
+            speed={scrollDirection === "up" ? 2.5 : 1.0}
+            direction={scrollDirection === "up" ? "backward" : "forward"}
+            scrollDirection={scrollDirection}
+            intro={true}
+            theme="dark"
+            mouseInteraction={true}
+          />
+          {/* Seamless gradient edge transitions */}
+          <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-y-0 left-0 w-44 sm:w-96 bg-gradient-to-r from-(--color-bg) via-(--color-bg)/60 to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-y-0 right-0 w-44 sm:w-96 bg-gradient-to-l from-(--color-bg) via-(--color-bg)/60 to-transparent pointer-events-none z-10" />
         </div>
 
         <FadeContent effect="fade" duration={0.6} trigger="mount">
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
             {/* Visual Media */}
             <div
+              ref={sixsafeCardRef}
               onClick={() => setActiveModalProject(sixsafe)}
               className="lg:col-span-7 group relative rounded-3xl overflow-hidden aspect-[16/10] bg-(--color-surface-raised) cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-300"
             >
@@ -522,15 +571,40 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
         </div>
 
         <div className="relative">
-          {/* Full-width Ambient Atmosphere for More Selected Work Cards (Sky Aura) */}
-          <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-20 -bottom-28 overflow-hidden select-none" aria-hidden="true">
-            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[800px] h-[350px] rounded-full bg-sky-500/7 blur-[140px] pointer-events-none" />
-            <div className="absolute inset-y-0 left-0 w-44 sm:w-96 bg-gradient-to-r from-(--color-bg) to-transparent pointer-events-none z-10" />
-            <div className="absolute inset-y-0 right-0 w-44 sm:w-96 bg-gradient-to-l from-(--color-bg) to-transparent pointer-events-none z-10" />
+          {/* Full-width LaserFlow Illuminator on More Selected Work */}
+          <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-24 -bottom-28 overflow-hidden select-none">
+            <LaserFlow
+              surfaceRef={moreProjectsRef}
+              color="#0284c7"
+              beamPosition={0.5}
+              intensity={1.6}
+              flare={1.4}
+              spread={1.8}
+              spill={1.0}
+              fog={0.25}
+              dust={1.5}
+              streaks={1.4}
+              dots={1}
+              pulse={1.4}
+              speed={scrollDirection === "up" ? 2.5 : 1.0}
+              direction={scrollDirection === "up" ? "backward" : "forward"}
+              scrollDirection={scrollDirection}
+              intro={true}
+              theme="dark"
+              mouseInteraction={true}
+            />
+            {/* Seamless gradient edge transitions */}
+            <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
+            <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
+            <div className="absolute inset-y-0 left-0 w-44 sm:w-96 bg-gradient-to-r from-(--color-bg) via-(--color-bg)/60 to-transparent pointer-events-none z-10" />
+            <div className="absolute inset-y-0 right-0 w-44 sm:w-96 bg-gradient-to-l from-(--color-bg) via-(--color-bg)/60 to-transparent pointer-events-none z-10" />
           </div>
 
           <FadeContent effect="fade" duration={0.6} trigger="mount">
-            <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div
+              ref={moreProjectsRef}
+              className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8"
+            >
             {[apotek, ewastepas].map((proj, idx) => (
               <div
                 key={proj.id}

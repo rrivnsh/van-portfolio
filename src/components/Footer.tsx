@@ -201,7 +201,7 @@ export const Footer = () => {
           <div className="flex flex-wrap items-center gap-2">
             <span>© {new Date().getFullYear()} Muhamad Rivan Sahronie.</span>
             <span className="opacity-40">·</span>
-            <span>{t("footer.built_with", "Built with React, TypeScript & Tailwind CSS.")}</span>
+            <span>{t("footer.rights", "All rights reserved.")}</span>
           </div>
 
           <div className="flex items-center gap-2 text-(--color-fg)">
