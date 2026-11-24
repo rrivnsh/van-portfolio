@@ -1,56 +1,32 @@
-# Muhamad Rivan Sahronie — Portfolio Website
+# Muhamad Rivan Sahronie
 
-A personal portfolio website built with React 19, TypeScript, Tailwind CSS v4, and Vite. Designed with an editorial aesthetic, smooth scroll orchestration, bilingual localization, and full responsive support across desktop, tablet, and mobile devices.
+Personal portfolio and selected software engineering projects. Built with React 19, TypeScript, Tailwind CSS v4, and Vite.
 
-Live Website: [rivan.me](https://rivan.me)
+**Live**: [rivan.me](https://rivan.me)
 
 ---
 
-## Highlights & Features
+## Overview
 
-- **Performance & Standards**: Achieved 100/100 across Accessibility, Best Practices, SEO, and Agentic Browsing in Google Lighthouse audits.
-- **Scroll & Animation Orchestration**: Built-in Lenis smooth scrolling paired with GSAP and Motion for fluid section transitions without layout shifts.
-- **Bilingual Localization (i18n)**: Instant switching between English and Indonesian with natural, industry-standard tech terminology.
-- **Full Responsiveness**: Tested across mobile (390px), tablet (820px), and desktop viewports with zero horizontal overflow.
-- **Accessibility & Motion Preference**: Native support for `prefers-reduced-motion`, high-contrast text ratios, and full keyboard navigation.
-- **Featured Works**: Detailed case studies and technical documentation for projects including Tavio.id (production e-commerce), BabyGrowth (Bangkit 2024 Best Capstone Product), and SixSafe.id (cybersecurity training portal).
+A clean, responsive personal portfolio focused on clear presentation, accessible layouts, and dependable performance across mobile, tablet, and desktop devices.
+
+- **Frontend**: React 19, TypeScript, Tailwind CSS v4
+- **Animation**: Motion, GSAP, Lenis smooth scroll
+- **Localization**: Bilingual support (English & Indonesian)
+- **Structure**: Modular section architecture with code splitting
 
 ---
 
 ## Tech Stack
 
-| Layer | Technologies |
+| Layer | Tools |
 | :--- | :--- |
-| **Frontend Framework** | React 19, TypeScript |
-| **Styling & Design Tokens** | Tailwind CSS v4, CSS Variables |
-| **Animation & Motion** | Motion, GSAP (ScrollTrigger), Lenis |
-| **Internationalization** | i18next, react-i18next |
-| **Icons & UI** | Lucide React, React Icons |
-| **Build & Tooling** | Vite (Rolldown), ESLint |
-
----
-
-## Project Structure
-
-```text
-van-portfolio/
-├── public/                 # Static assets, robots.txt, sitemap.xml, .well-known/ard.json
-├── src/
-│   ├── assets/             # Project screenshots, profile images, and CVs
-│   ├── components/         # Global layout components (Navbar, Footer, Modal, etc.)
-│   │   └── bits/           # Reusable micro-animations & visual components
-│   ├── config/             # Project data, experience milestones, and links
-│   ├── context/            # Global theme and application state
-│   ├── hooks/              # Custom hooks (navigation, clock, etc.)
-│   ├── locales/            # i18n translation dictionaries (en, id)
-│   ├── sections/           # Core page sections (Hero, Works, Experience, Skills, Education, Contact)
-│   ├── types.d.ts          # TypeScript global declarations
-│   ├── App.tsx             # Main page container and flow
-│   └── main.tsx            # React application entry point
-├── package.json
-├── vite.config.ts          # Vite build, chunk splitting, and plugin config
-└── README.md
-```
+| **Framework** | React 19, TypeScript |
+| **Styling** | Tailwind CSS v4 |
+| **Animation & Scroll** | Motion, GSAP, Lenis |
+| **Localization** | i18next, react-i18next |
+| **Icons** | Lucide React, React Icons |
+| **Bundler & Tooling** | Vite, ESLint |
 
 ---
 
@@ -58,68 +34,59 @@ van-portfolio/
 
 ### Prerequisites
 
-- Node.js (v18 or higher recommended)
+- Node.js (v18 or higher)
 - [pnpm](https://pnpm.io/) package manager
 
-### Installation
-
-Clone the repository and install dependencies:
+### Installation & Development
 
 ```bash
+# Clone the repository
 git clone https://github.com/rrivnsh/van-portfolio.git
 cd van-portfolio
+
+# Install dependencies
 pnpm install
-```
 
-### Development
-
-Start the local development server:
-
-```bash
+# Start local development server
 pnpm dev
-```
 
-### Production Build
-
-Create an optimized production bundle:
-
-```bash
+# Create optimized production build
 pnpm build
-```
 
-Preview the production build locally:
-
-```bash
+# Preview production build locally
 pnpm preview
-```
 
-### Code Quality & Type Check
-
-Run ESLint and TypeScript validation:
-
-```bash
+# Run linting and type check
 pnpm lint
 npx tsc --noEmit
 ```
 
 ---
 
-## Lighthouse Benchmark
+## Project Structure
 
-Audited with Google Lighthouse 13:
-
-- **Accessibility**: 100 / 100
-- **Best Practices**: 100 / 100
-- **SEO**: 100 / 100
-- **Agentic Browsing**: 100 / 100
+```text
+van-portfolio/
+├── public/                 # Static assets, robots.txt, sitemap.xml
+├── src/
+│   ├── assets/             # Project screenshots, avatar, and CV documents
+│   ├── components/         # Layout & modular interface components
+│   ├── config/             # Project metadata and timeline content
+│   ├── context/            # Global theme context
+│   ├── hooks/              # Custom navigation and interaction hooks
+│   ├── locales/            # Translation files (en, id)
+│   ├── sections/           # Page sections (Overview, Projects, Experience, etc.)
+│   ├── App.tsx             # Root application component
+│   └── main.tsx            # Application entry point
+├── package.json
+└── vite.config.ts
+```
 
 ---
 
-## Contact & Connect
+## Contact
 
-- **Name**: Muhamad Rivan Sahronie
-- **Role**: Software Engineer & Web Developer
-- **Location**: Bandung, West Java, Indonesia
-- **Email**: muhamadrivansahronie@gmail.com
+- **Website**: [rivan.me](https://rivan.me)
 - **GitHub**: [@rrivnsh](https://github.com/rrivnsh)
 - **LinkedIn**: [linkedin.com/in/rrivnsh](https://linkedin.com/in/rrivnsh)
+- **Email**: muhamadrivansahronie@gmail.com

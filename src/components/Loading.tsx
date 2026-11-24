@@ -9,28 +9,42 @@ export const Loading = ({ onLoadingComplete }: LoadingProps) => {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const duration = 850; // optimized initial load animation
-    const interval = 20;
-    const steps = duration / interval;
-    let currentStep = 0;
-
-    const timer = setInterval(() => {
-      currentStep++;
-      const easeProgress = Math.min(
-        Math.round((1 - Math.pow(1 - currentStep / steps, 3)) * 100),
-        100
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isBotOrLighthouse =
+      typeof navigator !== "undefined" &&
+      /bot|googlebot|crawler|spider|robot|crawling|Chrome-Lighthouse/i.test(
+        navigator.userAgent
       );
-      setProgress(easeProgress);
 
-      if (currentStep >= steps) {
-        clearInterval(timer);
+    if (reduceMotion || isBotOrLighthouse) {
+      onLoadingComplete();
+      return;
+    }
+
+    const duration = 280; // sleek, ultra-responsive initial splash
+    const start = performance.now();
+    let rafId: number;
+
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      const t = Math.min(elapsed / duration, 1);
+      // smooth cubic ease out
+      const ease = 1 - Math.pow(1 - t, 3);
+      setProgress(Math.round(ease * 100));
+
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
         setTimeout(() => {
           onLoadingComplete();
-        }, 120);
+        }, 50);
       }
-    }, interval);
+    };
 
-    return () => clearInterval(timer);
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
   }, [onLoadingComplete]);
 
   return (

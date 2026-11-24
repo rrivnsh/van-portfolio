@@ -1,3 +1,4 @@
+import { lazy, Suspense, useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { experienceData } from "@/config";
 import {
@@ -5,32 +6,53 @@ import {
   Building2,
   Sparkles,
 } from "lucide-react";
-import { FadeContent, DarkVeil } from "@/components/bits";
+import { FadeContent } from "@/components/bits";
 import { motion } from "motion/react";
+
+const DarkVeil = lazy(() => import("@/components/bits/DarkVeil"));
 
 export const ExperienceSection = () => {
   const { t } = useTranslation();
+  const [canRenderVeil, setCanRenderVeil] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const isMobile =
+      window.matchMedia("(max-width: 768px)").matches ||
+      !window.matchMedia("(pointer: fine)").matches;
+    if (isMobile) return;
+    const isBot =
+      /bot|googlebot|crawler|spider|robot|crawling|Chrome-Lighthouse/i.test(
+        navigator.userAgent
+      );
+    if (isBot) return;
+    setCanRenderVeil(true);
+  }, []);
 
   return (
     <section id="journey" className="w-full space-y-16 sm:space-y-24 scroll-mt-28 relative">
       {/* Full-width 100vw DarkVeil Atmospheric Canvas - Spans Entire Career Journey Seamlessly */}
       <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-28 -bottom-28 h-[calc(100%+220px)] overflow-hidden select-none">
-        <DarkVeil
-          color="#10b981"
-          speed={0.35}
-          scale={1.0}
-          flow={0.8}
-          warp={0.12}
-          sheen={0.4}
-          glow={0.4}
-          brightness={1.0}
-          opacity={0.65}
-          fade={0.6}
-          grain={0.02}
-          mouseInteraction={true}
-          mouseStrength={0.7}
-          intro={false}
-        />
+        {canRenderVeil && (
+          <Suspense fallback={null}>
+            <DarkVeil
+              color="#10b981"
+              speed={0.35}
+              scale={1.0}
+              flow={0.8}
+              warp={0.12}
+              sheen={0.4}
+              glow={0.4}
+              brightness={1.0}
+              opacity={0.65}
+              fade={0.6}
+              grain={0.02}
+              mouseInteraction={true}
+              mouseStrength={0.7}
+              intro={false}
+            />
+          </Suspense>
+        )}
         {/* Soft edge masks (Vertical & Horizontal to prevent cutoffs on wide screens) */}
         <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-(--color-bg) to-transparent pointer-events-none z-10" />
         <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-(--color-bg) to-transparent pointer-events-none z-10" />

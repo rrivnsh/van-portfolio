@@ -36,33 +36,43 @@ export const useSectionNavigation = () => {
     }
     window.scrollTo(0, 0);
 
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.5,
-      orientation: "vertical",
-    });
-
-    lenisRef.current = lenis;
-    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
-    lenis.scrollTo(0, { immediate: true });
-
-    // Connect Lenis to GSAP ScrollTrigger & track scroll direction
+    let lenisInstance: Lenis | null = null;
+    let updateTickerFn: ((time: number) => void) | null = null;
     let idleTimer: ReturnType<typeof setTimeout>;
 
-    lenis.on("scroll", (e: { direction: number; velocity: number }) => {
-      ScrollTrigger.update();
-      clearTimeout(idleTimer);
-      if (e.direction === -1 || e.velocity < -0.1) {
-        setScrollDirection("up");
-        idleTimer = setTimeout(() => {
+    const initTimer = setTimeout(() => {
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        touchMultiplier: 1.5,
+        orientation: "vertical",
+      });
+
+      lenisInstance = lenis;
+      lenisRef.current = lenis;
+      (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+
+      lenis.on("scroll", (e: { direction: number; velocity: number }) => {
+        ScrollTrigger.update();
+        clearTimeout(idleTimer);
+        if (e.direction === -1 || e.velocity < -0.1) {
+          setScrollDirection("up");
+          idleTimer = setTimeout(() => {
+            setScrollDirection("down");
+          }, 1200);
+        } else if (e.direction === 1 || e.velocity > 0.1) {
           setScrollDirection("down");
-        }, 1200);
-      } else if (e.direction === 1 || e.velocity > 0.1) {
-        setScrollDirection("down");
-      }
-    });
+        }
+      });
+
+      updateTickerFn = (time: number) => {
+        lenis.raf(time * 1000);
+      };
+
+      gsap.ticker.add(updateTickerFn);
+      gsap.ticker.lagSmoothing(500, 33);
+    }, 60);
 
     const handleWheel = (e: WheelEvent) => {
       clearTimeout(idleTimer);
@@ -77,24 +87,22 @@ export const useSectionNavigation = () => {
     };
     window.addEventListener("wheel", handleWheel, { passive: true });
 
-    const updateTicker = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(updateTicker);
-    gsap.ticker.lagSmoothing(0);
-
     const handleBeforeUnload = () => {
       window.scrollTo(0, 0);
     };
     window.addEventListener("beforeunload", handleBeforeUnload);
 
     return () => {
+      clearTimeout(initTimer);
       clearTimeout(idleTimer);
       window.removeEventListener("wheel", handleWheel);
       window.removeEventListener("beforeunload", handleBeforeUnload);
-      gsap.ticker.remove(updateTicker);
-      lenis.destroy();
+      if (updateTickerFn) {
+        gsap.ticker.remove(updateTickerFn);
+      }
+      if (lenisInstance) {
+        lenisInstance.destroy();
+      }
       lenisRef.current = null;
       delete (window as unknown as { __lenis?: Lenis }).__lenis;
     };

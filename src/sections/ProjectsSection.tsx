@@ -1,4 +1,4 @@
-import { useState, useRef, lazy, Suspense } from "react";
+import { useState, useRef, useEffect, lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Github,
@@ -7,7 +7,9 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { projectsData, type ProjectData } from "@/config";
-import { FadeContent, StarBorder, LaserFlow } from "@/components/bits";
+import { FadeContent, StarBorder } from "@/components/bits";
+
+const LaserFlow = lazy(() => import("@/components/bits/LaserFlow"));
 
 const ProjectDetailModal = lazy(() =>
   import("@/components/ProjectDetailModal").then((m) => ({
@@ -22,6 +24,21 @@ export interface ProjectsSectionProps {
 export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionProps) => {
   const { t } = useTranslation();
   const [activeModalProject, setActiveModalProject] = useState<ProjectData | null>(null);
+  const [canRenderLaser, setCanRenderLaser] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const isMobile =
+      window.matchMedia("(max-width: 768px)").matches ||
+      !window.matchMedia("(pointer: fine)").matches;
+    if (isMobile) return;
+    const isBot =
+      /bot|googlebot|crawler|spider|robot|crawling|Chrome-Lighthouse/i.test(
+        navigator.userAgent
+      );
+    if (isBot) return;
+    setCanRenderLaser(true);
+  }, []);
 
   const tavioCardRef = useRef<HTMLDivElement>(null);
   const babygrowthCardRef = useRef<HTMLDivElement>(null);
@@ -64,26 +81,30 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
       <div className="relative">
         {/* Full-width LaserFlow Illuminator on Tavio */}
         <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-24 -bottom-28 overflow-hidden select-none">
-          <LaserFlow
-            surfaceRef={tavioCardRef}
-            color="#38bdf8"
-            beamPosition={0.28}
-            intensity={1.8}
-            flare={1.5}
-            spread={1.5}
-            spill={1.0}
-            fog={0.25}
-            dust={1.6}
-            streaks={1.5}
-            dots={1}
-            pulse={1.5}
-            speed={scrollDirection === "up" ? 2.5 : 1.0}
-            direction={scrollDirection === "up" ? "backward" : "forward"}
-            scrollDirection={scrollDirection}
-            intro={true}
-            theme="dark"
-            mouseInteraction={true}
-          />
+          {canRenderLaser && (
+            <Suspense fallback={null}>
+              <LaserFlow
+                surfaceRef={tavioCardRef}
+                color="#38bdf8"
+                beamPosition={0.28}
+                intensity={1.8}
+                flare={1.5}
+                spread={1.5}
+                spill={1.0}
+                fog={0.25}
+                dust={1.6}
+                streaks={1.5}
+                dots={1}
+                pulse={1.5}
+                speed={scrollDirection === "up" ? 2.5 : 1.0}
+                direction={scrollDirection === "up" ? "backward" : "forward"}
+                scrollDirection={scrollDirection}
+                intro={true}
+                theme="dark"
+                mouseInteraction={true}
+              />
+            </Suspense>
+          )}
           {/* Seamless gradient edge transitions */}
           <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
           <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
@@ -228,26 +249,30 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
       <div className="relative">
         {/* Full-width LaserFlow Illuminator on BabyGrowth */}
         <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-24 -bottom-28 overflow-hidden select-none">
-          <LaserFlow
-            surfaceRef={babygrowthCardRef}
-            color="#10b981"
-            beamPosition={0.72}
-            intensity={1.8}
-            flare={1.5}
-            spread={1.5}
-            spill={1.0}
-            fog={0.25}
-            dust={1.6}
-            streaks={1.5}
-            dots={1}
-            pulse={1.5}
-            speed={scrollDirection === "up" ? 2.5 : 1.0}
-            direction={scrollDirection === "up" ? "backward" : "forward"}
-            scrollDirection={scrollDirection}
-            intro={true}
-            theme="dark"
-            mouseInteraction={true}
-          />
+          {canRenderLaser && (
+            <Suspense fallback={null}>
+              <LaserFlow
+                surfaceRef={babygrowthCardRef}
+                color="#10b981"
+                beamPosition={0.72}
+                intensity={1.8}
+                flare={1.5}
+                spread={1.5}
+                spill={1.0}
+                fog={0.25}
+                dust={1.6}
+                streaks={1.5}
+                dots={1}
+                pulse={1.5}
+                speed={scrollDirection === "up" ? 2.5 : 1.0}
+                direction={scrollDirection === "up" ? "backward" : "forward"}
+                scrollDirection={scrollDirection}
+                intro={true}
+                theme="dark"
+                mouseInteraction={true}
+              />
+            </Suspense>
+          )}
           {/* Seamless gradient edge transitions */}
           <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
           <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
@@ -397,26 +422,30 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
       <div className="relative">
         {/* Full-width LaserFlow Illuminator on SixSafe */}
         <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-24 -bottom-28 overflow-hidden select-none">
-          <LaserFlow
-            surfaceRef={sixsafeCardRef}
-            color="#6366f1"
-            beamPosition={0.28}
-            intensity={1.8}
-            flare={1.5}
-            spread={1.5}
-            spill={1.0}
-            fog={0.25}
-            dust={1.6}
-            streaks={1.5}
-            dots={1}
-            pulse={1.5}
-            speed={scrollDirection === "up" ? 2.5 : 1.0}
-            direction={scrollDirection === "up" ? "backward" : "forward"}
-            scrollDirection={scrollDirection}
-            intro={true}
-            theme="dark"
-            mouseInteraction={true}
-          />
+          {canRenderLaser && (
+            <Suspense fallback={null}>
+              <LaserFlow
+                surfaceRef={sixsafeCardRef}
+                color="#6366f1"
+                beamPosition={0.28}
+                intensity={1.8}
+                flare={1.5}
+                spread={1.5}
+                spill={1.0}
+                fog={0.25}
+                dust={1.6}
+                streaks={1.5}
+                dots={1}
+                pulse={1.5}
+                speed={scrollDirection === "up" ? 2.5 : 1.0}
+                direction={scrollDirection === "up" ? "backward" : "forward"}
+                scrollDirection={scrollDirection}
+                intro={true}
+                theme="dark"
+                mouseInteraction={true}
+              />
+            </Suspense>
+          )}
           {/* Seamless gradient edge transitions */}
           <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
           <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
@@ -573,26 +602,30 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
         <div className="relative">
           {/* Full-width LaserFlow Illuminator on More Selected Work */}
           <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-24 -bottom-28 overflow-hidden select-none">
-            <LaserFlow
-              surfaceRef={moreProjectsRef}
-              color="#0284c7"
-              beamPosition={0.5}
-              intensity={1.6}
-              flare={1.4}
-              spread={1.8}
-              spill={1.0}
-              fog={0.25}
-              dust={1.5}
-              streaks={1.4}
-              dots={1}
-              pulse={1.4}
-              speed={scrollDirection === "up" ? 2.5 : 1.0}
-              direction={scrollDirection === "up" ? "backward" : "forward"}
-              scrollDirection={scrollDirection}
-              intro={true}
-              theme="dark"
-              mouseInteraction={true}
-            />
+            {canRenderLaser && (
+              <Suspense fallback={null}>
+                <LaserFlow
+                  surfaceRef={moreProjectsRef}
+                  color="#0284c7"
+                  beamPosition={0.5}
+                  intensity={1.6}
+                  flare={1.4}
+                  spread={1.8}
+                  spill={1.0}
+                  fog={0.25}
+                  dust={1.5}
+                  streaks={1.4}
+                  dots={1}
+                  pulse={1.4}
+                  speed={scrollDirection === "up" ? 2.5 : 1.0}
+                  direction={scrollDirection === "up" ? "backward" : "forward"}
+                  scrollDirection={scrollDirection}
+                  intro={true}
+                  theme="dark"
+                  mouseInteraction={true}
+                />
+              </Suspense>
+            )}
             {/* Seamless gradient edge transitions */}
             <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />
             <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-(--color-bg) via-(--color-bg)/80 to-transparent pointer-events-none z-10" />

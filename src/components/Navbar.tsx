@@ -122,6 +122,10 @@ export const Navbar = ({ activeSection, onNavigateSection }: NavbarProps) => {
               <img
                 src={ppvan}
                 alt="rrivnsh"
+                width={32}
+                height={32}
+                loading="eager"
+                decoding="async"
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover"
               />
               <span
@@ -221,6 +225,10 @@ export const Navbar = ({ activeSection, onNavigateSection }: NavbarProps) => {
                 <img
                   src={ppvan}
                   alt="rrivnsh"
+                  width={28}
+                  height={28}
+                  loading="eager"
+                  decoding="async"
                   className="w-7 h-7 rounded-full object-cover"
                 />
                 <span

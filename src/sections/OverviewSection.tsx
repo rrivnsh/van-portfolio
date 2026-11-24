@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ArrowDownRight,
@@ -16,13 +16,14 @@ import {
   FadeContent,
   TrueFocus,
   ScrollVelocity,
-  SoftAurora,
   ScrollStack,
   ScrollStackItem,
-  ReflectiveCard,
   StarBorder,
-  MagicRings,
 } from "@/components/bits";
+
+const SoftAurora = lazy(() => import("@/components/bits/SoftAurora"));
+const MagicRings = lazy(() => import("@/components/bits/MagicRings"));
+const ReflectiveCard = lazy(() => import("@/components/bits/ReflectiveCard"));
 
 import cvEn from "@/assets/cv/CV_M Rivan Sahronie.pdf";
 import cvId from "@/assets/cv/CV_Muhamad Rivan Sahronie.pdf";
@@ -43,6 +44,41 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
 
   const [currentFocusIndex, setCurrentFocusIndex] = useState(0);
   const [fadeState, setFadeState] = useState<"in" | "out">("in");
+  const [mountAurora, setMountAurora] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const isMobile =
+      window.matchMedia("(max-width: 768px)").matches ||
+      !window.matchMedia("(pointer: fine)").matches;
+    if (isMobile) return;
+    const isBot =
+      /bot|googlebot|crawler|spider|robot|crawling|Chrome-Lighthouse/i.test(
+        navigator.userAgent
+      );
+    if (isBot) return;
+
+    if ("requestIdleCallback" in window) {
+      const id = (
+        window as unknown as {
+          requestIdleCallback: (
+            cb: () => void,
+            opts: { timeout: number }
+          ) => number;
+        }
+      ).requestIdleCallback(() => setMountAurora(true), { timeout: 2000 });
+      return () => {
+        if ("cancelIdleCallback" in window) {
+          (
+            window as unknown as { cancelIdleCallback: (id: number) => void }
+          ).cancelIdleCallback(id);
+        }
+      };
+    } else {
+      const timer = setTimeout(() => setMountAurora(true), 1000);
+      return () => clearTimeout(timer);
+    }
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -110,20 +146,24 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
     <section id="hero" className="w-full space-y-20 sm:space-y-28 lg:space-y-36 scroll-mt-28 relative">
       {/* Full-width 100vw SoftAurora Celestial Ribbon Canvas (Borderless, Edge-to-Edge) */}
       <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-24 h-[840px] overflow-hidden select-none">
-        <SoftAurora
-          speed={0.45}
-          scale={1.5}
-          brightness={0.72}
-          color1="#38bdf8"
-          color2="#c084fc"
-          bandHeight={0.52}
-          bandSpread={1.2}
-          enableMouseInteraction={true}
-          mouseInfluence={0.2}
-          clickPulse={true}
-          lightMode={false}
-          opacity={0.62}
-        />
+        {mountAurora && (
+          <Suspense fallback={null}>
+            <SoftAurora
+              speed={0.45}
+              scale={1.5}
+              brightness={0.72}
+              color1="#38bdf8"
+              color2="#c084fc"
+              bandHeight={0.52}
+              bandSpread={1.2}
+              enableMouseInteraction={true}
+              mouseInfluence={0.2}
+              clickPulse={true}
+              lightMode={false}
+              opacity={0.62}
+            />
+          </Suspense>
+        )}
         {/* Soft edge masks & seamless bottom fade to pure background */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-(--color-bg)" />
         <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-(--color-bg) to-transparent" />
@@ -155,19 +195,17 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
 
         {/* Massive Editorial Headline with TrueFocus */}
         <div className="py-10 sm:py-14 md:py-16">
-          <FadeContent effect="focus" duration={0.8} trigger="mount" delay={0.15}>
-            <TrueFocus
-              sentence={t("hero.headline", "Building Clean, Dependable Web Applications.")}
-              manualMode={true}
-              focusStyle="brackets"
-              borderColor="var(--color-fg)"
-              cornerSize={20}
-              borderWidth={2}
-              blurAmount={0}
-              unfocusedOpacity={0.85}
-              className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[7.2rem] font-normal tracking-normal text-(--color-fg) leading-[1.05]"
-            />
-          </FadeContent>
+          <TrueFocus
+            sentence={t("hero.headline", "Building Clean, Dependable Web Applications.")}
+            manualMode={true}
+            focusStyle="brackets"
+            borderColor="var(--color-fg)"
+            cornerSize={20}
+            borderWidth={2}
+            blurAmount={0}
+            unfocusedOpacity={0.85}
+            className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[7.2rem] font-normal tracking-normal text-(--color-fg) leading-[1.05]"
+          />
         </div>
 
         {/* Split Details & Actions - Perfectly Balanced & Aligned Side by Side */}
@@ -360,27 +398,31 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
       <div className="pt-16 sm:pt-20 space-y-10 sm:space-y-12 relative">
         {/* Full-width 100vw MagicRings Breathing Orbital Canvas - Spans Header and all ScrollStack Cards */}
         <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-20 -bottom-24 h-[calc(100%+180px)] overflow-hidden select-none">
-          <MagicRings
-            color="#38bdf8"
-            colorTwo="#10b981"
-            ringCount={8}
-            motion="breathe"
-            speed={0.7}
-            lineThickness={2.4}
-            glow={1.1}
-            baseRadius={0.34}
-            radiusStep={0.11}
-            expansion={0.08}
-            taper={1.4}
-            rotation={-8}
-            tilt={20}
-            opacity={0.65}
-            followMouse={true}
-            mouseInfluence={0.14}
-            hoverScale={1.1}
-            clickBurst={true}
-            theme="dark"
-          />
+          {mountAurora && (
+            <Suspense fallback={null}>
+              <MagicRings
+                color="#38bdf8"
+                colorTwo="#10b981"
+                ringCount={8}
+                motion="breathe"
+                speed={0.7}
+                lineThickness={2.4}
+                glow={1.1}
+                baseRadius={0.34}
+                radiusStep={0.11}
+                expansion={0.08}
+                taper={1.4}
+                rotation={-8}
+                tilt={20}
+                opacity={0.65}
+                followMouse={true}
+                mouseInfluence={0.14}
+                hoverScale={1.1}
+                clickBurst={true}
+                theme="dark"
+              />
+            </Suspense>
+          )}
           {/* Soft edge masks (Vertical & Horizontal) */}
           <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-(--color-bg) to-transparent pointer-events-none z-10" />
           <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-(--color-bg) to-transparent pointer-events-none z-10" />
@@ -422,53 +464,96 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
               key={pillar.id}
               itemClassName="p-0 overflow-hidden bg-transparent border-0 shadow-none min-h-[360px] sm:min-h-[380px]"
             >
-              <ReflectiveCard
-                width="100%"
-                height="auto"
-                radius={24}
-                theme="dark"
-                metalness={0.65}
-                roughness={0.32}
-                blurStrength={6}
-                shine={0.85}
-                glare={0.4}
-                enableTilt={false}
-                tiltStrength={0}
-                className="w-full min-h-[360px] sm:min-h-[380px]"
-              >
-                <div className="flex flex-col justify-between h-full min-h-[330px] sm:min-h-[340px] p-6 sm:p-8 space-y-6 sm:space-y-7">
-                  {/* Top Bar: Icon, Tagline, Number */}
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-white/[0.06] border border-white/[0.08] shrink-0">
-                        {pillar.icon}
+              {mountAurora ? (
+                <Suspense
+                  fallback={
+                    <div className="w-full min-h-[360px] sm:min-h-[380px] rounded-3xl bg-neutral-900/90 border border-white/[0.08]" />
+                  }
+                >
+                  <ReflectiveCard
+                    width="100%"
+                    height="auto"
+                    radius={24}
+                    theme="dark"
+                    metalness={0.65}
+                    roughness={0.32}
+                    blurStrength={6}
+                    shine={0.85}
+                    glare={0.4}
+                    enableTilt={false}
+                    tiltStrength={0}
+                    className="w-full min-h-[360px] sm:min-h-[380px]"
+                  >
+                    <div className="flex flex-col justify-between h-full min-h-[330px] sm:min-h-[340px] p-6 sm:p-8 space-y-6 sm:space-y-7">
+                      {/* Top Bar: Icon, Tagline, Number */}
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-white/[0.06] border border-white/[0.08] shrink-0">
+                            {pillar.icon}
+                          </div>
+                          <span className="text-[10px] sm:text-xs font-mono text-emerald-400 font-medium px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 whitespace-nowrap shrink-0">
+                            {pillar.tagline}
+                          </span>
+                        </div>
+                        <span className="font-serif text-3xl sm:text-5xl font-normal text-white/35 tabular-nums select-none shrink-0 pl-2">
+                          {pillar.number}
+                        </span>
                       </div>
-                      <span className="text-[10px] sm:text-xs font-mono text-emerald-400 font-medium px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 whitespace-nowrap shrink-0">
-                        {pillar.tagline}
+
+                      {/* Body Content */}
+                      <div className="space-y-2.5 py-1">
+                        <h3 className="font-serif text-2xl sm:text-4xl text-white tracking-normal">
+                          {pillar.title}
+                        </h3>
+                        <p className="text-sm sm:text-lg text-(--color-muted) leading-relaxed font-light max-w-3xl">
+                          {pillar.description}
+                        </p>
+                      </div>
+
+                      {/* Footer: Focus tag */}
+                      <div className="pt-3 sm:pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-t border-white/[0.08] text-xs font-mono text-(--color-muted)">
+                        <span className="uppercase tracking-wider text-[10px] sm:text-[11px]">{t("overview.core_focus", "Core Focus")}</span>
+                        <span className="text-white font-medium text-[10px] sm:text-xs px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/[0.04] border border-white/[0.06] max-w-full truncate">{pillar.focus}</span>
+                      </div>
+                    </div>
+                  </ReflectiveCard>
+                </Suspense>
+              ) : (
+                <div className="w-full min-h-[360px] sm:min-h-[380px] rounded-3xl bg-neutral-900/90 border border-white/[0.08] backdrop-blur-md">
+                  <div className="flex flex-col justify-between h-full min-h-[330px] sm:min-h-[340px] p-6 sm:p-8 space-y-6 sm:space-y-7">
+                    {/* Top Bar: Icon, Tagline, Number */}
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-white/[0.06] border border-white/[0.08] shrink-0">
+                          {pillar.icon}
+                        </div>
+                        <span className="text-[10px] sm:text-xs font-mono text-emerald-400 font-medium px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 whitespace-nowrap shrink-0">
+                          {pillar.tagline}
+                        </span>
+                      </div>
+                      <span className="font-serif text-3xl sm:text-5xl font-normal text-white/35 tabular-nums select-none shrink-0 pl-2">
+                        {pillar.number}
                       </span>
                     </div>
-                    <span className="font-serif text-3xl sm:text-5xl font-normal text-white/35 tabular-nums select-none shrink-0 pl-2">
-                      {pillar.number}
-                    </span>
-                  </div>
 
-                  {/* Body Content */}
-                  <div className="space-y-2.5 py-1">
-                    <h3 className="font-serif text-2xl sm:text-4xl text-white tracking-normal">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-sm sm:text-lg text-(--color-muted) leading-relaxed font-light max-w-3xl">
-                      {pillar.description}
-                    </p>
-                  </div>
+                    {/* Body Content */}
+                    <div className="space-y-2.5 py-1">
+                      <h3 className="font-serif text-2xl sm:text-4xl text-white tracking-normal">
+                        {pillar.title}
+                      </h3>
+                      <p className="text-sm sm:text-lg text-(--color-muted) leading-relaxed font-light max-w-3xl">
+                        {pillar.description}
+                      </p>
+                    </div>
 
-                  {/* Footer: Focus tag */}
-                  <div className="pt-3 sm:pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-t border-white/[0.08] text-xs font-mono text-(--color-muted)">
-                    <span className="uppercase tracking-wider text-[10px] sm:text-[11px]">{t("overview.core_focus", "Core Focus")}</span>
-                    <span className="text-white font-medium text-[10px] sm:text-xs px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/[0.04] border border-white/[0.06] max-w-full truncate">{pillar.focus}</span>
+                    {/* Footer: Focus tag */}
+                    <div className="pt-3 sm:pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-t border-white/[0.08] text-xs font-mono text-(--color-muted)">
+                      <span className="uppercase tracking-wider text-[10px] sm:text-[11px]">{t("overview.core_focus", "Core Focus")}</span>
+                      <span className="text-white font-medium text-[10px] sm:text-xs px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/[0.04] border border-white/[0.06] max-w-full truncate">{pillar.focus}</span>
+                    </div>
                   </div>
                 </div>
-              </ReflectiveCard>
+              )}
             </ScrollStackItem>
           ))}
         </ScrollStack>

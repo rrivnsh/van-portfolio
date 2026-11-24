@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, useState, type FC } from 'react';
+import { useEffect, useRef, useState, type FC } from 'react';
 import { motion, useReducedMotion, type Transition } from 'motion/react';
 
 interface TrueFocusProps {
@@ -38,8 +38,6 @@ const FRAME_GAP = 10;
 const SMOOTH_EASE = [0.65, 0, 0.35, 1] as const;
 const SMOOTH_CSS = 'cubic-bezier(0.65, 0, 0.35, 1)';
 const SPRING_CSS = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
-
-const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 export const TrueFocus: FC<TrueFocusProps> = ({
   sentence = 'True Focus',
@@ -91,7 +89,7 @@ export const TrueFocus: FC<TrueFocusProps> = ({
     return () => clearInterval(interval);
   }, [manualMode, animationDuration, pauseBetweenAnimations, words.length, order]);
 
-  useIsomorphicLayoutEffect(() => {
+  useEffect(() => {
     const container = containerRef.current;
     const word = wordRefs.current[activeIndex];
     if (!container || !word) return;
