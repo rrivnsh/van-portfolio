@@ -17,7 +17,7 @@ Muhamad Rivan Sahronie is a software engineer specializing in modern web applica
 - [SixSafe.id](https://sixsafe.id): Cybersecurity awareness training portal built with Laravel.
 
 ## Contact & Links
-- Website: https://rivan.me
+- Website: https://mrivans.my.id
 - Email: muhamadrivansahronie@gmail.com
 - GitHub: https://github.com/rrivnsh
 - LinkedIn: https://linkedin.com/in/muhamadrivansahronie

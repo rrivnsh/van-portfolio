@@ -2,7 +2,7 @@
 
 Personal portfolio and selected software engineering projects. Built with React 19, TypeScript, Tailwind CSS v4, and Vite.
 
-**Live**: [rivan.me](https://rivan.me)
+**Live**: [mrivans.my.id](https://mrivans.my.id)
 
 ---
 
@@ -86,7 +86,7 @@ van-portfolio/
 
 ## Contact
 
-- **Website**: [rivan.me](https://rivan.me)
+- **Website**: [mrivans.my.id](https://mrivans.my.id)
 - **GitHub**: [@rrivnsh](https://github.com/rrivnsh)
 - **LinkedIn**: [linkedin.com/in/rrivnsh](https://linkedin.com/in/rrivnsh)
 - **Email**: muhamadrivansahronie@gmail.com

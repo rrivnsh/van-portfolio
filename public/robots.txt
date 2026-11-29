@@ -16,4 +16,4 @@ User-agent: PerplexityBot
 Allow: /
 
 # Sitemaps
-Sitemap: https://rivan.me/sitemap.xml
+Sitemap: https://mrivans.my.id/sitemap.xml
