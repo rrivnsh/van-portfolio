@@ -140,7 +140,7 @@ export const SkillsSection = () => {
       : domainPillars.filter((p) => p.id === activeCategory);
 
   return (
-    <section id="capabilities" className="section-cv w-full space-y-12 sm:space-y-16 scroll-mt-28 relative">
+    <section id="capabilities" className="w-full space-y-12 sm:space-y-16 scroll-mt-28 relative">
       {/* Full-width 100vw Seamless Ambient Accent Atmosphere (Zero Clipping, Zero Cutoffs) */}
       <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-24 -bottom-28 overflow-hidden select-none" aria-hidden="true">
         <div

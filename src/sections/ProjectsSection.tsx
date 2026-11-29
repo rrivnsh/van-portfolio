@@ -39,7 +39,7 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
   const ewastepas = projectsData[4]; // EWastepas
 
   return (
-    <section id="work" className="section-cv w-full space-y-20 sm:space-y-28 lg:space-y-36 scroll-mt-28 relative">
+    <section id="work" className="w-full space-y-20 sm:space-y-28 lg:space-y-36 scroll-mt-28 relative">
       {/* Header - High Z-Index & Drop Shadow so background never slices text */}
       <FadeContent effect="fade" duration={0.6} trigger="mount">
         <div className="relative z-20 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6">

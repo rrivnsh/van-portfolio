@@ -11,7 +11,7 @@ export const ExperienceSection = () => {
   const { t } = useTranslation();
 
   return (
-    <section id="journey" className="section-cv w-full space-y-16 sm:space-y-24 scroll-mt-28 relative">
+    <section id="journey" className="w-full space-y-16 sm:space-y-24 scroll-mt-28 relative">
       {/* Subtle borderless ambient radial-gradient glow (no harsh edges, zero WebGL overhead) */}
       <div
         className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-24 -bottom-24 overflow-hidden select-none"
@@ -83,7 +83,7 @@ export const ExperienceSection = () => {
               delay={idx * 0.1}
             >
               <div
-                className={`group relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start p-6 sm:p-8 -mx-4 sm:-mx-8 rounded-3xl transition-colors duration-300 lg:hover:bg-neutral-900/40 border border-transparent lg:hover:border-white/[0.05] ${
+                className={`group relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start p-6 sm:p-8 -mx-4 sm:-mx-8 rounded-[28px] overflow-hidden transition-[background-color,border-color,box-shadow] duration-300 lg:hover:bg-neutral-900/45 border border-transparent lg:hover:border-white/[0.07] lg:hover:shadow-[0_16px_48px_-12px_rgba(0,0,0,0.5)] ${
                   idx !== 0 ? "mt-4 sm:mt-8" : ""
                 }`}
               >

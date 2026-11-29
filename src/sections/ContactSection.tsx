@@ -65,7 +65,7 @@ export const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="section-cv w-full space-y-12 sm:space-y-16 scroll-mt-28 relative">
+    <section id="contact" className="w-full space-y-12 sm:space-y-16 scroll-mt-28 relative">
       {/* Header Deck */}
       <FadeContent effect="fade" duration={0.6} trigger="mount">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6">

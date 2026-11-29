@@ -153,11 +153,6 @@ textarea:focus-visible {
 }
 
 /* Smooth section transitions without layout skips */
-.section-cv {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
-}
-
 @keyframes logo-loop-left {
   0% {
     transform: translate3d(0, 0, 0);

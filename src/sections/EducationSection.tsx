@@ -7,7 +7,7 @@ export const EducationSection = () => {
   const { t } = useTranslation();
 
   return (
-    <section id="foundations" className="section-cv w-full space-y-12 sm:space-y-16 scroll-mt-28 relative">
+    <section id="foundations" className="w-full space-y-12 sm:space-y-16 scroll-mt-28 relative">
       {/* Subtle ambient CSS accent glow */}
       <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-20 -bottom-24 overflow-hidden select-none" aria-hidden="true">
         <div
