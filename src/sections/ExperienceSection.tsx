@@ -1,4 +1,3 @@
-import { lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import { experienceData } from "@/config";
 import {
@@ -7,43 +6,31 @@ import {
   Sparkles,
 } from "lucide-react";
 import { FadeContent } from "@/components/bits";
-import { useIsDesktopCapable } from "@/hooks/useDeviceCapabilities";
-
-const DarkVeil = lazy(() => import("@/components/bits/DarkVeil"));
 
 export const ExperienceSection = () => {
   const { t } = useTranslation();
-  const canRenderVeil = useIsDesktopCapable();
 
   return (
     <section id="journey" className="section-cv w-full space-y-16 sm:space-y-24 scroll-mt-28 relative">
-      {/* Full-width 100vw DarkVeil Atmospheric Canvas - Spans Entire Career Journey Seamlessly */}
-      <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-28 -bottom-28 h-[calc(100%+220px)] overflow-hidden select-none">
-        {canRenderVeil && (
-          <Suspense fallback={null}>
-            <DarkVeil
-              color="#10b981"
-              speed={0.35}
-              scale={1.0}
-              flow={0.8}
-              warp={0.12}
-              sheen={0.4}
-              glow={0.4}
-              brightness={1.0}
-              opacity={0.65}
-              fade={0.6}
-              grain={0.02}
-              mouseInteraction={true}
-              mouseStrength={0.7}
-              intro={false}
-            />
-          </Suspense>
-        )}
-        {/* Soft edge masks (Vertical & Horizontal to prevent cutoffs on wide screens) */}
-        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-(--color-bg) to-transparent pointer-events-none z-10" />
-        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-(--color-bg) to-transparent pointer-events-none z-10" />
-        <div className="absolute inset-y-0 left-0 w-28 sm:w-60 bg-gradient-to-r from-(--color-bg) to-transparent pointer-events-none z-10" />
-        <div className="absolute inset-y-0 right-0 w-28 sm:w-60 bg-gradient-to-l from-(--color-bg) to-transparent pointer-events-none z-10" />
+      {/* Subtle borderless ambient radial-gradient glow (no harsh edges, zero WebGL overhead) */}
+      <div
+        className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-24 -bottom-24 overflow-hidden select-none"
+        aria-hidden="true"
+      >
+        <div
+          className="absolute top-[10%] right-[12%] w-[780px] h-[520px] rounded-full pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, rgba(16, 185, 129, 0.07) 0%, rgba(20, 184, 166, 0.025) 38%, rgba(16, 185, 129, 0) 70%)",
+          }}
+        />
+        <div
+          className="absolute bottom-[8%] left-[8%] w-[720px] h-[480px] rounded-full pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, rgba(56, 189, 248, 0.05) 0%, rgba(16, 185, 129, 0.02) 40%, rgba(16, 185, 129, 0) 70%)",
+          }}
+        />
       </div>
 
       {/* Section Header */}
