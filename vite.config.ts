@@ -42,12 +42,14 @@ export default defineConfig({
             ) {
               return "icons";
             }
-            if (
-              id.includes("motion") ||
-              id.includes("gsap") ||
-              id.includes("lenis")
-            ) {
-              return "animations";
+            if (id.includes("motion")) {
+              return "motion";
+            }
+            if (id.includes("gsap")) {
+              return "gsap";
+            }
+            if (id.includes("lenis")) {
+              return "lenis";
             }
             return "vendor";
           }

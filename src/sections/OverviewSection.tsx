@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect, useRef, memo, lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import {
   ArrowDownRight,
@@ -20,6 +20,7 @@ import {
   ScrollStackItem,
   StarBorder,
 } from "@/components/bits";
+import { checkIsDesktopCapable } from "@/hooks/useDeviceCapabilities";
 
 const SoftAurora = lazy(() => import("@/components/bits/SoftAurora"));
 const MagicRings = lazy(() => import("@/components/bits/MagicRings"));
@@ -28,6 +29,97 @@ const ReflectiveCard = lazy(() => import("@/components/bits/ReflectiveCard"));
 import cvEn from "@/assets/cv/CV_M Rivan Sahronie.pdf";
 import cvId from "@/assets/cv/CV_Muhamad Rivan Sahronie.pdf";
 
+interface FocusDomain {
+  title: string;
+  tag: string;
+}
+
+// Isolated rotating header so the 3.2s timer never re-renders OverviewSection, ScrollStack, or StarBorders
+const FocusDomainRotator = memo(function FocusDomainRotator({
+  domains,
+  badgeLabel,
+}: {
+  domains: FocusDomain[];
+  badgeLabel: string;
+}) {
+  const [currentFocusIndex, setCurrentFocusIndex] = useState(0);
+  const [fadeState, setFadeState] = useState<"in" | "out">("in");
+  const rootRef = useRef<HTMLDivElement>(null);
+  const visibleRef = useRef(true);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        visibleRef.current = entries.some((entry) => entry.isIntersecting);
+      },
+      { rootMargin: "100px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    let swapTimer: ReturnType<typeof setTimeout>;
+    const timer = setInterval(() => {
+      if (!visibleRef.current || document.hidden) return;
+      setFadeState("out");
+      swapTimer = setTimeout(() => {
+        setCurrentFocusIndex((prev) => (prev + 1) % domains.length);
+        setFadeState("in");
+      }, 300);
+    }, 3200);
+    return () => {
+      clearInterval(timer);
+      clearTimeout(swapTimer);
+    };
+  }, [domains.length]);
+
+  const current = domains[currentFocusIndex] ?? domains[0];
+
+  return (
+    <div ref={rootRef} className="space-y-4">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+          </span>
+          <span className="font-mono text-[11px] uppercase tracking-wider text-emerald-400 font-medium">
+            {badgeLabel}
+          </span>
+        </div>
+        <div
+          className={`transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            fadeState === "in"
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 -translate-y-1 pointer-events-none"
+          }`}
+        >
+          <span className="text-xs font-mono text-emerald-400/90 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20 shrink-0">
+            {current.tag}
+          </span>
+        </div>
+      </div>
+
+      <div className="py-1">
+        <div
+          className={`transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            fadeState === "in"
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 -translate-y-1 pointer-events-none"
+          }`}
+        >
+          <h3 className="font-serif text-2xl sm:text-3xl text-white tracking-tight leading-tight">
+            {current.title}
+          </h3>
+        </div>
+      </div>
+    </div>
+  );
+});
+
 interface OverviewSectionProps {
   onNavigateSection?: (sectionId: string) => void;
 }
@@ -35,28 +127,17 @@ interface OverviewSectionProps {
 export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => {
   const { t, i18n } = useTranslation();
 
-  const focusDomains = [
+  const focusDomains: FocusDomain[] = [
     { title: t("hero.focus_frontend", "Frontend Development"), tag: "React & Vue" },
     { title: t("hero.focus_backend", "Backend & REST APIs"), tag: "Node.js & Laravel" },
     { title: t("hero.focus_fullstack", "Full-Stack Web Apps"), tag: "TypeScript" },
     { title: t("hero.focus_cloud", "Cloud & Deployment"), tag: "GCP & Docker" },
   ];
 
-  const [currentFocusIndex, setCurrentFocusIndex] = useState(0);
-  const [fadeState, setFadeState] = useState<"in" | "out">("in");
   const [mountAurora, setMountAurora] = useState(false);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const isMobile =
-      window.matchMedia("(max-width: 768px)").matches ||
-      !window.matchMedia("(pointer: fine)").matches;
-    if (isMobile) return;
-    const isBot =
-      /bot|googlebot|crawler|spider|robot|crawling|Chrome-Lighthouse/i.test(
-        navigator.userAgent
-      );
-    if (isBot) return;
+    if (!checkIsDesktopCapable()) return;
 
     if ("requestIdleCallback" in window) {
       const id = (
@@ -79,17 +160,6 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
       return () => clearTimeout(timer);
     }
   }, []);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setFadeState("out");
-      setTimeout(() => {
-        setCurrentFocusIndex((prev) => (prev + 1) % focusDomains.length);
-        setFadeState("in");
-      }, 300);
-    }, 3200);
-    return () => clearInterval(timer);
-  }, [focusDomains.length]);
 
   const cvUrl = i18n.language === "en" ? cvEn : cvId;
   const cvFileName =
@@ -176,17 +246,17 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
         {/* Top Badges */}
         <FadeContent effect="fade" duration={0.6} trigger="mount" delay={0.05}>
           <div className="flex flex-wrap items-center gap-3 text-xs">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-(--color-surface-raised)/80 backdrop-blur-xs text-(--color-fg) font-medium shadow-xs">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-(--color-surface-raised)/95 lg:bg-(--color-surface-raised)/80 lg:backdrop-blur-xs text-(--color-fg) font-medium shadow-xs">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
               <span>{t("hero.available")}</span>
             </div>
 
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-(--color-surface-raised)/80 backdrop-blur-xs text-(--color-muted) font-mono shadow-xs">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-(--color-surface-raised)/95 lg:bg-(--color-surface-raised)/80 lg:backdrop-blur-xs text-(--color-muted) font-mono shadow-xs">
               <MapPin className="w-3.5 h-3.5 text-(--color-fg)" aria-hidden="true" />
               <span>Bandung, Indonesia</span>
             </div>
 
-            <div className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-(--color-surface-raised)/80 backdrop-blur-xs text-(--color-muted) font-mono shadow-xs">
+            <div className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-(--color-surface-raised)/95 lg:bg-(--color-surface-raised)/80 lg:backdrop-blur-xs text-(--color-muted) font-mono shadow-xs">
               <Award className="w-3.5 h-3.5 text-amber-500" />
               <span>Best Capstone Product · Bangkit '24</span>
             </div>
@@ -211,45 +281,11 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
         {/* Split Details & Actions - Perfectly Balanced & Aligned Side by Side */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch pt-8 sm:pt-10">
           {/* Left Meta Column: Refined Engineering Dossier & Capability Card */}
-          <div className="lg:col-span-5 p-6 sm:p-7 rounded-3xl bg-neutral-900/70 border border-white/[0.08] backdrop-blur-md flex flex-col justify-between shadow-[0_16px_48px_-12px_rgba(0,0,0,0.6)] space-y-4">
-            {/* Header: Pulsing status & dynamic domain tech badge */}
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 shrink-0">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-emerald-400 font-medium">
-                  {t("hero.focus_stack_badge", "Focus & Stack")}
-                </span>
-              </div>
-              <div
-                className={`transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  fadeState === "in"
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 -translate-y-1 pointer-events-none"
-                }`}
-              >
-                <span className="text-xs font-mono text-emerald-400/90 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20 shrink-0">
-                  {focusDomains[currentFocusIndex].tag}
-                </span>
-              </div>
-            </div>
-
-            {/* Rotating Engineering Focus Title - Full Width Editorial Heading */}
-            <div className="py-1">
-              <div
-                className={`transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  fadeState === "in"
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 -translate-y-1 pointer-events-none"
-                }`}
-              >
-                <h3 className="font-serif text-2xl sm:text-3xl text-white tracking-tight leading-tight">
-                  {focusDomains[currentFocusIndex].title}
-                </h3>
-              </div>
-            </div>
+          <div className="lg:col-span-5 p-6 sm:p-7 rounded-3xl bg-neutral-900/92 lg:bg-neutral-900/70 border border-white/[0.08] lg:backdrop-blur-md flex flex-col justify-between shadow-[0_16px_48px_-12px_rgba(0,0,0,0.6)] space-y-4">
+            <FocusDomainRotator
+              domains={focusDomains}
+              badgeLabel={t("hero.focus_stack_badge", "Focus & Stack")}
+            />
 
             {/* Structured Stack Matrix Chips */}
             <div className="space-y-2 pt-1">
@@ -259,25 +295,25 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
               </div>
 
               <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
-                <div className="px-4 py-3 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-all space-y-0.5 group">
+                <div className="px-4 py-3 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-colors space-y-0.5 group">
                   <span className="text-[10px] font-mono text-(--color-muted) block uppercase tracking-wider">
                     {t("hero.stack_client", "Client / UI")}
                   </span>
                   <span className="text-xs font-mono font-medium text-white block">Vue · React · TS</span>
                 </div>
-                <div className="px-4 py-3 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-all space-y-0.5 group">
+                <div className="px-4 py-3 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-colors space-y-0.5 group">
                   <span className="text-[10px] font-mono text-(--color-muted) block uppercase tracking-wider">
                     {t("hero.stack_backend", "Backend / API")}
                   </span>
                   <span className="text-xs font-mono font-medium text-white block">Node · Laravel · REST</span>
                 </div>
-                <div className="px-4 py-3 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-all space-y-0.5 group">
+                <div className="px-4 py-3 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-colors space-y-0.5 group">
                   <span className="text-[10px] font-mono text-(--color-muted) block uppercase tracking-wider">
                     {t("hero.stack_data", "Data & Cloud")}
                   </span>
                   <span className="text-xs font-mono font-medium text-white block">PostgreSQL · GCP</span>
                 </div>
-                <div className="px-4 py-3 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-all space-y-0.5 group">
+                <div className="px-4 py-3 rounded-2xl bg-white/[0.03] border border-white/[0.04] hover:bg-white/[0.06] hover:border-white/[0.08] transition-colors space-y-0.5 group">
                   <span className="text-[10px] font-mono text-(--color-muted) block uppercase tracking-wider">
                     {t("hero.stack_styling", "Styling & Engine")}
                   </span>
@@ -297,7 +333,7 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
           </div>
 
           {/* Right Narrative & CTAs - Perfectly Aligned at Top and Bottom Baselines */}
-          <div className="lg:col-span-7 p-6 sm:p-7 rounded-3xl bg-neutral-900/50 border border-white/[0.06] backdrop-blur-md flex flex-col justify-between shadow-[0_16px_48px_-12px_rgba(0,0,0,0.5)] space-y-6">
+          <div className="lg:col-span-7 p-6 sm:p-7 rounded-3xl bg-neutral-900/90 lg:bg-neutral-900/50 border border-white/[0.06] lg:backdrop-blur-md flex flex-col justify-between shadow-[0_16px_48px_-12px_rgba(0,0,0,0.5)] space-y-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-sky-400 font-medium inline-flex items-center gap-2">
@@ -343,7 +379,7 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
                 clickPulse={true}
                 backgroundColor="#ffffff"
                 textColor="#000000"
-                className="w-full sm:w-auto justify-center font-semibold text-sm px-6 py-3.5 shadow-md active:scale-[0.98] transition-all duration-200"
+                className="w-full sm:w-auto justify-center font-semibold text-sm px-6 py-3.5 shadow-md active:scale-[0.98] transition-transform duration-200"
               >
                 <span>{t("hero.cta_work", "See My Work")}</span>
                 <ArrowDownRight className="w-4 h-4 text-black" aria-hidden="true" />
@@ -363,7 +399,7 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
                 backgroundColor="rgba(255, 255, 255, 0.05)"
                 borderColor="rgba(255, 255, 255, 0.12)"
                 textColor="#ffffff"
-                className="w-full sm:w-auto justify-center font-semibold text-sm px-5 py-3.5 backdrop-blur-md active:scale-[0.98] transition-all duration-200"
+                className="w-full sm:w-auto justify-center font-semibold text-sm px-5 py-3.5 lg:backdrop-blur-md active:scale-[0.98] transition-transform duration-200"
               >
                 <Mail className="w-4 h-4 text-emerald-400" aria-hidden="true" />
                 <span>{t("hero.cta_contact", "Let's Talk")}</span>
@@ -459,103 +495,78 @@ export const OverviewSection = ({ onNavigateSection }: OverviewSectionProps) => 
           smoothScroll={false}
           className="pt-2"
         >
-          {pillars.map((pillar) => (
-            <ScrollStackItem
-              key={pillar.id}
-              itemClassName="p-0 overflow-hidden bg-transparent border-0 shadow-none min-h-[360px] sm:min-h-[380px]"
-            >
-              {mountAurora ? (
-                <Suspense
-                  fallback={
-                    <div className="w-full min-h-[360px] sm:min-h-[380px] rounded-3xl bg-neutral-900/90 border border-white/[0.08]" />
-                  }
-                >
-                  <ReflectiveCard
-                    width="100%"
-                    height="auto"
-                    radius={24}
-                    theme="dark"
-                    metalness={0.65}
-                    roughness={0.32}
-                    blurStrength={6}
-                    shine={0.85}
-                    glare={0.4}
-                    enableTilt={false}
-                    tiltStrength={0}
-                    className="w-full min-h-[360px] sm:min-h-[380px]"
-                  >
-                    <div className="flex flex-col justify-between h-full min-h-[330px] sm:min-h-[340px] p-6 sm:p-8 space-y-6 sm:space-y-7">
-                      {/* Top Bar: Icon, Tagline, Number */}
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-white/[0.06] border border-white/[0.08] shrink-0">
-                            {pillar.icon}
-                          </div>
-                          <span className="text-[10px] sm:text-xs font-mono text-emerald-400 font-medium px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 whitespace-nowrap shrink-0">
-                            {pillar.tagline}
-                          </span>
-                        </div>
-                        <span className="font-serif text-3xl sm:text-5xl font-normal text-white/35 tabular-nums select-none shrink-0 pl-2">
-                          {pillar.number}
-                        </span>
-                      </div>
-
-                      {/* Body Content */}
-                      <div className="space-y-2.5 py-1">
-                        <h3 className="font-serif text-2xl sm:text-4xl text-white tracking-normal">
-                          {pillar.title}
-                        </h3>
-                        <p className="text-sm sm:text-lg text-(--color-muted) leading-relaxed font-light max-w-3xl">
-                          {pillar.description}
-                        </p>
-                      </div>
-
-                      {/* Footer: Focus tag */}
-                      <div className="pt-3 sm:pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-t border-white/[0.08] text-xs font-mono text-(--color-muted)">
-                        <span className="uppercase tracking-wider text-[10px] sm:text-[11px]">{t("overview.core_focus", "Core Focus")}</span>
-                        <span className="text-white font-medium text-[10px] sm:text-xs px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/[0.04] border border-white/[0.06] max-w-full truncate">{pillar.focus}</span>
-                      </div>
+          {pillars.map((pillar) => {
+            const pillarContent = (
+              <div className="flex flex-col justify-between h-full min-h-[330px] sm:min-h-[340px] p-6 sm:p-8 space-y-6 sm:space-y-7">
+                {/* Top Bar: Icon, Tagline, Number */}
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-white/[0.06] border border-white/[0.08] shrink-0">
+                      {pillar.icon}
                     </div>
-                  </ReflectiveCard>
-                </Suspense>
-              ) : (
-                <div className="w-full min-h-[360px] sm:min-h-[380px] rounded-3xl bg-neutral-900/90 border border-white/[0.08] backdrop-blur-md">
-                  <div className="flex flex-col justify-between h-full min-h-[330px] sm:min-h-[340px] p-6 sm:p-8 space-y-6 sm:space-y-7">
-                    {/* Top Bar: Icon, Tagline, Number */}
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-white/[0.06] border border-white/[0.08] shrink-0">
-                          {pillar.icon}
-                        </div>
-                        <span className="text-[10px] sm:text-xs font-mono text-emerald-400 font-medium px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 whitespace-nowrap shrink-0">
-                          {pillar.tagline}
-                        </span>
-                      </div>
-                      <span className="font-serif text-3xl sm:text-5xl font-normal text-white/35 tabular-nums select-none shrink-0 pl-2">
-                        {pillar.number}
-                      </span>
-                    </div>
-
-                    {/* Body Content */}
-                    <div className="space-y-2.5 py-1">
-                      <h3 className="font-serif text-2xl sm:text-4xl text-white tracking-normal">
-                        {pillar.title}
-                      </h3>
-                      <p className="text-sm sm:text-lg text-(--color-muted) leading-relaxed font-light max-w-3xl">
-                        {pillar.description}
-                      </p>
-                    </div>
-
-                    {/* Footer: Focus tag */}
-                    <div className="pt-3 sm:pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-t border-white/[0.08] text-xs font-mono text-(--color-muted)">
-                      <span className="uppercase tracking-wider text-[10px] sm:text-[11px]">{t("overview.core_focus", "Core Focus")}</span>
-                      <span className="text-white font-medium text-[10px] sm:text-xs px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/[0.04] border border-white/[0.06] max-w-full truncate">{pillar.focus}</span>
-                    </div>
+                    <span className="text-[10px] sm:text-xs font-mono text-emerald-400 font-medium px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 whitespace-nowrap shrink-0">
+                      {pillar.tagline}
+                    </span>
                   </div>
+                  <span className="font-serif text-3xl sm:text-5xl font-normal text-white/35 tabular-nums select-none shrink-0 pl-2">
+                    {pillar.number}
+                  </span>
                 </div>
-              )}
-            </ScrollStackItem>
-          ))}
+
+                {/* Body Content */}
+                <div className="space-y-2.5 py-1">
+                  <h3 className="font-serif text-2xl sm:text-4xl text-white tracking-normal">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm sm:text-lg text-(--color-muted) leading-relaxed font-light max-w-3xl">
+                    {pillar.description}
+                  </p>
+                </div>
+
+                {/* Footer: Focus tag */}
+                <div className="pt-3 sm:pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-t border-white/[0.08] text-xs font-mono text-(--color-muted)">
+                  <span className="uppercase tracking-wider text-[10px] sm:text-[11px]">{t("overview.core_focus", "Core Focus")}</span>
+                  <span className="text-white font-medium text-[10px] sm:text-xs px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/[0.04] border border-white/[0.06] max-w-full truncate">{pillar.focus}</span>
+                </div>
+              </div>
+            );
+
+            return (
+              <ScrollStackItem
+                key={pillar.id}
+                itemClassName="p-0 overflow-hidden bg-transparent border-0 shadow-none min-h-[360px] sm:min-h-[380px]"
+              >
+                {mountAurora ? (
+                  <Suspense
+                    fallback={
+                      <div className="w-full min-h-[360px] sm:min-h-[380px] rounded-3xl bg-neutral-900/90 border border-white/[0.08]" />
+                    }
+                  >
+                    <ReflectiveCard
+                      width="100%"
+                      height="auto"
+                      radius={24}
+                      theme="dark"
+                      metalness={0.65}
+                      roughness={0.32}
+                      blurStrength={6}
+                      shine={0.85}
+                      glare={0.4}
+                      enableTilt={false}
+                      tiltStrength={0}
+                      className="w-full min-h-[360px] sm:min-h-[380px]"
+                    >
+                      {pillarContent}
+                    </ReflectiveCard>
+                  </Suspense>
+                ) : (
+                  <div className="w-full min-h-[360px] sm:min-h-[380px] rounded-3xl bg-neutral-900/95 border border-white/[0.08]">
+                    {pillarContent}
+                  </div>
+                )}
+              </ScrollStackItem>
+            );
+          })}
         </ScrollStack>
       </div>
 

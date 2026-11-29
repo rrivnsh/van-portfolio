@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FC } from 'react';
 import { motion, useReducedMotion, type Transition } from 'motion/react';
+import { useIsDesktopCapable } from '@/hooks/useDeviceCapabilities';
 
 interface TrueFocusProps {
   sentence?: string;
@@ -61,19 +62,45 @@ export const TrueFocus: FC<TrueFocusProps> = ({
 }) => {
   const words = sentence.split(separator).filter(word => word.trim() !== '');
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [focusRect, setFocusRect] = useState<FocusRect | null>(null);
+  const [wordRects, setWordRects] = useState<FocusRect[]>([]);
+  const [isVisible, setIsVisible] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
   const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const reduceMotion = useReducedMotion();
+  const isDesktopCapable = useIsDesktopCapable();
+  const effectiveBlur = isDesktopCapable ? blurAmount : 0;
   const duration = reduceMotion ? 0 : animationDuration;
   const activeIndex = words.length ? currentIndex % words.length : -1;
+  const focusRect = activeIndex >= 0 ? wordRects[activeIndex] ?? null : null;
   const spring = easing === 'spring' && !reduceMotion;
   const transition: Transition = spring
     ? { type: 'spring', visualDuration: duration, bounce: 0.38 }
     : { duration, ease: SMOOTH_EASE };
 
+  // Pause animation cycle when off-screen or tab is hidden
   useEffect(() => {
-    if (manualMode || words.length < 2) return;
+    const container = containerRef.current;
+    if (!container) return;
+    let intersecting = true;
+    const sync = () => setIsVisible(intersecting && !document.hidden);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        intersecting = entries.some((entry) => entry.isIntersecting);
+        sync();
+      },
+      { rootMargin: '100px 0px' }
+    );
+    io.observe(container);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      io.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (manualMode || words.length < 2 || !isVisible || reduceMotion) return;
     const interval = setInterval(
       () => {
         const roll = Math.random();
@@ -87,29 +114,28 @@ export const TrueFocus: FC<TrueFocusProps> = ({
       (animationDuration + pauseBetweenAnimations) * 1000
     );
     return () => clearInterval(interval);
-  }, [manualMode, animationDuration, pauseBetweenAnimations, words.length, order]);
+  }, [manualMode, animationDuration, pauseBetweenAnimations, words.length, order, isVisible, reduceMotion]);
 
+  // Measure all word rects once on mount & resize (never recreate ResizeObserver on every word tick)
   useEffect(() => {
     const container = containerRef.current;
-    const word = wordRefs.current[activeIndex];
-    if (!container || !word) return;
+    if (!container) return;
 
-    const measure = () => {
-      const next = { x: word.offsetLeft, y: word.offsetTop, width: word.offsetWidth, height: word.offsetHeight };
-      setFocusRect(prev =>
-        prev && prev.x === next.x && prev.y === next.y && prev.width === next.width && prev.height === next.height
-          ? prev
-          : next
+    const measureAll = () => {
+      const nextRects = wordRefs.current.slice(0, words.length).map((word) =>
+        word
+          ? { x: word.offsetLeft, y: word.offsetTop, width: word.offsetWidth, height: word.offsetHeight }
+          : { x: 0, y: 0, width: 0, height: 0 }
       );
+      setWordRects(nextRects);
     };
 
-    measure();
+    measureAll();
     if (typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver(measure);
+    const observer = new ResizeObserver(measureAll);
     observer.observe(container);
-    wordRefs.current.forEach(node => node && observer.observe(node));
     return () => observer.disconnect();
-  }, [activeIndex, sentence, separator]);
+  }, [sentence, separator, words.length]);
 
   const frame: FocusRect | null = focusRect && {
     x: focusRect.x - (focusRect.width * (focusScale - 1)) / 2,
@@ -177,10 +203,13 @@ export const TrueFocus: FC<TrueFocusProps> = ({
             }}
             className={`relative cursor-pointer outline-none select-none inline-block ${wordClassName}`}
             style={{
-              filter: `blur(${isActive ? 0 : blurAmount}px)`,
+              filter: effectiveBlur > 0 ? `blur(${isActive ? 0 : effectiveBlur}px)` : undefined,
               opacity: isActive ? 1 : unfocusedOpacity,
               transform: focusScale !== 1 ? `scale(${isActive ? focusScale : 1})` : undefined,
-              transition: `filter ${duration}s ease, opacity ${duration}s ease, transform ${duration}s ${spring ? SPRING_CSS : SMOOTH_CSS}`
+              transition:
+                effectiveBlur > 0
+                  ? `filter ${duration}s ease, opacity ${duration}s ease, transform ${duration}s ${spring ? SPRING_CSS : SMOOTH_CSS}`
+                  : `opacity ${duration}s ease, transform ${duration}s ${spring ? SPRING_CSS : SMOOTH_CSS}`
             }}
             onMouseEnter={() => {
               if (manualMode) setCurrentIndex(index);

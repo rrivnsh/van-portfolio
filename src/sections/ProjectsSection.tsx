@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, lazy, Suspense } from "react";
+import { useState, useRef, lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Github,
@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { projectsData, type ProjectData } from "@/config";
 import { FadeContent, StarBorder } from "@/components/bits";
+import { useIsDesktopCapable } from "@/hooks/useDeviceCapabilities";
 
 const LaserFlow = lazy(() => import("@/components/bits/LaserFlow"));
 
@@ -24,21 +25,7 @@ export interface ProjectsSectionProps {
 export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionProps) => {
   const { t } = useTranslation();
   const [activeModalProject, setActiveModalProject] = useState<ProjectData | null>(null);
-  const [canRenderLaser, setCanRenderLaser] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const isMobile =
-      window.matchMedia("(max-width: 768px)").matches ||
-      !window.matchMedia("(pointer: fine)").matches;
-    if (isMobile) return;
-    const isBot =
-      /bot|googlebot|crawler|spider|robot|crawling|Chrome-Lighthouse/i.test(
-        navigator.userAgent
-      );
-    if (isBot) return;
-    setCanRenderLaser(true);
-  }, []);
+  const canRenderLaser = useIsDesktopCapable();
 
   const tavioCardRef = useRef<HTMLDivElement>(null);
   const babygrowthCardRef = useRef<HTMLDivElement>(null);
@@ -52,7 +39,7 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
   const ewastepas = projectsData[4]; // EWastepas
 
   return (
-    <section id="work" className="w-full space-y-20 sm:space-y-28 lg:space-y-36 scroll-mt-28 relative">
+    <section id="work" className="section-cv w-full space-y-20 sm:space-y-28 lg:space-y-36 scroll-mt-28 relative">
       {/* Header - High Z-Index & Drop Shadow so background never slices text */}
       <FadeContent effect="fade" duration={0.6} trigger="mount">
         <div className="relative z-20 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6">
@@ -131,10 +118,10 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
               <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs font-mono text-white/90">
-                <span className="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md">
+                <span className="px-3 py-1 rounded-full bg-black/75 lg:bg-black/40 lg:backdrop-blur-md">
                   {tavio.category}
                 </span>
-                <span className="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md">
+                <span className="px-3 py-1 rounded-full bg-black/75 lg:bg-black/40 lg:backdrop-blur-md">
                   {tavio.year}
                 </span>
               </div>
@@ -233,7 +220,7 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
                   backgroundColor="rgba(255, 255, 255, 0.05)"
                   borderColor="rgba(255, 255, 255, 0.1)"
                   textColor="#ffffff"
-                  className="w-full sm:w-auto justify-center text-xs font-semibold px-5 py-3 backdrop-blur-md active:scale-[0.98] transition-all duration-200"
+                  className="w-full sm:w-auto justify-center text-xs font-semibold px-5 py-3 lg:backdrop-blur-md active:scale-[0.98] transition-transform duration-200"
                 >
                   {t("projects.full_case_study", "Full Case Study")}
                 </StarBorder>
@@ -380,7 +367,7 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
                   backgroundColor="rgba(255, 255, 255, 0.05)"
                   borderColor="rgba(255, 255, 255, 0.1)"
                   textColor="#ffffff"
-                  className="w-full sm:w-auto justify-center text-xs font-semibold px-5 py-3 backdrop-blur-md active:scale-[0.98] transition-all duration-200"
+                  className="w-full sm:w-auto justify-center text-xs font-semibold px-5 py-3 lg:backdrop-blur-md active:scale-[0.98] transition-transform duration-200"
                 >
                   {t("projects.full_case_study", "Full Case Study")}
                 </StarBorder>
@@ -404,10 +391,10 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
               <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs font-mono text-white/90">
-                <span className="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md">
+                <span className="px-3 py-1 rounded-full bg-black/75 lg:bg-black/40 lg:backdrop-blur-md">
                   {babygrowth.category}
                 </span>
-                <span className="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md">
+                <span className="px-3 py-1 rounded-full bg-black/75 lg:bg-black/40 lg:backdrop-blur-md">
                   {t("projects.top_distinction", "Top Distinction (200+ Teams)")}
                 </span>
               </div>
@@ -472,10 +459,10 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
               <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs font-mono text-white/90">
-                <span className="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md">
+                <span className="px-3 py-1 rounded-full bg-black/75 lg:bg-black/40 lg:backdrop-blur-md">
                   {sixsafe.category}
                 </span>
-                <span className="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md">
+                <span className="px-3 py-1 rounded-full bg-black/75 lg:bg-black/40 lg:backdrop-blur-md">
                   {sixsafe.year}
                 </span>
               </div>
@@ -574,7 +561,7 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
                   backgroundColor="rgba(255, 255, 255, 0.05)"
                   borderColor="rgba(255, 255, 255, 0.1)"
                   textColor="#ffffff"
-                  className="w-full sm:w-auto justify-center text-xs font-semibold px-5 py-3 backdrop-blur-md active:scale-[0.98] transition-all duration-200"
+                  className="w-full sm:w-auto justify-center text-xs font-semibold px-5 py-3 lg:backdrop-blur-md active:scale-[0.98] transition-transform duration-200"
                 >
                   {t("projects.full_case_study", "Full Case Study")}
                 </StarBorder>
@@ -642,7 +629,7 @@ export const ProjectsSection = ({ scrollDirection = "down" }: ProjectsSectionPro
               <div
                 key={proj.id}
                 onClick={() => setActiveModalProject(proj)}
-                className="group rounded-3xl bg-(--color-surface)/70 hover:bg-(--color-surface-raised)/90 border border-white/[0.06] p-6 sm:p-8 space-y-5 transition-all cursor-pointer shadow-md hover:shadow-xl backdrop-blur-md"
+                className="group rounded-3xl bg-(--color-surface)/92 lg:bg-(--color-surface)/70 hover:bg-(--color-surface-raised)/90 border border-white/[0.06] p-6 sm:p-8 space-y-5 transition-colors cursor-pointer shadow-md hover:shadow-xl lg:backdrop-blur-md"
               >
                 <div className="aspect-[16/10] rounded-2xl overflow-hidden bg-(--color-surface-raised) relative">
                   <img

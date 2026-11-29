@@ -1,8 +1,9 @@
-import { useState, useCallback, useEffect, lazy, Suspense } from "react";
+import { useState, useCallback, lazy, Suspense } from "react";
 import { OverviewSection } from "@/sections/OverviewSection";
 import { Navbar, Footer, Loading, InteractiveBackground, BackToTop } from "@/components";
 import { AnimatePresence } from "motion/react";
 import { useSectionNavigation } from "@/hooks/useSectionNavigation";
+import { checkIsDesktopCapable, useIsDesktopCapable } from "@/hooks/useDeviceCapabilities";
 import { useTheme } from "@/context";
 
 const GlowCursor = lazy(() => import("@/components/bits/GlowCursor"));
@@ -23,32 +24,9 @@ const ContactSection = lazy(() =>
 );
 
 function App() {
-  const [isLoading, setIsLoading] = useState(() => {
-    if (typeof window === "undefined") return false;
-    const isMobile =
-      window.matchMedia("(max-width: 768px)").matches ||
-      !window.matchMedia("(pointer: fine)").matches;
-    if (isMobile) return false;
-    const isBot =
-      /bot|googlebot|crawler|spider|robot|crawling|Chrome-Lighthouse/i.test(
-        navigator.userAgent
-      );
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    return !isBot && !reduceMotion;
-  });
-  const [hasMouse, setHasMouse] = useState(false);
+  const [isLoading, setIsLoading] = useState(() => checkIsDesktopCapable());
+  const isDesktopCapable = useIsDesktopCapable();
   const { theme } = useTheme();
-
-  useEffect(() => {
-    // Only enable WebGL cursor trail on devices with fine pointer (desktop mouse)
-    const media = window.matchMedia("(pointer: fine)");
-    setHasMouse(media.matches);
-    const handler = (e: MediaQueryListEvent) => setHasMouse(e.matches);
-    media.addEventListener("change", handler);
-    return () => media.removeEventListener("change", handler);
-  }, []);
 
   const handleLoadingComplete = useCallback(() => {
     setIsLoading(false);
@@ -63,7 +41,7 @@ function App() {
   return (
     <div className="min-h-screen bg-(--color-bg) text-(--color-fg) flex flex-col relative selection:bg-(--color-fg) selection:text-(--color-bg) overflow-x-clip">
       {/* WebGL Glow Cursor Background Trail (Desktop only with fine pointer) */}
-      {hasMouse && (
+      {isDesktopCapable && (
         <Suspense fallback={null}>
           <GlowCursor
             color={theme === "dark" ? "#a78bfa" : "#6366f1"}

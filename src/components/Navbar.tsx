@@ -1,10 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import ppvan from "@/assets/images/ppvan.webp";
-import { StaggeredMenu, StarBorder } from "@/components/bits";
+import { StarBorder } from "@/components/bits";
 import { contactData } from "@/config/contactData";
+import { useIsDesktopViewport } from "@/hooks/useDeviceCapabilities";
+
+const StaggeredMenu = lazy(() => import("@/components/bits/StaggeredMenu"));
 
 interface NavbarProps {
   activeSection: string;
@@ -13,9 +16,11 @@ interface NavbarProps {
 
 export const Navbar = ({ activeSection, onNavigateSection }: NavbarProps) => {
   const { t, i18n } = useTranslation();
+  const isDesktopViewport = useIsDesktopViewport();
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
+    if (!isDesktopViewport) return;
     const handleScroll = () => {
       const y = window.scrollY;
       setIsScrolled((prev) => {
@@ -27,7 +32,7 @@ export const Navbar = ({ activeSection, onNavigateSection }: NavbarProps) => {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isDesktopViewport]);
 
   const navLinks = [
     { id: "hero", label: t("nav.overview", "About") },
@@ -95,10 +100,9 @@ export const Navbar = ({ activeSection, onNavigateSection }: NavbarProps) => {
 
   return (
     <>
-      {/* =========================================================================
-          1. Desktop Dynamic Island Navbar (LG and above)
-          ========================================================================= */}
-      <header className="hidden lg:flex fixed top-0 left-0 right-0 z-50 pointer-events-none justify-center px-4 sm:px-6 pt-3 sm:pt-4">
+      {/* 1. Desktop Dynamic Island Navbar (mounted ONLY on >= 1024px) */}
+      {isDesktopViewport && (
+      <header className="flex fixed top-0 left-0 right-0 z-50 pointer-events-none justify-center px-4 sm:px-6 pt-3 sm:pt-4">
         <motion.nav
           initial={false}
           animate={{
@@ -111,7 +115,7 @@ export const Navbar = ({ activeSection, onNavigateSection }: NavbarProps) => {
             damping: 28,
             mass: 0.6,
           }}
-          className="pointer-events-auto w-full flex items-center justify-between rounded-full select-none py-2 pl-4 pr-5 sm:py-2.5 sm:pl-6 sm:pr-7 bg-neutral-950/90 backdrop-blur-2xl shadow-[0_20px_50px_-12px_rgba(0,0,0,0.7)] gap-2 sm:gap-4 border border-white/[0.08]"
+          className="pointer-events-auto w-full flex items-center justify-between rounded-full select-none py-2 pl-4 pr-5 sm:py-2.5 sm:pl-6 sm:pr-7 bg-neutral-950/90 backdrop-blur-md shadow-[0_20px_50px_-12px_rgba(0,0,0,0.7)] gap-2 sm:gap-4 border border-white/[0.08]"
         >
           {/* Brand mark */}
           <button
@@ -194,7 +198,7 @@ export const Navbar = ({ activeSection, onNavigateSection }: NavbarProps) => {
               clickPulse={true}
               backgroundColor="#ffffff"
               textColor="#000000"
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-mono font-medium shadow-xs min-h-[32px] shrink-0 whitespace-nowrap active:scale-[0.98] transition-all duration-200"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-mono font-medium shadow-xs min-h-[32px] shrink-0 whitespace-nowrap active:scale-[0.98] transition-transform duration-200"
             >
               <span>{t("hero.cta_contact", "Let's Talk")}</span>
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -202,11 +206,12 @@ export const Navbar = ({ activeSection, onNavigateSection }: NavbarProps) => {
           </div>
         </motion.nav>
       </header>
+      )}
 
-      {/* =========================================================================
-          2. Mobile Staggered Menu from React Bits (Below LG)
-          ========================================================================= */}
-      <div className="block lg:hidden">
+      {/* 2. Mobile Staggered Menu (mounted & lazy-loaded ONLY on < 1024px) */}
+      {!isDesktopViewport && (
+      <div className="block">
+        <Suspense fallback={null}>
         <StaggeredMenu
           isFixed={true}
           position="right"
@@ -266,7 +271,7 @@ export const Navbar = ({ activeSection, onNavigateSection }: NavbarProps) => {
                 clickPulse={true}
                 backgroundColor="#ffffff"
                 textColor="#000000"
-                className="w-full py-3.5 px-6 font-semibold text-sm flex items-center justify-center gap-2 shadow-xs cursor-pointer active:scale-[0.99] transition-all duration-200"
+                className="w-full py-3.5 px-6 font-semibold text-sm flex items-center justify-center gap-2 shadow-xs cursor-pointer active:scale-[0.99] transition-transform duration-200"
               >
                 <span>{t("hero.cta_contact", "Let's Talk")}</span>
                 <ArrowUpRight className="w-4 h-4 text-black" />
@@ -282,7 +287,9 @@ export const Navbar = ({ activeSection, onNavigateSection }: NavbarProps) => {
             </div>
           }
         />
+        </Suspense>
       </div>
+      )}
     </>
   );
 };

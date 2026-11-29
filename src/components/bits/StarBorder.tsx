@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { useIsDesktopCapable } from '@/hooks/useDeviceCapabilities';
 
 export type StarBorderTheme = 'dark' | 'light';
 
@@ -222,6 +223,7 @@ export const StarBorder = <T extends React.ElementType = 'button'>({
   const rootRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wakeRef = useRef<(() => void) | null>(null);
+  const enableCanvas = useIsDesktopCapable();
   const palette = THEMES[theme] ?? THEMES.dark;
   const light = color ?? palette.light;
   const settings: Settings = {
@@ -243,6 +245,7 @@ export const StarBorder = <T extends React.ElementType = 'button'>({
   settingsRef.current = settings;
 
   useEffect(() => {
+    if (!enableCanvas) return undefined;
     const root = rootRef.current;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
@@ -546,11 +549,14 @@ export const StarBorder = <T extends React.ElementType = 'button'>({
         dust.length > 0;
       const moving = Math.abs(state.motion) > 0.05 || cruise !== 0 || state.lap >= 0;
       const showing = state.reveal > 0.002 || revealTarget > 0;
-      if (state.visible && (settling || (moving && showing) || state.hovered)) raf = requestAnimationFrame(frame);
+      const hasSize = state.width >= 2 && state.height >= 2;
+      if (state.visible && !document.hidden && hasSize && (settling || (moving && showing) || state.hovered)) {
+        raf = requestAnimationFrame(frame);
+      }
     };
 
     const wake = () => {
-      if (raf || !alive || !state.visible) return;
+      if (raf || !alive || !state.visible || document.hidden) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
@@ -604,6 +610,10 @@ export const StarBorder = <T extends React.ElementType = 'button'>({
       if (state.visible) wake();
     });
     visibility.observe(root);
+    const onVisibilityChange = () => {
+      if (!document.hidden && state.visible) wake();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
     root.addEventListener('pointerenter', onEnter);
     root.addEventListener('pointerleave', onLeave);
     root.addEventListener('pointerdown', onDown);
@@ -618,6 +628,7 @@ export const StarBorder = <T extends React.ElementType = 'button'>({
       cancelAnimationFrame(raf);
       resizeObserver.disconnect();
       visibility.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       root.removeEventListener('pointerenter', onEnter);
       root.removeEventListener('pointerleave', onLeave);
       root.removeEventListener('pointerdown', onDown);
@@ -625,14 +636,19 @@ export const StarBorder = <T extends React.ElementType = 'button'>({
       root.removeEventListener('focus', onFocus);
       root.removeEventListener('blur', onBlur);
     };
-  }, []);
+  }, [enableCanvas]);
 
   useEffect(() => {
-    wakeRef.current?.();
+    if (enableCanvas) wakeRef.current?.();
   });
 
   const hasPadding = className && (className.includes('p-') || className.includes('px-') || className.includes('py-'));
   const defaultPadding = hasPadding ? '' : 'px-6 py-3.5 ';
+  const lightweightGlowStyle: React.CSSProperties | undefined = !enableCanvas
+    ? {
+        boxShadow: `inset 0 0 0 1px ${borderColor ?? palette.track}, 0 0 16px -6px ${light}`,
+      }
+    : undefined;
 
   return (
     <Component
@@ -645,13 +661,14 @@ export const StarBorder = <T extends React.ElementType = 'button'>({
           '--star-border-surface': backgroundColor ?? palette.surface,
           '--star-border-text': textColor ?? palette.text,
           '--star-border-track': borderColor ?? palette.track,
+          ...lightweightGlowStyle,
           ...style
         } as React.CSSProperties
       }
       {...(tag === 'button' && (rest as { type?: string }).type === undefined ? { type: 'button' } : null)}
       {...rest}
     >
-      <canvas ref={canvasRef} className={LIGHT} aria-hidden="true" />
+      {enableCanvas && <canvas ref={canvasRef} className={LIGHT} aria-hidden="true" />}
       {children}
     </Component>
   );

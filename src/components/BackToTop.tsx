@@ -1,39 +1,102 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUp } from "lucide-react";
 
+const RADIUS = 18;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+
 export const BackToTop = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
+  const circleRef = useRef<SVGCircleElement>(null);
+  const percentRef = useRef<HTMLSpanElement>(null);
+  const maxScrollRef = useRef(0);
+  const progressRef = useRef(0);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const currentScroll = window.scrollY;
+    let rafId = 0;
 
-      if (totalHeight > 0) {
-        const progress = Math.min(100, Math.max(0, (currentScroll / totalHeight) * 100));
-        setScrollProgress(progress);
-      }
-
-      setIsVisible(currentScroll > 240);
+    const updateMaxScroll = () => {
+      maxScrollRef.current = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
     };
 
+    const syncProgressDom = () => {
+      rafId = 0;
+      const totalHeight = maxScrollRef.current;
+      const currentScroll = window.scrollY;
+      const progress =
+        totalHeight > 0
+          ? Math.min(100, Math.max(0, (currentScroll / totalHeight) * 100))
+          : 0;
+      progressRef.current = progress;
+
+      if (circleRef.current) {
+        const offset = CIRCUMFERENCE - (progress / 100) * CIRCUMFERENCE;
+        circleRef.current.style.strokeDashoffset = `${offset}`;
+      }
+      if (percentRef.current) {
+        percentRef.current.textContent = `${Math.round(progress)}%`;
+      }
+
+      const shouldShow = currentScroll > 240;
+      setIsVisible((prev) => (prev === shouldShow ? prev : shouldShow));
+    };
+
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(syncProgressDom);
+      }
+    };
+
+    updateMaxScroll();
+    syncProgressDom();
+
+    const ro = new ResizeObserver(updateMaxScroll);
+    ro.observe(document.documentElement);
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", updateMaxScroll, { passive: true });
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      ro.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", updateMaxScroll);
+    };
   }, []);
+
+  // Sync ref styles immediately when the button mounts into view
+  useEffect(() => {
+    if (!isVisible) return;
+    const progress = progressRef.current;
+    if (circleRef.current) {
+      circleRef.current.style.strokeDashoffset = `${
+        CIRCUMFERENCE - (progress / 100) * CIRCUMFERENCE
+      }`;
+    }
+    if (percentRef.current) {
+      percentRef.current.textContent = `${Math.round(progress)}%`;
+    }
+  }, [isVisible]);
 
   const scrollToTop = () => {
     interface LenisInstance {
-      scrollTo: (target: number | string | HTMLElement, options?: { duration?: number; easing?: (t: number) => number; immediate?: boolean }) => void;
+      scrollTo: (
+        target: number | string | HTMLElement,
+        options?: {
+          duration?: number;
+          easing?: (t: number) => number;
+          immediate?: boolean;
+        }
+      ) => void;
     }
     const lenis = (window as unknown as { __lenis?: LenisInstance }).__lenis;
     if (lenis) {
       lenis.scrollTo(0, {
         duration: 1.6,
-        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       });
     } else {
       window.scrollTo({
@@ -42,11 +105,6 @@ export const BackToTop = () => {
       });
     }
   };
-
-  // SVG Circular progress math
-  const radius = 18;
-  const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset = circumference - (scrollProgress / 100) * circumference;
 
   return (
     <AnimatePresence>
@@ -62,50 +120,48 @@ export const BackToTop = () => {
             onClick={scrollToTop}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
-            className="group relative flex items-center gap-2.5 p-2 rounded-full bg-neutral-900/90 dark:bg-black/90 text-white backdrop-blur-2xl shadow-[0_12px_36px_rgba(0,0,0,0.5),0_0_20px_rgba(255,255,255,0.05)] hover:shadow-[0_16px_48px_rgba(0,0,0,0.7),0_0_28px_rgba(255,255,255,0.1)] active:scale-95 transition-all duration-300 cursor-pointer focus-visible:outline-none"
+            className="group relative flex items-center gap-2.5 p-2 rounded-full bg-neutral-900/95 lg:bg-neutral-900/90 dark:bg-black/95 lg:dark:bg-black/90 text-white lg:backdrop-blur-md shadow-[0_12px_36px_rgba(0,0,0,0.5),0_0_20px_rgba(255,255,255,0.05)] active:scale-95 transition-transform duration-200 cursor-pointer focus-visible:outline-none border border-white/[0.08]"
             aria-label="Back to top"
             title="Back to top"
           >
             {/* Circular Progress Ring */}
             <div className="relative w-10 h-10 flex items-center justify-center">
               <svg className="w-full h-full -rotate-90 transform" viewBox="0 0 44 44">
-                {/* Track circle (subtle, seamless) */}
                 <circle
                   cx="22"
                   cy="22"
-                  r={radius}
+                  r={RADIUS}
                   className="stroke-white/10"
                   strokeWidth="1.75"
                   fill="transparent"
                 />
-                {/* Progress fill (crisp white glow) */}
                 <circle
+                  ref={circleRef}
                   cx="22"
                   cy="22"
-                  r={radius}
-                  className="stroke-white transition-all duration-150 ease-out"
+                  r={RADIUS}
+                  className="stroke-white"
                   strokeWidth="1.75"
-                  strokeDasharray={circumference}
-                  strokeDashoffset={strokeDashoffset}
+                  strokeDasharray={CIRCUMFERENCE}
+                  strokeDashoffset={CIRCUMFERENCE}
                   strokeLinecap="round"
                   fill="transparent"
                 />
               </svg>
 
-              {/* Arrow Up Icon with subtle hover float */}
               <div className="absolute inset-0 flex items-center justify-center">
                 <ArrowUp className="w-4 h-4 text-white transition-transform duration-300 group-hover:-translate-y-0.5" />
               </div>
             </div>
 
-            {/* Luxurious Expansion Label */}
+            {/* Desktop hover expansion label */}
             <div
-              className={`overflow-hidden transition-all duration-300 ease-out flex items-center pr-2 ${
+              className={`hidden lg:flex overflow-hidden transition-[max-width,opacity] duration-300 ease-out items-center pr-2 ${
                 isHovered ? "max-w-[84px] opacity-100" : "max-w-0 opacity-0"
               }`}
             >
               <span className="font-mono text-[10px] uppercase tracking-widest font-semibold whitespace-nowrap text-white/70 group-hover:text-white transition-colors">
-                Top · {Math.round(scrollProgress)}%
+                Top · <span ref={percentRef}>0%</span>
               </span>
             </div>
           </button>

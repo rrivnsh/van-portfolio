@@ -42,8 +42,20 @@ export const Footer = () => {
     <footer className="w-full bg-transparent pt-20 sm:pt-28 lg:pt-36 pb-12 sm:pb-16 px-6 sm:px-10 md:px-14 lg:px-16 transition-colors duration-200 relative overflow-hidden">
       {/* Seamless Full-Width Ambient Accent Atmosphere (Zero Cutoffs, Zero Canvas Clipping) */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden select-none" aria-hidden="true">
-        <div className="absolute -top-24 right-0 w-[500px] h-[350px] rounded-full bg-blue-500/10 blur-[130px]" />
-        <div className="absolute bottom-0 left-1/4 w-[400px] h-[300px] rounded-full bg-emerald-500/5 blur-[120px]" />
+        <div
+          className="absolute -top-36 -right-16 w-[680px] h-[520px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, rgba(59, 130, 246, 0.02) 40%, rgba(59, 130, 246, 0) 70%)",
+          }}
+        />
+        <div
+          className="absolute -bottom-20 left-1/4 w-[580px] h-[440px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(16, 185, 129, 0.05) 0%, rgba(16, 185, 129, 0.015) 40%, rgba(16, 185, 129, 0) 70%)",
+          }}
+        />
       </div>
 
       <div className="max-w-7xl mx-auto space-y-16 sm:space-y-24 relative z-10">

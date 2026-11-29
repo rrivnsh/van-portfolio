@@ -10,7 +10,7 @@ import {
   Layers,
   CheckCircle2,
 } from "lucide-react";
-import { TechIcon } from "@/components";
+import { TechIcon } from "@/components/TechIcons";
 import { LogoLoop, FadeContent } from "@/components/bits";
 import {
   SiReact,
@@ -140,11 +140,23 @@ export const SkillsSection = () => {
       : domainPillars.filter((p) => p.id === activeCategory);
 
   return (
-    <section id="capabilities" className="w-full space-y-12 sm:space-y-16 scroll-mt-28 relative">
+    <section id="capabilities" className="section-cv w-full space-y-12 sm:space-y-16 scroll-mt-28 relative">
       {/* Full-width 100vw Seamless Ambient Accent Atmosphere (Zero Clipping, Zero Cutoffs) */}
       <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-24 -bottom-28 overflow-hidden select-none" aria-hidden="true">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full bg-emerald-500/6 blur-[140px] pointer-events-none" />
-        <div className="absolute top-2/3 left-1/3 w-[600px] h-[350px] rounded-full bg-sky-500/5 blur-[150px] pointer-events-none" />
+        <div
+          className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[960px] h-[560px] rounded-full pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse, rgba(16, 185, 129, 0.06) 0%, rgba(16, 185, 129, 0.018) 40%, rgba(16, 185, 129, 0) 70%)",
+          }}
+        />
+        <div
+          className="absolute top-2/3 left-1/3 w-[760px] h-[500px] rounded-full pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse, rgba(14, 165, 233, 0.05) 0%, rgba(14, 165, 233, 0.015) 40%, rgba(14, 165, 233, 0) 70%)",
+          }}
+        />
         <div className="absolute inset-y-0 left-0 w-32 sm:w-72 bg-gradient-to-r from-(--color-bg) to-transparent pointer-events-none z-10" />
         <div className="absolute inset-y-0 right-0 w-32 sm:w-72 bg-gradient-to-l from-(--color-bg) to-transparent pointer-events-none z-10" />
       </div>
@@ -233,7 +245,7 @@ export const SkillsSection = () => {
             duration={0.6}
             trigger="mount"
           >
-            <div className="h-full rounded-3xl bg-(--color-surface)/40 hover:bg-(--color-surface-raised)/50 backdrop-blur-md p-6 sm:p-10 space-y-6 sm:space-y-7 transition-all shadow-xs flex flex-col justify-between">
+            <div className="h-full rounded-3xl bg-(--color-surface)/85 lg:bg-(--color-surface)/40 hover:bg-(--color-surface-raised)/85 lg:hover:bg-(--color-surface-raised)/50 lg:backdrop-blur-md p-6 sm:p-10 space-y-6 sm:space-y-7 transition-colors shadow-xs flex flex-col justify-between">
               {/* Top Deck: Number + Icon + Domain Title */}
               <div className="space-y-4">
                 <div className="flex items-center justify-between pb-3">

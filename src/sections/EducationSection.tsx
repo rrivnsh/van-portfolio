@@ -7,10 +7,16 @@ export const EducationSection = () => {
   const { t } = useTranslation();
 
   return (
-    <section id="foundations" className="w-full space-y-12 sm:space-y-16 scroll-mt-28 relative">
+    <section id="foundations" className="section-cv w-full space-y-12 sm:space-y-16 scroll-mt-28 relative">
       {/* Subtle ambient CSS accent glow */}
       <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-20 -bottom-24 overflow-hidden select-none" aria-hidden="true">
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[350px] rounded-full bg-emerald-500/4 blur-[130px] pointer-events-none" />
+        <div
+          className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[860px] h-[500px] rounded-full pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse, rgba(16, 185, 129, 0.05) 0%, rgba(16, 185, 129, 0.015) 40%, rgba(16, 185, 129, 0) 70%)",
+          }}
+        />
         <div className="absolute inset-y-0 left-0 w-28 sm:w-60 bg-gradient-to-r from-(--color-bg) to-transparent pointer-events-none z-10" />
         <div className="absolute inset-y-0 right-0 w-28 sm:w-60 bg-gradient-to-l from-(--color-bg) to-transparent pointer-events-none z-10" />
       </div>

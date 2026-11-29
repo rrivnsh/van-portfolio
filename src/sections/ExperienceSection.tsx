@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useEffect } from "react";
+import { lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import { experienceData } from "@/config";
 import {
@@ -7,30 +7,16 @@ import {
   Sparkles,
 } from "lucide-react";
 import { FadeContent } from "@/components/bits";
-import { motion } from "motion/react";
+import { useIsDesktopCapable } from "@/hooks/useDeviceCapabilities";
 
 const DarkVeil = lazy(() => import("@/components/bits/DarkVeil"));
 
 export const ExperienceSection = () => {
   const { t } = useTranslation();
-  const [canRenderVeil, setCanRenderVeil] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const isMobile =
-      window.matchMedia("(max-width: 768px)").matches ||
-      !window.matchMedia("(pointer: fine)").matches;
-    if (isMobile) return;
-    const isBot =
-      /bot|googlebot|crawler|spider|robot|crawling|Chrome-Lighthouse/i.test(
-        navigator.userAgent
-      );
-    if (isBot) return;
-    setCanRenderVeil(true);
-  }, []);
+  const canRenderVeil = useIsDesktopCapable();
 
   return (
-    <section id="journey" className="w-full space-y-16 sm:space-y-24 scroll-mt-28 relative">
+    <section id="journey" className="section-cv w-full space-y-16 sm:space-y-24 scroll-mt-28 relative">
       {/* Full-width 100vw DarkVeil Atmospheric Canvas - Spans Entire Career Journey Seamlessly */}
       <div className="absolute left-1/2 -translate-x-1/2 w-[100vw] max-w-[100vw] pointer-events-none z-0 -top-28 -bottom-28 h-[calc(100%+220px)] overflow-hidden select-none">
         {canRenderVeil && (
@@ -85,30 +71,15 @@ export const ExperienceSection = () => {
       {/* Dynamic & Continuous Career Timeline Spine (Scales effortlessly for 1..N milestones) */}
       <div className="relative z-10 space-y-12 sm:space-y-16">
         {/* Continuous Unbroken Fiber-Optic Conduit Spine from First to Last Milestone */}
-        <div className="absolute left-[107px] sm:left-[123px] top-[26px] bottom-[36px] w-[2px] pointer-events-none hidden sm:block z-0">
+        <div className="absolute left-[107px] sm:left-[123px] top-[26px] bottom-[36px] w-[2px] pointer-events-none hidden lg:block z-0 overflow-hidden">
           {/* Base continuous glowing conduit line with subtle emerald aura */}
           <div className="w-full h-full bg-gradient-to-b from-emerald-400/50 via-teal-400/30 to-emerald-400/10 rounded-full" />
-          <div className="absolute inset-0 w-full h-full bg-emerald-400/20 blur-[2px]" />
 
-          {/* Continuous cascading laser energy pulses traveling down the career journey */}
-          <motion.div
-            animate={{ y: ["-10%", "105%"] }}
-            transition={{
-              duration: 4.5,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-            className="absolute top-0 left-[-2px] w-[6px] h-40 bg-gradient-to-b from-transparent via-emerald-300 to-transparent blur-[1px] rounded-full"
-          />
-          <motion.div
-            animate={{ y: ["-10%", "105%"] }}
-            transition={{
-              duration: 4.5,
-              repeat: Infinity,
-              ease: "linear",
-              delay: 2.25,
-            }}
-            className="absolute top-0 left-[-2px] w-[6px] h-40 bg-gradient-to-b from-transparent via-teal-300 to-transparent blur-[1px] rounded-full"
+          {/* Compositor-only CSS keyframes laser energy pulses (zero main-thread JS) */}
+          <div className="animate-timeline-pulse absolute inset-x-[-2px] top-0 h-40 bg-gradient-to-b from-transparent via-emerald-300 to-transparent rounded-full" />
+          <div
+            className="animate-timeline-pulse absolute inset-x-[-2px] top-0 h-40 bg-gradient-to-b from-transparent via-teal-300 to-transparent rounded-full"
+            style={{ animationDelay: "2.25s" }}
           />
         </div>
 
@@ -125,7 +96,7 @@ export const ExperienceSection = () => {
               delay={idx * 0.1}
             >
               <div
-                className={`group relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start p-6 sm:p-8 -mx-4 sm:-mx-8 rounded-3xl transition-all duration-500 hover:bg-neutral-900/40 hover:backdrop-blur-xs border border-transparent hover:border-white/[0.05] hover:shadow-[0_16px_48px_-12px_rgba(0,0,0,0.5)] ${
+                className={`group relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start p-6 sm:p-8 -mx-4 sm:-mx-8 rounded-3xl transition-colors duration-300 lg:hover:bg-neutral-900/40 border border-transparent lg:hover:border-white/[0.05] ${
                   idx !== 0 ? "mt-4 sm:mt-8" : ""
                 }`}
               >

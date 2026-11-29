@@ -462,7 +462,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           className="staggered-menu-header fixed top-0 left-0 right-0 w-full flex justify-center px-4 sm:px-6 pt-3 sm:pt-4 bg-transparent pointer-events-none z-[60]"
           aria-label="Main navigation header"
         >
-          <div className="pointer-events-auto w-full max-w-[840px] flex items-center justify-between rounded-full select-none py-2 px-3 sm:py-2.5 sm:px-4 bg-neutral-950/90 backdrop-blur-2xl shadow-[0_20px_50px_-12px_rgba(0,0,0,0.7)] border border-white/[0.08]">
+          <div className="pointer-events-auto w-full max-w-[840px] flex items-center justify-between rounded-full select-none py-2 px-3 sm:py-2.5 sm:px-4 bg-neutral-950/92 backdrop-blur-md shadow-[0_20px_50px_-12px_rgba(0,0,0,0.7)] border border-white/[0.08]">
             <div className="sm-logo flex items-center select-none" aria-label="Logo">
               {logoNode ? (
                 logoNode
@@ -485,7 +485,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
               <button
                 ref={toggleBtnRef}
-                className={`sm-toggle relative inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.08] backdrop-blur-xl cursor-pointer font-mono text-xs font-semibold uppercase tracking-wider leading-none overflow-hidden transition-all duration-200 shadow-xs min-h-[32px] ${
+                className={`sm-toggle relative inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.08] cursor-pointer font-mono text-xs font-semibold uppercase tracking-wider leading-none overflow-hidden transition-colors duration-200 shadow-xs min-h-[32px] ${
                   open ? 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10' : 'text-neutral-200'
                 }`}
                 aria-label={open ? 'Close menu' : 'Open menu'}
@@ -634,7 +634,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 .sm-scope .sm-icon { position: relative; width: 12px; height: 12px; flex: 0 0 12px; display: inline-flex; align-items: center; justify-content: center; will-change: transform; }
 .sm-scope .sm-panel-itemWrap { position: relative; overflow: hidden; line-height: 1.1; }
 .sm-scope .sm-icon-line { position: absolute; left: 50%; top: 50%; width: 100%; height: 1.5px; background: currentColor; border-radius: 2px; transform: translate(-50%, -50%); will-change: transform; }
-.sm-scope .staggered-menu-panel { position: absolute; top: 0; right: 0; width: clamp(280px, 85vw, 420px); height: 100%; background: rgba(9, 9, 11, 0.96); backdrop-filter: blur(28px) saturate(190%); -webkit-backdrop-filter: blur(28px) saturate(190%); border-left: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; padding: 5.5rem 1.75rem 2rem 1.75rem; overflow-y: auto; z-index: 50; box-shadow: -20px 0 50px rgba(0,0,0,0.85); }
+.sm-scope .staggered-menu-panel { position: absolute; top: 0; right: 0; width: clamp(280px, 85vw, 420px); height: 100%; background: rgba(9, 9, 11, 0.98); border-left: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; padding: 5.5rem 1.75rem 2rem 1.75rem; overflow-y: auto; z-index: 50; box-shadow: -20px 0 50px rgba(0,0,0,0.85); }
 .sm-scope [data-position='left'] .staggered-menu-panel { right: auto; left: 0; border-left: none; border-right: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 20px 0 50px rgba(0,0,0,0.85); }
 .sm-scope .sm-prelayers { position: absolute; top: 0; right: 0; bottom: 0; width: clamp(280px, 85vw, 420px); pointer-events: none; z-index: 45; }
 .sm-scope [data-position='left'] .sm-prelayers { right: auto; left: 0; }

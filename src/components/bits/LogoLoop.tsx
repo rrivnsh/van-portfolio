@@ -41,75 +41,100 @@ export default function LogoLoop({
   className = '',
   style,
 }: LogoLoopProps) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const rafRef = useRef<number>(0);
-  const posRef = useRef(0);
-  const speedRef = useRef(speed);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const groupRef = useRef<HTMLDivElement>(null);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-
-  // Double the logos for seamless loop
-  const doubled = [...logos, ...logos];
-
-  useEffect(() => {
-    speedRef.current = speed;
-  }, [speed]);
+  const [isVisible, setIsVisible] = useState(false);
+  const [durationSec, setDurationSec] = useState(24);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    const track = trackRef.current;
-    if (!track || logos.length === 0) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
-    let lastTime: number | null = null;
+  // Pause CSS marquee when off-screen so compositor does zero work outside viewport
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        setIsVisible(entries.some((entry) => entry.isIntersecting));
+      },
+      { rootMargin: '120px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
-    const tick = (time: number) => {
-      if (lastTime === null) lastTime = time;
-      const dt = (time - lastTime) / 1000;
-      lastTime = time;
+  // Measure half-track width only on mount/resize (never inside rAF!)
+  useEffect(() => {
+    const group = groupRef.current;
+    if (!group || logos.length === 0) return;
 
-      const dir = direction === 'left' ? 1 : -1;
-      posRef.current += dir * speedRef.current * dt;
-
-      // Calculate single set width
-      const children = track.children;
-      const halfCount = children.length / 2;
-      let singleWidth = 0;
-      for (let i = 0; i < halfCount; i++) {
-        const child = children[i] as HTMLElement;
-        singleWidth += child.offsetWidth + gap;
+    const updateDuration = () => {
+      const width = group.getBoundingClientRect().width;
+      if (width > 0 && speed > 0) {
+        setDurationSec(Math.max(4, width / speed));
       }
-
-      if (direction === 'left') {
-        if (posRef.current >= singleWidth) posRef.current -= singleWidth;
-      } else {
-        if (posRef.current <= -singleWidth) posRef.current += singleWidth;
-      }
-
-      track.style.transform = `translateX(${-posRef.current}px)`;
-      rafRef.current = requestAnimationFrame(tick);
     };
 
-    rafRef.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, [logos.length, direction, gap]);
+    updateDuration();
+    const ro = new ResizeObserver(updateDuration);
+    ro.observe(group);
+    return () => ro.disconnect();
+  }, [logos.length, speed, gap, logoHeight]);
 
-  // On hover: slow down or stop
-  const handleEnter = (idx: number) => {
-    setHoveredIdx(idx % logos.length);
-    speedRef.current = hoverSpeed;
-  };
+  const isPaused = reducedMotion || !isVisible || (hoveredIdx !== null && hoverSpeed === 0);
 
-  const handleLeave = () => {
-    setHoveredIdx(null);
-    speedRef.current = speed;
-  };
+  const renderGroup = (copyIndex: number) => (
+    <div
+      ref={copyIndex === 0 ? groupRef : undefined}
+      className="flex items-center shrink-0"
+      style={{ gap, paddingRight: gap }}
+      aria-hidden={copyIndex > 0 ? true : undefined}
+    >
+      {logos.map((logo, idx) => {
+        const isHovered = hoveredIdx === idx;
+        return (
+          <div
+            key={`${copyIndex}-${idx}`}
+            role="img"
+            onMouseEnter={() => setHoveredIdx(idx)}
+            onMouseLeave={() => setHoveredIdx(null)}
+            title={logo.title}
+            aria-label={logo.title || 'Technology logo'}
+            style={{
+              height: logoHeight,
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: logoHeight,
+              flexShrink: 0,
+              opacity: isHovered ? 1 : muted,
+              color: isHovered && logo.hoverColor ? logo.hoverColor : 'currentColor',
+              transition: 'opacity 0.25s, color 0.25s',
+              cursor: 'default',
+            }}
+          >
+            {logo.node}
+          </div>
+        );
+      })}
+    </div>
+  );
 
   return (
     <div
+      ref={containerRef}
       role="region"
       aria-label={ariaLabel}
       className={`relative overflow-hidden ${className}`}
       style={{ height: logoHeight + 20, ...style }}
     >
-      {/* Fade edges */}
       {fadeOut && (
         <>
           <div
@@ -130,40 +155,17 @@ export default function LogoLoop({
       )}
 
       <div
-        ref={trackRef}
-        className="flex items-center will-change-transform"
-        style={{ gap, whiteSpace: 'nowrap', paddingLeft: 0 }}
+        className="flex items-center w-max"
+        style={{
+          animationName: direction === 'left' ? 'logo-loop-left' : 'logo-loop-right',
+          animationDuration: `${durationSec.toFixed(2)}s`,
+          animationTimingFunction: 'linear',
+          animationIterationCount: 'infinite',
+          animationPlayState: isPaused ? 'paused' : 'running',
+        }}
       >
-        {doubled.map((logo, i) => {
-          const originalIdx = i % logos.length;
-          const isHovered = hoveredIdx === originalIdx;
-
-          return (
-            <div
-              key={i}
-              role="img"
-              onMouseEnter={() => handleEnter(i)}
-              onMouseLeave={handleLeave}
-              title={logo.title}
-              aria-label={logo.title || "Technology logo"}
-              style={{
-                height: logoHeight,
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: logoHeight,
-                flexShrink: 0,
-                opacity: isHovered ? 1 : muted,
-                color: isHovered && logo.hoverColor ? logo.hoverColor : 'currentColor',
-                transform: 'none',
-                transition: 'opacity 0.25s, color 0.25s',
-                cursor: 'default',
-              }}
-            >
-              {logo.node}
-            </div>
-          );
-        })}
+        {renderGroup(0)}
+        {renderGroup(1)}
       </div>
     </div>
   );

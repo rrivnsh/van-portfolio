@@ -65,7 +65,7 @@ export const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="w-full space-y-12 sm:space-y-16 scroll-mt-28 relative">
+    <section id="contact" className="section-cv w-full space-y-12 sm:space-y-16 scroll-mt-28 relative">
       {/* Header Deck */}
       <FadeContent effect="fade" duration={0.6} trigger="mount">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6">
@@ -90,7 +90,7 @@ export const ContactSection = () => {
       <FadeContent effect="fade" duration={0.6} trigger="mount">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           {/* Left Column: Interactive Project Inquiry Studio */}
-          <div className="lg:col-span-7 rounded-3xl bg-(--color-surface)/40 backdrop-blur-xl p-6 sm:p-10 space-y-7 sm:space-y-8 shadow-sm flex flex-col justify-between">
+          <div className="lg:col-span-7 rounded-3xl bg-(--color-surface)/88 lg:bg-(--color-surface)/40 lg:backdrop-blur-xl p-6 sm:p-10 space-y-7 sm:space-y-8 shadow-sm flex flex-col justify-between">
             <div className="space-y-6">
               {/* Step 01: Inquiry Topic Selection */}
               <div className="space-y-3">
@@ -132,7 +132,7 @@ export const ContactSection = () => {
                   </span>
                 </div>
 
-                <div className="p-5 sm:p-6 rounded-2xl bg-(--color-surface-raised)/70 backdrop-blur-md space-y-3">
+                <div className="p-5 sm:p-6 rounded-2xl bg-(--color-surface-raised)/90 lg:bg-(--color-surface-raised)/70 lg:backdrop-blur-md space-y-3">
                   <div className="flex items-center gap-2 text-xs font-mono text-emerald-500">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                     <span className="font-semibold">{currentIntent.subject}</span>
@@ -161,7 +161,7 @@ export const ContactSection = () => {
                   clickPulse={true}
                   backgroundColor="#ffffff"
                   textColor="#000000"
-                  className="w-full sm:w-auto justify-center font-semibold text-xs sm:text-sm px-7 py-3.5 shadow-md active:scale-[0.98] transition-all duration-200"
+                  className="w-full sm:w-auto justify-center font-semibold text-xs sm:text-sm px-7 py-3.5 shadow-md active:scale-[0.98] transition-transform duration-200"
                 >
                   <Send className="w-4 h-4 text-black" />
                   <span>{t("contact.launch_mail", "Launch Mail Client")}</span>
@@ -183,7 +183,7 @@ export const ContactSection = () => {
                   backgroundColor="rgba(255, 255, 255, 0.05)"
                   borderColor="rgba(255, 255, 255, 0.12)"
                   textColor="#ffffff"
-                  className="w-full sm:w-auto justify-center text-xs font-mono px-5 py-3.5 backdrop-blur-md active:scale-[0.98] transition-all duration-200"
+                  className="w-full sm:w-auto justify-center text-xs font-mono px-5 py-3.5 lg:backdrop-blur-md active:scale-[0.98] transition-transform duration-200"
                 >
                   {copied ? (
                     <>
@@ -227,7 +227,7 @@ export const ContactSection = () => {
           {/* Right Column: Direct Channels & Engineering Presence Dock */}
           <div className="lg:col-span-5 space-y-6 flex flex-col justify-between">
             {/* Direct Email Card */}
-            <div className="rounded-3xl bg-(--color-surface)/40 backdrop-blur-xl p-6 sm:p-8 space-y-3 shadow-sm">
+            <div className="rounded-3xl bg-(--color-surface)/88 lg:bg-(--color-surface)/40 lg:backdrop-blur-xl p-6 sm:p-8 space-y-3 shadow-sm">
               <span className="text-[10px] font-mono uppercase tracking-widest text-(--color-muted) block">
                 {t("contact.direct_email", "Direct Contact Email")}
               </span>
@@ -243,7 +243,7 @@ export const ContactSection = () => {
             </div>
 
             {/* Base Location & Real-Time Status */}
-            <div className="rounded-3xl bg-(--color-surface)/40 backdrop-blur-xl p-6 sm:p-8 space-y-4 shadow-sm">
+            <div className="rounded-3xl bg-(--color-surface)/88 lg:bg-(--color-surface)/40 lg:backdrop-blur-xl p-6 sm:p-8 space-y-4 shadow-sm">
               <div className="flex items-center justify-between text-xs font-mono">
                 <div className="flex items-center gap-2 text-(--color-muted)">
                   <MapPin className="w-3.5 h-3.5 text-(--color-fg)" />
@@ -267,7 +267,7 @@ export const ContactSection = () => {
             </div>
 
             {/* Professional Networks */}
-            <div className="rounded-3xl bg-(--color-surface)/40 backdrop-blur-xl p-6 sm:p-8 space-y-3.5 shadow-sm">
+            <div className="rounded-3xl bg-(--color-surface)/88 lg:bg-(--color-surface)/40 lg:backdrop-blur-xl p-6 sm:p-8 space-y-3.5 shadow-sm">
               <span className="text-[10px] font-mono uppercase tracking-widest text-(--color-muted) block">
                 {t("contact.professional_profiles", "Professional Profiles")}
               </span>
@@ -279,7 +279,7 @@ export const ContactSection = () => {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between p-3 rounded-2xl bg-(--color-surface-raised)/60 hover:bg-(--color-surface-raised) text-xs font-mono text-(--color-fg) transition-all group"
+                    className="flex items-center justify-between p-3 rounded-2xl bg-(--color-surface-raised)/60 hover:bg-(--color-surface-raised) text-xs font-mono text-(--color-fg) transition-colors group"
                   >
                     <div className="flex items-center gap-2.5">
                       <span className="text-(--color-muted) group-hover:text-(--color-fg) transition-colors">

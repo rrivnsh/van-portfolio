@@ -1,6 +1,7 @@
 'use client';
 
 import { Children, Fragment, isValidElement, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { checkIsDesktopCapable } from '@/hooks/useDeviceCapabilities';
 
 export interface ScrollStackItemProps {
   children?: ReactNode;
@@ -84,7 +85,9 @@ export const ScrollStackItem = ({ children, itemClassName = '', style }: ScrollS
       {children}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-[inherit] bg-black opacity-[var(--scroll-stack-dim,0)]"
+        data-scroll-stack-dim
+        className="pointer-events-none absolute inset-0 rounded-[inherit] bg-black"
+        style={{ opacity: 0 }}
       />
     </div>
   );
@@ -143,6 +146,7 @@ const ScrollStack = ({
     const windowed = useWindowScroll;
     const target = windowed ? window : root;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const desktopCapable = checkIsDesktopCapable();
     const cache = new Map<string, string | number>();
     let frame = 0;
     let glide = 0;
@@ -150,12 +154,16 @@ const ScrollStack = ({
     let complete = false;
     let gliding = false;
     let pressed = false;
+    let inView = true;
     let current = 0;
     let goal = 0;
     let written = 0;
     let last = 0;
     let points: number[] = [];
     let reach = 0;
+    let cachedHeights: number[] = [];
+    let cachedViewHeight = windowed ? window.innerHeight : root.clientHeight;
+    let cachedSlotEls: HTMLElement[] = [];
 
     const readScroll = () => (windowed ? window.scrollY : root.scrollTop);
     const maxScroll = () =>
@@ -172,52 +180,69 @@ const ScrollStack = ({
       return true;
     };
 
-    const update = () => {
-      frame = 0;
+    // Measure layout metrics ONLY on mount & resize (never interleaved inside scroll frames!)
+    const measureLayout = () => {
       const settings = settingsRef.current;
-      const slots = (Array.from(inner.children) as HTMLElement[]).filter(child =>
+      cachedSlotEls = (Array.from(inner.children) as HTMLElement[]).filter(child =>
         child.hasAttribute('data-stack-slot')
       );
-      if (!settings || !slots.length) return;
+      if (!settings || !cachedSlotEls.length) return;
 
-      const viewHeight = windowed ? window.innerHeight : root.clientHeight;
+      cachedViewHeight = windowed ? window.innerHeight : root.clientHeight;
       const viewTop = windowed ? 0 : root.getBoundingClientRect().top + root.clientTop;
-      const stackTop = resolveOffset(settings.stackPosition, viewHeight);
+      const stackTop = resolveOffset(settings.stackPosition, cachedViewHeight);
       const offset = settings.itemStackDistance;
-      const heights = slots.map(slot => slot.offsetHeight);
-      const tops = slots.map(slot => slot.getBoundingClientRect().top);
-      const lastPin = stackTop + (slots.length - 1) * offset;
+      cachedHeights = cachedSlotEls.map(slot => slot.offsetHeight);
+      const innerTop = inner.getBoundingClientRect().top;
+      const lastPin = stackTop + (cachedSlotEls.length - 1) * offset;
       const padTop = windowed ? 0 : stackTop;
       const endHeight =
-        settings.holdDistance + (windowed ? 0 : Math.max(0, viewHeight - lastPin - heights[heights.length - 1]));
+        settings.holdDistance +
+        (windowed ? 0 : Math.max(0, cachedViewHeight - lastPin - cachedHeights[cachedHeights.length - 1]));
 
-      let moved = write('padTop', padTop, value => {
-        inner.style.paddingTop = `${value}px`;
-      });
-      moved =
-        write('endHeight', endHeight, value => {
-          end.style.height = `${value}px`;
-        }) || moved;
-
-      let flow = inner.getBoundingClientRect().top - viewTop + readScroll() + padTop;
-      points = heights.map((height, i) => {
+      // Compute flow points before writing styles so zero forced reflow occurs
+      let flow = innerTop - viewTop + readScroll() + padTop;
+      points = cachedHeights.map((height, i) => {
         const point = flow - stackTop - i * offset;
         flow += height + settings.itemDistance;
         return point;
       });
-      reach = Math.max(40, (heights[0] + settings.itemDistance - offset) / 2);
+      reach = Math.max(40, (cachedHeights[0] + settings.itemDistance - offset) / 2);
+
+      // Batch all style writes after reads
+      write('padTop', padTop, value => {
+        inner.style.paddingTop = `${value}px`;
+      });
+      write('endHeight', endHeight, value => {
+        end.style.height = `${value}px`;
+      });
+    };
+
+    const update = () => {
+      frame = 0;
+      if (!inView || !desktopCapable || motion.matches) return;
+      const settings = settingsRef.current;
+      const slots = cachedSlotEls;
+      if (!settings || !slots.length || !cachedHeights.length) return;
+
+      // Batch ALL reads first
+      const viewTop = windowed ? 0 : root.getBoundingClientRect().top + root.clientTop;
+      const stackTop = resolveOffset(settings.stackPosition, cachedViewHeight);
+      const offset = settings.itemStackDistance;
+      const tops = slots.map(slot => slot.getBoundingClientRect().top);
 
       const depths = slots.map(() => 0);
       let lastCover = 0;
       for (let j = 1; j < slots.length; j++) {
         const pinBefore = viewTop + stackTop + (j - 1) * offset;
-        const start = pinBefore + heights[j - 1];
+        const start = pinBefore + cachedHeights[j - 1];
         const span = Math.max(1, start - pinBefore - offset);
         const cover = Math.min(1, Math.max(0, (start - tops[j]) / span));
         for (let i = 0; i < j; i++) depths[i] += cover;
         lastCover = cover;
       }
 
+      // Batch ALL writes after reads (composite-only transform + direct overlay opacity, no inherited CSS var!)
       const dimStep = Math.min(Math.max(settings.dimAmount, 0), 1);
       slots.forEach((slot, i) => {
         const card = slot.firstElementChild as HTMLElement | null;
@@ -236,12 +261,17 @@ const ScrollStack = ({
         write(`transform${i}`, transform, value => {
           card.style.transform = value;
         });
-        write(`filter${i}`, blur > 0.01 ? `blur(${blur.toFixed(2)}px)` : '', value => {
-          card.style.filter = value;
-        });
-        write(`dim${i}`, dim.toFixed(3), value => {
-          card.style.setProperty('--scroll-stack-dim', value);
-        });
+        if (settings.blurAmount > 0) {
+          write(`filter${i}`, blur > 0.01 ? `blur(${blur.toFixed(2)}px)` : '', value => {
+            card.style.filter = value;
+          });
+        }
+        const dimOverlay = card.querySelector<HTMLElement>('[data-scroll-stack-dim]');
+        if (dimOverlay) {
+          write(`dim${i}`, dim.toFixed(3), value => {
+            dimOverlay.style.opacity = value;
+          });
+        }
       });
 
       const done = slots.length > 1 && lastCover >= 0.999;
@@ -249,12 +279,16 @@ const ScrollStack = ({
         complete = done;
         if (done) settings.onStackComplete?.();
       }
-
-      if (moved) schedule();
     };
 
     const schedule = () => {
+      if (!inView || !desktopCapable || motion.matches) return;
       if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    const handleResize = () => {
+      measureLayout();
+      schedule();
     };
 
     const step = (now: number) => {
@@ -336,29 +370,53 @@ const ScrollStack = ({
       settleSoon();
     };
 
-    const observer = new ResizeObserver(schedule);
+    // On mobile/tablet (touch), native CSS sticky handles card stacking cleanly on the compositor thread
+    if (!desktopCapable) {
+      measureLayout();
+      const ro = new ResizeObserver(measureLayout);
+      ro.observe(root);
+      return () => {
+        ro.disconnect();
+        scheduleRef.current = null;
+      };
+    }
+
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        inView = entries.some((entry) => entry.isIntersecting);
+        if (inView) schedule();
+      },
+      { rootMargin: '250px 0px' }
+    );
+    visibilityObserver.observe(root);
+
+    const observer = new ResizeObserver(handleResize);
     observer.observe(root);
     observer.observe(inner);
     target.addEventListener('scroll', onScroll, { passive: true });
-    target.addEventListener('wheel', onWheel, { passive: false });
+    if (settingsRef.current?.smoothScroll) {
+      target.addEventListener('wheel', onWheel, { passive: false });
+    }
     target.addEventListener('pointerdown', onPress, { passive: true });
     window.addEventListener('pointerup', onRelease, { passive: true });
     window.addEventListener('pointercancel', onRelease, { passive: true });
-    window.addEventListener('resize', schedule);
+    window.addEventListener('resize', handleResize, { passive: true });
     scheduleRef.current = schedule;
+    measureLayout();
     update();
 
     return () => {
       cancelAnimationFrame(frame);
       cancelAnimationFrame(glide);
       window.clearTimeout(rest);
+      visibilityObserver.disconnect();
       observer.disconnect();
       target.removeEventListener('scroll', onScroll);
       target.removeEventListener('wheel', onWheel);
       target.removeEventListener('pointerdown', onPress);
       window.removeEventListener('pointerup', onRelease);
       window.removeEventListener('pointercancel', onRelease);
-      window.removeEventListener('resize', schedule);
+      window.removeEventListener('resize', handleResize);
       scheduleRef.current = null;
     };
   }, [useWindowScroll]);

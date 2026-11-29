@@ -153,3 +153,39 @@ textarea:focus-visible {
 }
 
 /* Smooth section transitions without layout skips */
+.section-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+@keyframes logo-loop-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes logo-loop-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes timeline-pulse {
+  0% {
+    transform: translate3d(0, -10%, 0);
+  }
+  100% {
+    transform: translate3d(0, 105%, 0);
+  }
+}
+
+.animate-timeline-pulse {
+  animation: timeline-pulse 4.5s linear infinite;
+  will-change: transform;
+}
