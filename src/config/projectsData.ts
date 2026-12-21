@@ -20,6 +20,7 @@ export interface ProjectData {
   category: string;
   year: string;
   role: string;
+  statusKey: string;
   award?: string;
   metrics?: ProjectMetric[];
 }
@@ -31,19 +32,20 @@ export const projectsData: ProjectData[] = [
     desc: "data.tavio_desc",
     fullDesc: "data.tavio_full_desc",
     contribution: "data.tavio_contribution",
-    tech: ["React.js", "Laravel", "Inertia.js", "REST API", "Tailwind CSS"],
+    tech: ["React.js", "Laravel", "Inertia.js"],
     image: ProjectImages.tavioidImg,
     imageWidth: 1902,
     imageHeight: 998,
     link: "https://tavio.id",
     repo: null,
-    category: "Fullstack Product",
+    category: "Link-in-Bio Commerce",
     year: "2024 - Present",
     role: "Frontend Developer",
+    statusKey: "project_detail.status_production",
     metrics: [
-      { label: "Frontend", value: "React & Inertia" },
-      { label: "Status", value: "Production" },
-      { label: "Platform", value: "E-Commerce" },
+      { label: "Stack", value: "React + Inertia" },
+      { label: "Version", value: "v1 Live" },
+      { label: "Domain", value: "Commerce" },
     ],
   },
   {
@@ -52,20 +54,21 @@ export const projectsData: ProjectData[] = [
     desc: "data.babygrowth_desc",
     fullDesc: "data.babygrowth_full_desc",
     contribution: "data.babygrowth_contribution",
-    tech: ["Node.js", "JWT Authentication", "Google Cloud Platform", "Compute Engine", "Cloud Storage"],
+    tech: ["Node.js", "JWT Authentication", "Google Compute Engine", "Google Cloud Storage"],
     image: ProjectImages.babygrowthImg,
     imageWidth: 1069,
     imageHeight: 623,
     link: null,
     repo: "https://github.com/Baby-Growth/backend-babygrowth",
-    category: "Cloud Backend & AI API",
+    category: "Capstone Backend & Cloud",
     year: "2024",
-    role: "Backend & Cloud Engineer",
+    role: "Cloud & Backend Developer",
+    statusKey: "project_detail.status_capstone",
     award: "Best Capstone Product (Bangkit 2024)",
     metrics: [
-      { label: "Capstone Award", value: "Best of 200+" },
-      { label: "Backend", value: "Node.js REST" },
-      { label: "Cloud Platform", value: "GCP Compute" },
+      { label: "Recognition", value: "Best of 200+" },
+      { label: "Backend", value: "Node.js & JWT" },
+      { label: "Cloud", value: "GCP Compute" },
     ],
   },
   {
@@ -74,7 +77,7 @@ export const projectsData: ProjectData[] = [
     desc: "data.sixsafe_desc",
     fullDesc: "data.sixsafe_full_desc",
     contribution: "data.sixsafe_contribution",
-    tech: ["Laravel", "Blade Templates", "CSS", "JavaScript"],
+    tech: ["Laravel", "Blade Templates", "HTML", "CSS"],
     image: ProjectImages.sixsafeImg,
     imageWidth: 1903,
     imageHeight: 997,
@@ -82,11 +85,12 @@ export const projectsData: ProjectData[] = [
     repo: null,
     category: "Training Platform",
     year: "2024 - 2025",
-    role: "Frontend Developer",
+    role: "Frontend / UI Developer",
+    statusKey: "project_detail.status_live",
     metrics: [
-      { label: "Framework", value: "Laravel Blade" },
-      { label: "Role", value: "Frontend Dev" },
-      { label: "Platform", value: "Cybersecurity" },
+      { label: "Templating", value: "Laravel Blade" },
+      { label: "Scope", value: "UI & Dashboards" },
+      { label: "Domain", value: "Cybersecurity" },
     ],
   },
   {
@@ -101,12 +105,13 @@ export const projectsData: ProjectData[] = [
     imageHeight: 1079,
     link: "https://apotekdoctorm.id",
     repo: "https://github.com/rrivnsh",
-    category: "Operations System",
+    category: "Web Application",
     year: "2024 - 2025",
-    role: "Project Lead",
+    role: "Frontend & Team Coordinator",
+    statusKey: "project_detail.status_project",
     metrics: [
-      { label: "Scope", value: "Inventory & POS" },
-      { label: "Role", value: "Team Lead & UI" },
+      { label: "Scope", value: "Inventory & Sales" },
+      { label: "Role", value: "UI & Coordination" },
     ],
   },
   {
@@ -121,9 +126,10 @@ export const projectsData: ProjectData[] = [
     imageHeight: 998,
     link: "https://ewastepas.my.id",
     repo: "https://github.com/orgs/Ewastepas/repositories",
-    category: "Progressive Web App",
+    category: "Academic PWA Project",
     year: "2023 - 2024",
     role: "Frontend Developer",
+    statusKey: "project_detail.status_project",
     metrics: [
       { label: "Format", value: "PWA Web App" },
       { label: "Stack", value: "React + Tailwind" },

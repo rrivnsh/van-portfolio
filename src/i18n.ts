@@ -26,10 +26,13 @@ i18n
     },
   });
 
-i18n.on("languageChanged", (lng) => {
+const syncHtmlLang = (lng: string) => {
   if (typeof document !== "undefined") {
     document.documentElement.lang = lng;
   }
-});
+};
+
+syncHtmlLang(i18n.language || "en");
+i18n.on("languageChanged", syncHtmlLang);
 
 export default i18n;

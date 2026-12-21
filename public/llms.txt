@@ -1,23 +1,32 @@
 # Muhamad Rivan Sahronie Portfolio
 
-> Personal portfolio and software engineering showcase of Muhamad Rivan Sahronie (Rivan), software engineer based in Bandung, Indonesia.
+> Personal portfolio of Muhamad Rivan Sahronie (Rivan / rrivnsh), Informatics Engineering graduate based in Bandung, West Java, with work and project experience in web development and IT Support.
 
-## About
-Muhamad Rivan Sahronie is a software engineer specializing in modern web applications, frontend architectures, RESTful APIs, and Google Cloud Platform deployments. Graduate of Informatics Engineering from Universitas Pasundan and alumnus of Bangkit Academy (Google, GoTo, Traveloka).
+## Profile Summary
+Informatics Engineering graduate from Universitas Pasundan (2021 - 2025, GPA 3.63 / 4.00) with work and project experience in web development and IT Support. Experienced in building web interfaces, connecting frontend with backend, creating REST APIs, deploying web applications, data administration, documentation, and hardware and software troubleshooting.
 
-## Core Technologies
-- Frontend: React, Vue.js, TypeScript, Tailwind CSS, Inertia.js
-- Backend: Node.js, Laravel, Express.js, REST APIs, JWT Auth
-- Databases: PostgreSQL, MySQL
-- Cloud & Infrastructure: Google Cloud Platform (Compute Engine, Cloud Storage), Docker, Linux
+## Experience
+- **SEAMEO CECCEP** (Web Development, Sep 2026 - Present): Redesigned and migrated the official website (PRD/SRS, database design, CMS integration, staging testing, production deployment), audited and fixed Laravel Event website navigation and file upload bugs with Mermaid flow documentation, and built the Service Hub Portal with Lighthouse performance optimization.
+- **PT Dreamaxtion Teknologi Internasional** (Frontend Developer Apprentice, Sep 2026 - Dec 2026): Built recruitment platform features with Nuxt 3 and Laravel REST API, adjusted responsive layouts across 101 files without changing business logic, replaced 21 browser dialogs with custom modals, and refactored reusable components.
+- **PT Dreamaxtion Teknologi Internasional** (Frontend Developer Intern, Jun 2026 - Sep 2026): Built 3 responsive landing and service pages from Figma designs and connected Dashboard features using Vue.js, TypeScript, Tailwind CSS, Laravel, and Inertia.js.
+- **Google Developer on Campus Universitas Pasundan** (Curriculum Developer - Cloud Computing, Oct 2024 - Sep 2025): Created 2 learning modules on Cloud Computing basics and Virtual Machine setup on Google Cloud Platform and guided hands-on practice sessions.
+- **Bangkit Academy led by Google, GoTo, & Traveloka 2024** (Cloud Computing Cohort, Feb 2024 - Jul 2024): Built Node.js REST APIs and deployed the BabyGrowth backend on Google Compute Engine. Best Capstone Product out of more than 200 teams.
+- **SMK Angkasa Lanud Husein Sastranegara Bandung** (Administration Staff & IT Support, Aug 2020 - Jul 2021): Managed administration documents and data in Microsoft Excel, handled Wi-Fi troubleshooting and PC software installation, and configured shared printers across workstations.
 
-## Key Projects
-- [Tavio.id](https://tavio.id): Link-in-bio commerce platform for creators and digital businesses. Built with React.js, Laravel, and Inertia.js.
-- [BabyGrowth](https://github.com/rrivnsh/babygrowth-backend): Child growth monitoring and nutrition recommendation API on Google Cloud. Winner of Best Capstone Product out of 200+ teams across Indonesia.
-- [SixSafe.id](https://sixsafe.id): Cybersecurity awareness training portal built with Laravel.
+## Skills
+- Frontend: Vue.js, Nuxt.js, React.js, TypeScript, JavaScript, Inertia.js, Pinia, Tailwind CSS, HTML, CSS
+- Backend: Laravel, PHP, Node.js, Express.js, REST API, JWT Authentication
+- Database & Cloud: PostgreSQL, MySQL, Google Cloud Platform, Compute Engine, Cloud Storage, CloudPanel
+- Tools & QA: Git, GitHub, GitLab, Docker, Linux, Figma, Chrome DevTools, Lighthouse
+- IT Support & Administration: Microsoft Excel, Windows/Linux, Software Installation, Hardware Troubleshooting, Documentation
+
+## Selected Projects
+- [Tavio.id](https://tavio.id): Link-in-bio commerce platform for creators and businesses. Built v1 frontend using React.js, Laravel, and Inertia.js (live in production) and contributed planning input for v2.
+- [sixsafe.id](https://sixsafe.id): Cybersecurity awareness training platform. Built landing page, admin dashboard, and user dashboard UI using Laravel Blade Templates and shared UI feedback.
+- [BabyGrowth](https://github.com/Baby-Growth/backend-babygrowth): Child growth monitoring app (Best Capstone Product out of 200+ teams at Bangkit Academy 2024). Built Node.js REST APIs with JWT authentication, deployed on Google Compute Engine, and stored ML prediction outputs in Google Cloud Storage.
 
 ## Contact & Links
-- Website: https://mrivans.my.id
+- Website: https://mrivans.my.id/
 - Email: muhamadrivansahronie@gmail.com
 - GitHub: https://github.com/rrivnsh
-- LinkedIn: https://linkedin.com/in/muhamadrivansahronie
+- LinkedIn: https://www.linkedin.com/in/muhamadrivansahronie

@@ -1,4 +1,4 @@
-export { Loading } from "./Loading";
+export { ActionButton } from "./ActionButton";
 export { Navbar } from "./Navbar";
 export { Footer } from "./Footer";
 export { InteractiveBackground } from "./InteractiveBackground";

@@ -1,21 +1,22 @@
 {
   "$schema": "https://agenticresourcediscovery.org/schema/v0.9/ard.json",
   "name": "Muhamad Rivan Sahronie Portfolio",
-  "description": "Portfolio and technical documentation of Muhamad Rivan Sahronie, Software Engineer based in Bandung, Indonesia.",
-  "url": "https://mrivans.my.id",
-  "version": "1.0.0",
+  "description": "Portfolio and technical profile of Muhamad Rivan Sahronie, Informatics Engineering graduate based in Bandung, West Java, with experience in web development and IT Support.",
+  "url": "https://mrivans.my.id/",
+  "version": "1.1.0",
   "entries": [
     {
       "identifier": "urn:air:rrivnsh:skills:portfolio-docs",
       "displayName": "Muhamad Rivan Sahronie Portfolio Documentation",
-      "description": "Technical documentation and engineering profile of Muhamad Rivan Sahronie.",
+      "description": "Background, experience, projects, and technical skills of Muhamad Rivan Sahronie.",
       "url": "https://mrivans.my.id/llms.txt",
       "type": "application/agent-skills+md",
       "representativeQueries": [
         "Muhamad Rivan Sahronie",
         "Rivan Sahronie",
         "rrivnsh",
-        "software engineer portfolio"
+        "web developer portfolio",
+        "frontend developer Bandung"
       ]
     }
   ]

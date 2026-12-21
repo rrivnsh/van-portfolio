@@ -1,37 +1,85 @@
-@import "lenis/dist/lenis.css";
-
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Times New Roman"), local("Georgia"), local("serif");
+  size-adjust: 80%;
+  ascent-override: 112%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
 @theme {
-  --font-display: "Instrument Serif", Georgia, serif;
+  --font-display: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "DM Mono", "Fira Code", monospace;
-  --color-fg: #ffffff;
-  --color-muted: #d4d4d8;
-  --color-subtle: #a1a1aa;
-  --color-bg: #080808;
-  --color-surface: #111111;
-  --color-surface-raised: #181818;
+  --color-fg: #09090b;
+  --color-body: #27272a;
+  --color-muted: #3f3f46;
+  --color-subtle: #52525b;
+  --color-bg: #fafafa;
+  --color-surface: #f2f2f4;
+  --color-surface-raised: #e7e7eb;
+  --color-nav-bg: rgba(250, 250, 250, 0.92);
+  --color-accent-emerald: #065f46;
+  --color-chip: rgba(9, 9, 11, 0.06);
+  --color-chip-hover: rgba(9, 9, 11, 0.11);
+  --color-hairline: rgba(9, 9, 11, 0.1);
+  --color-hairline-strong: rgba(9, 9, 11, 0.22);
+  --color-primary-bg: #09090b;
+  --color-primary-hover: #27272a;
+  --color-primary-fg: #ffffff;
+  --color-primary-muted: #d4d4d8;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* theme tokens: permanent dark mode */
-:root,
+/* Light mode defaults (also applies when OS prefers light) */
+:root {
+  --color-bg: #fafafa;
+  --color-surface: #f2f2f4;
+  --color-surface-raised: #e7e7eb;
+  --color-nav-bg: rgba(250, 250, 250, 0.92);
+  --color-fg: #09090b;
+  --color-body: #27272a;
+  --color-muted: #3f3f46;
+  --color-subtle: #52525b;
+  --color-border: #d4d4d8;
+  --color-accent: #09090b;
+  --color-accent-emerald: #065f46;
+  --color-chip: rgba(9, 9, 11, 0.06);
+  --color-chip-hover: rgba(9, 9, 11, 0.11);
+  --color-hairline: rgba(9, 9, 11, 0.1);
+  --color-hairline-strong: rgba(9, 9, 11, 0.22);
+  --color-primary-bg: #09090b;
+  --color-primary-hover: #27272a;
+  --color-primary-fg: #ffffff;
+  --color-primary-muted: #d4d4d8;
+  color-scheme: light;
+}
+
+/* Dark mode tokens */
+:root.dark,
 :root[data-theme="dark"] {
   --color-bg: #080808;
   --color-surface: #111111;
   --color-surface-raised: #181818;
+  --color-nav-bg: rgba(10, 10, 10, 0.92);
   --color-fg: #ffffff;
+  --color-body: #e4e4e7;
   --color-muted: #d4d4d8;
   --color-subtle: #a1a1aa;
   --color-border: #27272a;
-  --color-border-subtle: #1c1c20;
   --color-accent: #ffffff;
-  --color-accent-hover: #ffffff;
-  --color-accent-soft: rgba(255, 255, 255, 0.12);
-  --color-accent-contrast: #000000;
-  --color-card-border: rgba(255, 255, 255, 0.1);
+  --color-accent-emerald: #34d399;
+  --color-chip: rgba(255, 255, 255, 0.06);
+  --color-chip-hover: rgba(255, 255, 255, 0.11);
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  --color-hairline-strong: rgba(255, 255, 255, 0.2);
+  --color-primary-bg: #ffffff;
+  --color-primary-hover: #e4e4e7;
+  --color-primary-fg: #09090b;
+  --color-primary-muted: #3f3f46;
   color-scheme: dark;
 }
 
@@ -52,9 +100,6 @@ body {
   line-height: 1.65;
   background-color: var(--color-bg);
   color: var(--color-fg);
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -63,38 +108,27 @@ body.modal-open {
   overflow: hidden;
 }
 
-/* typography scale */
+/* typography & base interaction affordances */
 @layer base {
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     text-wrap: balance;
     color: var(--color-fg);
   }
-}
 
-.text-display {
-  font-family: var(--font-display);
-  font-size: clamp(2.8rem, 5.5vw, 4.8rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  font-weight: 400;
-  text-wrap: balance;
-}
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for] {
+    cursor: pointer;
+  }
 
-.text-headline {
-  font-family: var(--font-display);
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  font-weight: 400;
-  text-wrap: balance;
-}
-
-.text-title {
-  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-  font-weight: 600;
-  text-wrap: balance;
+  button:disabled {
+    cursor: not-allowed;
+  }
 }
 
 .text-body {
@@ -105,14 +139,7 @@ body.modal-open {
   text-wrap: pretty;
 }
 
-.text-caption {
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-weight: 600;
-}
-
-/* focus and scrollbars */
+/* accessible focus ring & subtle scrollbar */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -137,10 +164,9 @@ textarea:focus-visible {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-muted);
+  background: var(--color-subtle);
 }
 
-/* reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
@@ -150,37 +176,4 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* Smooth section transitions without layout skips */
-@keyframes logo-loop-left {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes logo-loop-right {
-  0% {
-    transform: translate3d(-50%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes timeline-pulse {
-  0% {
-    transform: translate3d(0, -10%, 0);
-  }
-  100% {
-    transform: translate3d(0, 105%, 0);
-  }
-}
-
-.animate-timeline-pulse {
-  animation: timeline-pulse 4.5s linear infinite;
-  will-change: transform;
 }

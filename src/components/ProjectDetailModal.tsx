@@ -3,7 +3,6 @@ import {
   Github,
   X,
   Award,
-  Sparkles,
   ArrowUpRight,
   Calendar,
   UserCheck,
@@ -13,7 +12,7 @@ import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import type { ProjectData } from "@/config/projectsData";
-import { StarBorder } from "@/components/bits";
+import { ActionButton } from "@/components/ActionButton";
 
 interface ProjectDetailModalProps {
   isOpen: boolean;
@@ -29,27 +28,27 @@ export const ProjectDetailModal = ({
   const { t } = useTranslation();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
-  // Esc listener & body scroll lock
   useEffect(() => {
-    if (isOpen) {
-      document.body.classList.add("modal-open");
-      closeButtonRef.current?.focus();
+    if (!isOpen) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    document.body.classList.add("modal-open");
+    closeButtonRef.current?.focus();
 
-      const handleEsc = (e: KeyboardEvent) => {
-        if (e.key === "Escape") {
-          onClose();
-        }
-      };
-      window.addEventListener("keydown", handleEsc);
-      return () => {
-        document.body.classList.remove("modal-open");
-        window.removeEventListener("keydown", handleEsc);
-      };
-    }
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => {
+      document.body.classList.remove("modal-open");
+      window.removeEventListener("keydown", handleEsc);
+      previousFocusRef.current?.focus();
+    };
   }, [isOpen, onClose]);
 
-  // Reset scroll to top on open
   useEffect(() => {
     if (isOpen && scrollContainerRef.current) {
       scrollContainerRef.current.scrollTop = 0;
@@ -62,14 +61,12 @@ export const ProjectDetailModal = ({
 
   return createPortal(
     <div className="relative z-[9999]">
-      {/* Dimmed Backdrop */}
       <div
-        className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[9999] transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-black/75 z-[9999]"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      {/* Modal Dialog Container */}
       <div
         role="dialog"
         aria-modal="true"
@@ -77,22 +74,20 @@ export const ProjectDetailModal = ({
         className="fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-5 md:p-8 overflow-hidden"
       >
         <div
-          className="relative bg-(--color-surface) text-(--color-fg) w-full max-w-5xl rounded-3xl shadow-2xl overflow-hidden my-auto animate-in zoom-in-95 duration-200 max-h-[92vh] flex flex-col border border-(--color-border)/30"
+          className="relative bg-(--color-bg) text-(--color-fg) w-full max-w-5xl rounded-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col border border-(--color-hairline-strong)"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Top Bar */}
-          <div className="flex-shrink-0 flex items-center justify-between px-6 sm:px-8 py-3.5 border-b border-(--color-border)/20 bg-(--color-surface)">
-            <div className="flex items-center gap-2.5 text-xs font-mono text-(--color-muted)">
-              <span className="text-(--color-fg) font-semibold uppercase tracking-wider">
-                {project.category}
-              </span>
-              <span className="opacity-40">/</span>
-              <span>{project.year || "2024"}</span>
+          <div className="flex-shrink-0 flex items-center justify-between px-6 sm:px-8 py-3.5 border-b border-(--color-hairline) bg-(--color-bg)">
+            <div className="flex items-center gap-2.5 text-xs font-mono text-(--color-subtle)">
+              <span className="text-(--color-fg) font-medium">{project.category}</span>
+              <span aria-hidden="true">/</span>
+              <span className="tabular-nums">{project.year || "2024"}</span>
               {project.award && (
                 <>
-                  <span className="opacity-40">/</span>
-                  <span className="hidden sm:inline-flex items-center gap-1 text-amber-500 font-medium">
-                    <Award className="w-3.5 h-3.5" />
+                  <span aria-hidden="true">/</span>
+                  <span className="hidden sm:inline-flex items-center gap-1 text-(--color-accent-emerald) font-medium">
+                    <Award className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{project.award}</span>
                   </span>
                 </>
@@ -101,24 +96,24 @@ export const ProjectDetailModal = ({
 
             <button
               ref={closeButtonRef}
+              type="button"
               onClick={onClose}
-              className="p-2 rounded-full bg-(--color-surface-raised) hover:bg-(--color-surface) text-(--color-fg) transition-colors cursor-pointer focus-visible:outline-2 min-h-[36px] min-w-[36px] flex items-center justify-center"
+              className="p-2 rounded-lg bg-(--color-chip) hover:bg-(--color-chip-hover) text-(--color-fg) transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
               aria-label={t("project_detail.close", "Close")}
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
 
-          {/* Scrollable Content Body with Side-by-Side Studio Layout */}
+          {/* Scrollable Content */}
           <div
             ref={scrollContainerRef}
             className="flex-1 min-h-0 overflow-y-auto p-5 sm:p-8 md:p-10"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-              {/* Left Column: Visual Media & Direct Actions */}
+              {/* Left Column */}
               <div className="lg:col-span-6 space-y-6">
-                {/* Visual Media Card */}
-                <div className="w-full rounded-2xl overflow-hidden bg-(--color-surface-raised) border border-(--color-border)/20 shadow-xs aspect-[16/10]">
+                <div className="w-full rounded-xl overflow-hidden bg-(--color-surface) aspect-[16/10]">
                   <img
                     src={project.image}
                     alt={project.title}
@@ -128,82 +123,63 @@ export const ProjectDetailModal = ({
                   />
                 </div>
 
-                {/* Direct Action Buttons */}
-                <div className="space-y-2.5">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-(--color-muted) block">
-                    {t("projects.details", "Direct Exploration")}
-                  </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {project.link && (
-                      <StarBorder
-                        as="a"
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        color="#38bdf8"
-                        trailColor="#818cf8"
-                        radius={16}
-                        duration={3.5}
-                        stars={1}
-                        glow={0.5}
-                        hover="brighten"
-                        clickPulse={true}
-                        backgroundColor="#ffffff"
-                        textColor="#000000"
-                        className="w-full flex items-center justify-between px-4 py-3 font-semibold text-xs shadow-xs active:scale-[0.99] transition-all duration-200"
-                      >
-                        <span className="flex items-center gap-2">
-                          <ExternalLink className="w-3.5 h-3.5 text-black" />
-                          <span>{t("project_detail.live_button", "Visit Live Product")}</span>
-                        </span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-black" />
-                      </StarBorder>
-                    )}
-                    {project.repo && (
-                      <StarBorder
-                        as="a"
-                        href={project.repo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        color="#10b981"
-                        trailColor="#059669"
-                        radius={16}
-                        duration={4}
-                        stars={1}
-                        glow={0.4}
-                        hover="lap"
-                        clickPulse={true}
-                        backgroundColor="rgba(255, 255, 255, 0.05)"
-                        borderColor="rgba(255, 255, 255, 0.1)"
-                        textColor="#ffffff"
-                        className="w-full flex items-center justify-between px-4 py-3 font-semibold text-xs backdrop-blur-md active:scale-[0.99] transition-all duration-200"
-                      >
-                        <span className="flex items-center gap-2">
-                          <Github className="w-3.5 h-3.5 text-emerald-400" />
-                          <span>{t("project_detail.source_button", "View Source")}</span>
-                        </span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400" />
-                      </StarBorder>
-                    )}
+                {(project.link || project.repo) && (
+                  <div className="space-y-2.5">
+                    <span className="text-xs font-mono text-(--color-subtle) block">
+                      {t("projects.details", "Project Links")}
+                    </span>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {project.link && (
+                        <ActionButton
+                          as="a"
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          variant="primary"
+                          className="w-full justify-between"
+                        >
+                          <span className="flex items-center gap-2">
+                            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>{t("project_detail.live_button", "Visit Live Site")}</span>
+                          </span>
+                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </ActionButton>
+                      )}
+                      {project.repo && (
+                        <ActionButton
+                          as="a"
+                          href={project.repo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          variant="secondary"
+                          className="w-full justify-between"
+                        >
+                          <span className="flex items-center gap-2">
+                            <Github className="w-3.5 h-3.5 text-(--color-accent-emerald)" aria-hidden="true" />
+                            <span>{t("project_detail.source_button", "View Repository")}</span>
+                          </span>
+                          <ArrowUpRight className="w-3.5 h-3.5 text-(--color-subtle)" aria-hidden="true" />
+                        </ActionButton>
+                      )}
+                    </div>
                   </div>
-                </div>
+                )}
 
-                {/* Metrics Grid */}
                 {project.metrics && project.metrics.length > 0 && (
                   <div className="space-y-2.5 pt-1">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-(--color-muted) block">
-                      {t("project_detail.metrics_title", "Key Metrics & Impact")}
+                    <span className="text-xs font-mono text-(--color-subtle) block">
+                      {t("project_detail.metrics_title", "Project Summary")}
                     </span>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                       {project.metrics.map((m) => (
                         <div
                           key={m.label}
-                          className="p-3 rounded-2xl bg-(--color-surface-raised)/80 border border-(--color-border)/20 space-y-1"
+                          className="p-3 rounded-xl bg-(--color-surface) space-y-1"
                         >
-                          <span className="text-[10px] font-mono uppercase tracking-wider text-(--color-muted) block">
+                          <span className="text-xs font-mono text-(--color-subtle) block">
                             {m.label}
                           </span>
-                          <span className="font-mono text-sm sm:text-base font-bold text-(--color-fg) block">
+                          <span className="font-mono text-sm font-semibold text-(--color-fg) block">
                             {m.value}
                           </span>
                         </div>
@@ -213,68 +189,65 @@ export const ProjectDetailModal = ({
                 )}
               </div>
 
-              {/* Right Column: Title, Metadata, Deep Narrative & Stack */}
+              {/* Right Column */}
               <div className="lg:col-span-6 space-y-6">
-                {/* Title & Metadata */}
                 <div className="space-y-2.5">
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-(--color-muted)">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                    <span>{t("project_detail.modal_tag", "Case Study & Technical Overview")}</span>
-                  </div>
+                  <p className="text-xs font-mono text-(--color-accent-emerald) font-medium">
+                    {t("project_detail.modal_tag", "Project Overview & Scope")}
+                  </p>
                   <h2
                     id="modal-title"
-                    className="font-serif text-3xl sm:text-4xl font-normal tracking-normal text-(--color-fg) leading-tight"
+                    className="font-display text-3xl sm:text-4xl font-normal text-(--color-fg) leading-tight"
                   >
                     {project.title}
                   </h2>
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-(--color-muted) pt-1">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-(--color-surface-raised)">
-                      <UserCheck className="w-3.5 h-3.5 text-(--color-fg)" />
-                      <span>{t("project_detail.role_prefix", "Role")}: <strong className="text-(--color-fg)">{project.role}</strong></span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-(--color-muted) pt-1 tabular-nums">
+                    <span className="inline-flex items-center gap-1.5">
+                      <UserCheck className="w-3.5 h-3.5 text-(--color-subtle)" aria-hidden="true" />
+                      <span>{project.role}</span>
                     </span>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-(--color-surface-raised)">
-                      <Calendar className="w-3.5 h-3.5 text-(--color-fg)" />
+                    <span className="text-(--color-subtle)" aria-hidden="true">·</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Calendar className="w-3.5 h-3.5 text-(--color-subtle)" aria-hidden="true" />
                       <span>{project.year}</span>
                     </span>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 font-medium">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>{t("project_detail.status_production", "Production")}</span>
+                    <span className="text-(--color-subtle)" aria-hidden="true">·</span>
+                    <span className="inline-flex items-center gap-1.5 text-(--color-accent-emerald)">
+                      <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{t(project.statusKey, "Web Project")}</span>
                     </span>
                   </div>
                 </div>
 
-                {/* System Overview */}
                 <div className="space-y-2">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-(--color-muted) block">
-                    {t("project_detail.overview", "System Architecture & Overview")}
+                  <span className="text-xs font-mono text-(--color-subtle) block">
+                    {t("project_detail.overview", "Project Overview")}
                   </span>
-                  <p className="text-body text-sm sm:text-base leading-relaxed text-(--color-muted) font-light">
+                  <p className="text-sm sm:text-base leading-relaxed text-(--color-body)">
                     {t(project.fullDesc)}
                   </p>
                 </div>
 
-                {/* Key Engineering Contributions */}
                 {contributionText && (
                   <div className="space-y-2 pt-1">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-(--color-muted) block">
-                      {t("project_detail.contribution", "Key Engineering Contributions")}
+                    <span className="text-xs font-mono text-(--color-subtle) block">
+                      {t("project_detail.contribution", "Role & Contributions")}
                     </span>
-                    <p className="text-body text-sm sm:text-base leading-relaxed text-(--color-muted) font-light">
+                    <p className="text-sm sm:text-base leading-relaxed text-(--color-body)">
                       {contributionText}
                     </p>
                   </div>
                 )}
 
-                {/* Stack Tags */}
                 <div className="space-y-2.5 pt-1">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-(--color-muted) block">
-                    {t("project_detail.technologies", "Technologies & Frameworks")}
+                  <span className="text-xs font-mono text-(--color-subtle) block">
+                    {t("project_detail.technologies", "Technologies Used")}
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {project.tech.map((tech) => (
                       <span
                         key={tech}
-                        className="text-xs font-mono text-(--color-fg) bg-(--color-surface-raised) border border-(--color-border)/20 px-3 py-1.5 rounded-full"
+                        className="text-xs font-mono text-(--color-body) bg-(--color-chip) px-2.5 py-1 rounded-md"
                       >
                         {tech}
                       </span>
@@ -284,14 +257,18 @@ export const ProjectDetailModal = ({
               </div>
             </div>
 
-            {/* Bottom Bar inside Scroll View */}
-            <div className="mt-8 pt-5 border-t border-(--color-border)/20 flex items-center justify-between text-xs font-mono text-(--color-muted)">
+            <div className="mt-8 pt-5 border-t border-(--color-hairline) flex items-center justify-between text-xs font-mono text-(--color-subtle)">
               <span>
-                Press <kbd className="px-1.5 py-0.5 rounded-md bg-(--color-surface-raised) font-semibold">ESC</kbd> to return
+                Press{" "}
+                <kbd className="px-1.5 py-0.5 rounded-md bg-(--color-surface) border border-(--color-hairline) text-(--color-fg) font-semibold">
+                  ESC
+                </kbd>{" "}
+                to close
               </span>
               <button
+                type="button"
                 onClick={onClose}
-                className="px-4 py-1.5 rounded-full bg-(--color-surface-raised) hover:bg-(--color-surface) text-(--color-fg) transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-(--color-chip) hover:bg-(--color-chip-hover) text-(--color-fg) transition-colors min-h-[40px]"
               >
                 {t("project_detail.close", "Close")}
               </button>

@@ -11,7 +11,11 @@ import {
   FileCode2,
   Layers,
   Smartphone,
+  Gauge,
+  Monitor,
+  Terminal,
 } from "lucide-react";
+import { SiNuxt, SiPhp, SiPinia, SiLighthouse } from "react-icons/si";
 
 export interface IconProps extends SVGProps<SVGSVGElement> {
   size?: number | string;
@@ -413,6 +417,10 @@ export const svgIconMap: Record<string, (props: IconProps) => ReactNode> = {
   "microsoft excel": (props) => <MicrosoftExcelIcon {...props} />,
   powerpoint: (props) => <MicrosoftPowerPointIcon {...props} />,
   "microsoft powerpoint": (props) => <MicrosoftPowerPointIcon {...props} />,
+  nuxt: ({ className }) => <SiNuxt className={className} style={{ color: "#00DC82" }} aria-hidden="true" />,
+  php: ({ className }) => <SiPhp className={className} style={{ color: "#777BB4" }} aria-hidden="true" />,
+  pinia: ({ className }) => <SiPinia className={className} style={{ color: "#FFD859" }} aria-hidden="true" />,
+  lighthouse: ({ className }) => <SiLighthouse className={className} style={{ color: "#F44B21" }} aria-hidden="true" />,
 };
 
 function resolveIconKey(name: string): string | null {
@@ -420,7 +428,11 @@ function resolveIconKey(name: string): string | null {
   if (svgIconMap[clean]) return clean;
 
   if (clean.includes("react")) return "react";
+  if (clean.includes("nuxt")) return "nuxt";
+  if (clean.includes("pinia")) return "pinia";
   if (clean.includes("vue")) return "vue";
+  if (clean === "php") return "php";
+  if (clean.includes("lighthouse")) return "lighthouse";
   if (clean.includes("typescript") || clean === "ts") return "typescript";
   if (clean.includes("javascript") || clean === "js") return "javascript";
   if (clean.includes("tailwind")) return "tailwindcss";
@@ -462,6 +474,9 @@ export function FallbackLibraryIcon({ name, className, size = 16 }: { name: stri
   if (clean.includes("jwt") || clean.includes("auth") || clean.includes("security")) {
     return <KeyRound size={size} className={className} />;
   }
+  if (clean.includes("cloudpanel") || clean.includes("server")) {
+    return <Server size={size} className={className} />;
+  }
   if (clean.includes("storage") || clean.includes("cloud")) {
     return <HardDrive size={size} className={className} />;
   }
@@ -483,8 +498,14 @@ export function FallbackLibraryIcon({ name, className, size = 16 }: { name: stri
   if (clean.includes("inertia") || clean.includes("ui")) {
     return <Layers size={size} className={className} />;
   }
-  if (clean.includes("server")) {
-    return <Server size={size} className={className} />;
+  if (clean.includes("windows")) {
+    return <Monitor size={size} className={className} />;
+  }
+  if (clean.includes("devtools")) {
+    return <Terminal size={size} className={className} />;
+  }
+  if (clean.includes("performance")) {
+    return <Gauge size={size} className={className} />;
   }
 
   return <Code2 size={size} className={className} />;
