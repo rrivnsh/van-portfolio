@@ -11,9 +11,9 @@ Personal portfolio and selected software engineering projects. Built with React 
 A clean, responsive personal portfolio focused on clear presentation, accessible layouts, and dependable performance across mobile, tablet, and desktop devices.
 
 - **Frontend**: React 19, TypeScript, Tailwind CSS v4
-- **Animation**: Motion, GSAP, Lenis smooth scroll
+- **Theming**: Automatic OS-default Light & Dark mode with manual toggle
 - **Localization**: Bilingual support (English & Indonesian)
-- **Structure**: Modular section architecture with code splitting
+- **Structure**: Modular section architecture with route/section code splitting
 
 ---
 
@@ -22,8 +22,8 @@ A clean, responsive personal portfolio focused on clear presentation, accessible
 | Layer | Tools |
 | :--- | :--- |
 | **Framework** | React 19, TypeScript |
-| **Styling** | Tailwind CSS v4 |
-| **Animation & Scroll** | Motion, GSAP, Lenis |
+| **Styling & Motion** | Tailwind CSS v4, native CSS transitions & scroll |
+| **Theming** | CSS custom properties (`prefers-color-scheme` + toggle) |
 | **Localization** | i18next, react-i18next |
 | **Icons** | Lucide React, React Icons |
 | **Bundler & Tooling** | Vite, ESLint |
