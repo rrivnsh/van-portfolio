@@ -18,7 +18,7 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src"],
+  "include": ["src", "tests", "playwright.config.ts"],
   "exclude": ["**/*.js", "node_modules"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }
