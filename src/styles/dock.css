@@ -1,0 +1,82 @@
+.dock {
+  position: fixed;
+  z-index: 50;
+  inset-inline: 0;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.dock-body {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem;
+  border-radius: 20px;
+  background: #1f1b19;
+  color: #fff3e1;
+  box-shadow:
+    0 0 0 1px rgb(255 243 225 / 0.16),
+    0 16px 40px rgb(0 0 0 / 0.3);
+  pointer-events: auto;
+}
+.dock-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.dock-list::before {
+  content: "";
+  position: absolute;
+  inset: 0 80% 0 0;
+  border-radius: 14px;
+  background: #fff3e1;
+  transform: translateX(calc(var(--i) * 100%));
+  opacity: 0;
+  transition:
+    transform 400ms var(--ease),
+    opacity 200ms;
+}
+.dock-list[data-visible="true"]::before {
+  opacity: 1;
+}
+.dock-list a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding-inline: 1.125rem;
+  border-radius: 14px;
+  font-size: 0.9375rem;
+  transition: color 250ms;
+}
+.dock-list a:hover {
+  background: rgb(255 243 225 / 0.1);
+}
+.dock-list a[aria-current] {
+  color: #1f1b19;
+}
+/* five labels do not fit equal columns here, so each link carries its own marker */
+@media (max-width: 639px) {
+  .dock-body {
+    width: calc(100% - 1rem);
+    padding: 0.25rem;
+    gap: 0.25rem;
+  }
+  .dock-list {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+  }
+  .dock-list::before {
+    content: none;
+  }
+  .dock-list a {
+    padding-inline: clamp(0.1875rem, 1.3vw, 0.75rem);
+    font-size: clamp(0.6875rem, 3.2vw, 0.9375rem);
+  }
+  .dock-list a[aria-current] {
+    background: #fff3e1;
+  }
+}

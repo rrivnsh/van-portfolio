@@ -1,254 +1,104 @@
 import { useState } from "react";
-import { contactData, socialLinks } from "@/config";
 import { useTranslation } from "react-i18next";
-import { ArrowUpRight, FileDown, Copy, Check, Send } from "lucide-react";
-import { useJakartaTime } from "@/hooks";
-import { ActionButton } from "@/components/ActionButton";
+import { EMAIL, SOCIAL_LINKS } from "@/config";
+import { useCv, useJakartaTime } from "@/hooks";
 
-import cvEn from "@/assets/cv/CV_M Rivan Sahronie.pdf";
-import cvId from "@/assets/cv/CV_Muhamad Rivan Sahronie.pdf";
+const INTENTS = ["fulltime", "project", "chat"];
 
 export const ContactSection = () => {
-  const { t, i18n } = useTranslation();
-  const [copied, setCopied] = useState(false);
-  const [selectedIntent, setSelectedIntent] = useState<string>("fulltime");
-  const jakartaTime = useJakartaTime();
+  const { t } = useTranslation();
+  const cv = useCv();
+  const time = useJakartaTime();
+  const [intent, setIntent] = useState(INTENTS[0]);
+  // null until the visitor edits the sample message
+  const [draft, setDraft] = useState<string | null>(null);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
-  const cvUrl = i18n.language === "en" ? cvEn : cvId;
-  const cvFileName =
-    i18n.language === "en"
-      ? "CV_M_Rivan_Sahronie.pdf"
-      : "CV_Muhamad_Rivan_Sahronie.pdf";
+  const subject = t(`contact.intent_${intent}_subject`);
+  const body = draft ?? t(`contact.intent_${intent}_body`);
+  const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-  const intents = [
-    {
-      id: "fulltime",
-      label: t("contact.intent_fulltime_label", "Job / Full-Time Role"),
-      subject: t(
-        "contact.intent_fulltime_subject",
-        "Web Development / IT Role Opportunity"
-      ),
-      body: t(
-        "contact.intent_fulltime_body",
-        "Hi Rivan, I reviewed your portfolio and CV and would like to discuss a role opportunity with our team."
-      ),
-    },
-    {
-      id: "project",
-      label: t("contact.intent_project_label", "Web Development Project"),
-      subject: t(
-        "contact.intent_project_subject",
-        "Web Development Project Inquiry"
-      ),
-      body: t(
-        "contact.intent_project_body",
-        "Hi Rivan, we are looking for help with a web development project and would like to share the scope with you."
-      ),
-    },
-    {
-      id: "chat",
-      label: t("contact.intent_chat_label", "General Contact"),
-      subject: t(
-        "contact.intent_chat_subject",
-        "Hello Rivan - Connecting from your portfolio"
-      ),
-      body: t(
-        "contact.intent_chat_body",
-        "Hi Rivan, I came across your portfolio and wanted to connect regarding your web development work."
-      ),
-    },
-  ];
-
-  const currentIntent =
-    intents.find((i) => i.id === selectedIntent) || intents[0];
-
-  const mailtoHref = `mailto:${contactData.email}?subject=${encodeURIComponent(
-    currentIntent.subject
-  )}&body=${encodeURIComponent(currentIntent.body)}`;
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(contactData.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopyState("copied");
+    } catch {
+      setCopyState("failed");
+    }
+    setTimeout(() => setCopyState("idle"), 2500);
   };
 
   return (
-    <section
-      id="contact"
-      className="w-full space-y-10 scroll-mt-28 pt-12 border-t border-(--color-hairline)"
-    >
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <h2 className="font-display text-4xl sm:text-6xl font-normal text-(--color-fg) leading-tight">
-          {t("contact.heading_line1", "Get in Touch")}
-        </h2>
-
-        <p className="max-w-md text-sm sm:text-base text-(--color-muted) leading-relaxed">
-          {t(
-            "contact.heading_line2",
-            "Open to web development roles, IT Support opportunities, and web project inquiries."
-          )}
-        </p>
-      </div>
-
-      {/* Contact Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        {/* Left: Email Draft Composer */}
-        <div className="lg:col-span-7 rounded-2xl bg-(--color-surface) p-6 sm:p-8 space-y-6">
-          <div className="space-y-3">
-            <span className="text-xs font-mono text-(--color-subtle) block">
-              {t("contact.step1_title", "01 · Select Inquiry Topic")}
-            </span>
-
-            <div
-              className="flex flex-wrap gap-2"
-              role="group"
-              aria-label="Inquiry topic"
-            >
-              {intents.map((intent) => {
-                const isSelected = selectedIntent === intent.id;
-                return (
-                  <button
-                    key={intent.id}
-                    type="button"
-                    onClick={() => setSelectedIntent(intent.id)}
-                    aria-pressed={isSelected}
-                    className={`px-3.5 py-2.5 rounded-lg text-xs font-mono transition-colors min-h-[44px] ${
-                      isSelected
-                        ? "bg-(--color-primary-bg) text-(--color-primary-fg) font-semibold"
-                        : "bg-(--color-chip) text-(--color-body) hover:text-(--color-fg) hover:bg-(--color-chip-hover)"
-                    }`}
-                  >
-                    {intent.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="p-5 rounded-xl bg-(--color-surface-raised) space-y-2">
-            <p className="text-xs font-mono text-(--color-accent-emerald) font-medium">
-              {currentIntent.subject}
-            </p>
-            <p className="font-mono text-xs sm:text-sm text-(--color-body) leading-relaxed">
-              &ldquo;{currentIntent.body}&rdquo;
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <ActionButton
-              as="a"
-              href={mailtoHref}
-              variant="primary"
-              className="w-full sm:w-auto"
-            >
-              <Send className="w-4 h-4" aria-hidden="true" />
-              <span>{t("contact.launch_mail", "Open Email Client")}</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </ActionButton>
-
-            <ActionButton
-              variant="secondary"
-              onClick={handleCopyEmail}
-              className="w-full sm:w-auto font-mono text-xs"
-              aria-live="polite"
-            >
-              {copied ? (
-                <>
-                  <Check
-                    className="w-4 h-4 text-(--color-accent-emerald)"
-                    aria-hidden="true"
-                  />
-                  <span className="text-(--color-accent-emerald) font-medium">
-                    {t("contact.copied", "Email Copied")}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-4 h-4 text-(--color-muted)" aria-hidden="true" />
-                  <span>{t("contact.copy_email", "Copy Email")}</span>
-                </>
-              )}
-            </ActionButton>
-
-            <ActionButton
-              as="a"
-              href={cvUrl}
-              download={cvFileName}
-              variant="ghost"
-              className="w-full sm:w-auto font-mono text-xs"
-            >
-              <FileDown
-                className="w-4 h-4 text-(--color-accent-emerald)"
-                aria-hidden="true"
-              />
-              <span>
-                {t("hero.cta_cv", "Download CV")} ({i18n.language.toUpperCase()})
-              </span>
-            </ActionButton>
-          </div>
+    <section id="contact" className="sheet tone-ink">
+      <div className="px-(--gutter) pt-20 lg:pt-32 pb-28 lg:pb-40 grid lg:grid-cols-2 gap-x-16 gap-y-12">
+        <div>
+          <h2 className="title-lg max-w-[13ch]">{t("contact.heading")}</h2>
+          <p className="mt-5 lg:mt-8 lg:text-lg text-muted max-w-[38ch]">{t("contact.intro")}</p>
+          <ul className="mt-6 lg:mt-10 flex flex-wrap gap-x-6">
+            {SOCIAL_LINKS.map((link) => (
+              <li key={link.label}>
+                <a href={link.href} target="_blank" rel="noopener noreferrer" className="link">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a {...cv} className="link">
+                {t("hero.cta_cv")}
+              </a>
+            </li>
+          </ul>
+          <p className="mt-4 text-muted tabular-nums">{t("contact.local_time", { time })}</p>
         </div>
 
-        {/* Right: Single Unified Contact Info Panel */}
-        <div className="lg:col-span-5 rounded-2xl bg-(--color-surface) p-6 sm:p-8 divide-y divide-(--color-hairline)">
-          <div className="pb-5 space-y-1.5">
-            <span className="text-xs font-mono text-(--color-subtle) block">
-              {t("contact.direct_email", "Direct Email")}
-            </span>
-            <a
-              href={`mailto:${contactData.email}`}
-              className="font-mono text-sm sm:text-base font-medium text-(--color-fg) hover:text-(--color-accent-emerald) transition-colors block break-all"
-            >
-              {contactData.email}
-            </a>
-            <span className="text-xs font-mono text-(--color-subtle) block">
-              {t("contact.response_guarantee", "Usually replies within 24 hours")}
-            </span>
-          </div>
-
-          <div className="py-5 space-y-3 text-xs font-mono">
-            <div className="flex items-center justify-between">
-              <span className="text-(--color-subtle)">
-                {t("contact.base_location", "Location")}
-              </span>
-              <span className="text-(--color-fg)">
-                {t("hero.location", "Bandung, West Java")}
-              </span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-(--color-subtle)">
-                {t("contact.local_time", "Local Time")}
-              </span>
-              <span className="text-(--color-fg) tabular-nums">
-                {jakartaTime || "14:30"} WIB
-              </span>
-            </div>
-          </div>
-
-          <div className="pt-5 space-y-2">
-            <span className="text-xs font-mono text-(--color-subtle) block pb-1">
-              {t("contact.professional_profiles", "Profiles")}
-            </span>
-            {socialLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between py-2.5 px-3 -mx-3 rounded-lg hover:bg-(--color-chip) text-xs font-mono text-(--color-body) hover:text-(--color-fg) transition-colors min-h-[44px]"
+        <div className="letter tone-sand">
+          <div role="group" aria-label={t("contact.about")} className="flex flex-wrap gap-1.5">
+            {INTENTS.map((id) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={intent === id}
+                onClick={() => {
+                  setIntent(id);
+                  setDraft(null);
+                }}
+                className="choice"
               >
-                <span className="flex items-center gap-2.5">
-                  <span className="text-(--color-subtle)" aria-hidden="true">
-                    {link.icon}
-                  </span>
-                  <span>{link.label}</span>
-                </span>
-                <ArrowUpRight
-                  className="w-3.5 h-3.5 text-(--color-subtle)"
-                  aria-hidden="true"
-                />
-              </a>
+                {t(`contact.want_${id}`)}
+              </button>
             ))}
+          </div>
+
+          <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
+            <dt className="text-muted">{t("contact.to")}</dt>
+            <dd className="break-all">{EMAIL}</dd>
+            <dt className="text-muted">{t("contact.subject")}</dt>
+            <dd>{subject}</dd>
+          </dl>
+
+          <label htmlFor="message" className="block mt-6 text-muted">
+            {t("contact.message")}
+          </label>
+          <textarea
+            id="message"
+            rows={6}
+            value={body}
+            onChange={(e) => setDraft(e.target.value)}
+            className="mt-2 block w-full resize-y rounded-2xl bg-[#fff3e1] p-4 lg:p-5 leading-relaxed"
+          />
+
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a href={mailto} className="btn">
+              {t("contact.launch_mail")}
+            </a>
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="btn btn-secondary"
+              aria-live="polite"
+            >
+              {t(`contact.copy_${copyState}`)}
+            </button>
           </div>
         </div>
       </div>

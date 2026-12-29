@@ -1,0 +1,43 @@
+.job > summary {
+  list-style: none;
+  border-radius: 12px;
+}
+.job > summary::-webkit-details-marker {
+  display: none;
+}
+@supports (interpolate-size: allow-keywords) {
+  .job {
+    interpolate-size: allow-keywords;
+  }
+  .job::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 350ms var(--ease),
+      content-visibility 350ms allow-discrete;
+  }
+  .job[open]::details-content {
+    block-size: auto;
+  }
+}
+
+.evidence {
+  display: grid;
+  margin: calc(clamp(1.5rem, 2.4vw, 2rem) * -1) calc(clamp(1.5rem, 2.4vw, 2rem) * -1) 1.75rem;
+}
+.evidence > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 20px 20px 0 0;
+}
+.evidence > img + img {
+  margin-top: calc(-56.25% + 4rem);
+  position: relative;
+}
+
+.footer-text {
+  padding-bottom: 6.5rem;
+}

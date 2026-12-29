@@ -1,17 +1,17 @@
-# Muhamad Rivan Sahronie Portfolio
+# Muhamad Rivan Sahronie
 
-> Personal portfolio of Muhamad Rivan Sahronie (Rivan / rrivnsh), Informatics Engineering graduate based in Bandung, West Java, with work and project experience in web development and IT Support.
+> Muhamad Rivan Sahronie works on websites and the systems behind them, from Bandung, Indonesia. Projects with Vue, React, and Laravel, and work experience.
 
-## Profile Summary
-Informatics Engineering graduate from Universitas Pasundan (2021 - 2025, GPA 3.63 / 4.00) with work and project experience in web development and IT Support. Experienced in building web interfaces, connecting frontend with backend, creating REST APIs, deploying web applications, data administration, documentation, and hardware and software troubleshooting.
+## About
+My full name is Muhamad Rivan Sahronie, from Bandung. Most of my work is on the interface, with Vue, React, and Laravel. I have also handled APIs, servers, documentation, and office computers. Informatics Engineering, Universitas Pasundan, 2021 to 2025. Graduated with a GPA of 3.63 out of 4.
 
 ## Experience
-- **SEAMEO CECCEP** (Web Development, Sep 2026 - Present): Redesigned and migrated the official website (PRD/SRS, database design, CMS integration, staging testing, production deployment), audited and fixed Laravel Event website navigation and file upload bugs with Mermaid flow documentation, and built the Service Hub Portal with Lighthouse performance optimization.
-- **PT Dreamaxtion Teknologi Internasional** (Frontend Developer Apprentice, Sep 2026 - Dec 2026): Built recruitment platform features with Nuxt 3 and Laravel REST API, adjusted responsive layouts across 101 files without changing business logic, replaced 21 browser dialogs with custom modals, and refactored reusable components.
-- **PT Dreamaxtion Teknologi Internasional** (Frontend Developer Intern, Jun 2026 - Sep 2026): Built 3 responsive landing and service pages from Figma designs and connected Dashboard features using Vue.js, TypeScript, Tailwind CSS, Laravel, and Inertia.js.
-- **Google Developer on Campus Universitas Pasundan** (Curriculum Developer - Cloud Computing, Oct 2024 - Sep 2025): Created 2 learning modules on Cloud Computing basics and Virtual Machine setup on Google Cloud Platform and guided hands-on practice sessions.
-- **Bangkit Academy led by Google, GoTo, & Traveloka 2024** (Cloud Computing Cohort, Feb 2024 - Jul 2024): Built Node.js REST APIs and deployed the BabyGrowth backend on Google Compute Engine. Best Capstone Product out of more than 200 teams.
-- **SMK Angkasa Lanud Husein Sastranegara Bandung** (Administration Staff & IT Support, Aug 2020 - Jul 2021): Managed administration documents and data in Microsoft Excel, handled Wi-Fi troubleshooting and PC software installation, and configured shared printers across workstations.
+- **SEAMEO CECCEP** (Web Development, Sep 2026 - Present): Redesigned and migrated the official SEAMEO CECCEP website. The work started with the PRD, SRS, and database schema, then moved to CMS integration, staging tests, and deployment to the production server. Fixed broken navigation and file uploads on the Laravel-based Event website, cleaned up its code, and drew the system flow in Mermaid. Built Service Hub, a portal that lists the institution's services. I also fixed media uploads in the CMS and improved page performance with the help of Lighthouse.
+- **PT Dreamaxtion Teknologi Internasional** (Frontend Developer Apprentice, Sep 2026 - Dec 2026): Worked on recruitment platform features with Nuxt 3 and a Laravel REST API: member management, candidate flow, CSV export, Form Builder, and Talent Portal. Adjusted phone and tablet layouts across 101 files in the Auth, Super Admin, Talent, and Organization modules without changing business logic. I also replaced 21 browser dialogs with custom modals. Split code into reusable components, then tested and fixed them based on feedback from the Frontend Lead.
+- **PT Dreamaxtion Teknologi Internasional** (Frontend Developer Intern, Jun 2026 - Sep 2026): Built 3 landing and service pages from Figma designs for desktop, tablet, and phone with Vue.js, TypeScript, Tailwind CSS, Laravel, and Inertia.js. Worked on the Dashboard and connected it to the backend: login, folder and link management, modals, dropdowns, context menus, multi-select, and form validation. After the internship I stayed on as a Frontend Developer Apprentice at the same company.
+- **Google Developer on Campus Universitas Pasundan** (Curriculum Developer - Cloud Computing, Oct 2024 - Sep 2025): Wrote 2 learning modules on Cloud Computing basics and setting up a Virtual Machine on Google Cloud Platform. Guided participants through environment setup and running a VM in practice sessions.
+- **Bangkit Academy led by Google, GoTo, & Traveloka 2024** (Cloud Computing Cohort, Feb 2024 - Jul 2024): Built a REST API with Node.js for the food prediction feature in the BabyGrowth app. Deployed the BabyGrowth backend on Google Compute Engine so the app could reach the API. BabyGrowth was named Best Capstone Product out of more than 200 teams.
+- **SMK Angkasa Lanud Husein Sastranegara Bandung** (Administration Staff & IT Support, Aug 2020 - Jul 2021): Managed school administration documents and data in Microsoft Excel. Handled Wi-Fi problems and installed software on school computers. Connected printers to several computers so they could be shared.
 
 ## Skills
 - Frontend: Vue.js, Nuxt.js, React.js, TypeScript, JavaScript, Inertia.js, Pinia, Tailwind CSS, HTML, CSS
@@ -20,10 +20,13 @@ Informatics Engineering graduate from Universitas Pasundan (2021 - 2025, GPA 3.6
 - Tools & QA: Git, GitHub, GitLab, Docker, Linux, Figma, Chrome DevTools, Lighthouse
 - IT Support & Administration: Microsoft Excel, Windows/Linux, Software Installation, Hardware Troubleshooting, Documentation
 
-## Selected Projects
-- [Tavio.id](https://tavio.id): Link-in-bio commerce platform for creators and businesses. Built v1 frontend using React.js, Laravel, and Inertia.js (live in production) and contributed planning input for v2.
-- [sixsafe.id](https://sixsafe.id): Cybersecurity awareness training platform. Built landing page, admin dashboard, and user dashboard UI using Laravel Blade Templates and shared UI feedback.
-- [BabyGrowth](https://github.com/Baby-Growth/backend-babygrowth): Child growth monitoring app (Best Capstone Product out of 200+ teams at Bangkit Academy 2024). Built Node.js REST APIs with JWT authentication, deployed on Google Compute Engine, and stored ML prediction outputs in Google Cloud Storage.
+## Projects
+- [TR Moments](https://tr-moments.my.id): Website and CMS for a digital invitation studio. I did the design and the code myself, with Next.js and Postgres.
+- [Tavio.id](https://tavio.id): A link-in-bio platform for creators and businesses that sell online. I worked on the version 1 frontend with React, Laravel, and Inertia.js until it went live, then gave input on the plan for version 2.
+- [BabyGrowth](https://github.com/Baby-Growth/backend-babygrowth): A child growth monitoring app, our final project at Bangkit Academy 2024. I built the REST API with Node.js and JWT for the food prediction feature and deployed the backend on Google Compute Engine. The Machine Learning team's prediction results are stored in Google Cloud Storage.
+- [sixsafe.id](https://sixsafe.id): A training platform for cybersecurity awareness. I worked on the interface of the landing page, admin dashboard, and user dashboard with Laravel Blade. Problems I ran into along the way became UI feedback for the team.
+- [Apotek Doctor M+](https://apotekdoctorm.id): A web app for recording pharmacy stock and sales. I coordinated the team's work and helped build the medicine stock and sales forms with HTML, CSS, JavaScript, and Bootstrap.
+- [EWastepas](https://github.com/orgs/Ewastepas/repositories): A web app for requesting electronic waste pickup and finding drop-off points. I built the interface with React and Tailwind CSS, including the pickup form and its input checks.
 
 ## Contact & Links
 - Website: https://mrivans.my.id/

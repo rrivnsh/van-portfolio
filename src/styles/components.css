@@ -1,0 +1,113 @@
+@layer components {
+  .title-xl,
+  .title-lg,
+  .title-md,
+  .title-sm {
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+  .title-xl {
+    font-size: clamp(2.75rem, min(7.4vw, 13.5svh), 7.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+  .title-lg {
+    font-size: clamp(2.375rem, min(5.6vw, 11svh), 5.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .title-md {
+    font-size: clamp(1.625rem, 3.2vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .title-sm {
+    font-size: clamp(1.375rem, 2vw, 1.625rem);
+    line-height: 1.25;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding-inline: 1.5rem;
+    border-radius: 16px;
+    font-weight: 500;
+    background: var(--sheet-fg);
+    color: var(--sheet-bg);
+    transition:
+      background-color 150ms,
+      transform 150ms;
+  }
+  .btn:hover {
+    background: color-mix(in oklab, var(--sheet-fg) 84%, var(--sheet-bg));
+  }
+  .btn-secondary {
+    background: color-mix(in oklab, var(--sheet-fg) 11%, var(--sheet-bg));
+    color: var(--sheet-fg);
+  }
+  .btn-secondary:hover {
+    background: color-mix(in oklab, var(--sheet-fg) 20%, var(--sheet-bg));
+  }
+  .skill-word,
+  .choice {
+    transition:
+      background-color 150ms,
+      color 150ms;
+  }
+  .skill-word {
+    min-height: 2.75rem;
+    padding: 0.1em 0.33em 0.14em;
+    border-radius: 0.36em;
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3.3vw, 2.875rem);
+    line-height: 1.2;
+  }
+  .choice {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-radius: 14px;
+    font-weight: 500;
+  }
+  .skill-word:hover,
+  .choice:hover {
+    background: color-mix(in oklab, var(--sheet-fg) 11%, var(--sheet-bg));
+  }
+  .skill-word[aria-pressed="true"],
+  .choice[aria-pressed="true"] {
+    background: var(--sheet-fg);
+    color: var(--sheet-bg);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 150ms;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.flag {
+  width: 1.625rem;
+  height: 1.125rem;
+  border-radius: 4px;
+  overflow: hidden;
+  /* keeps the white half visible on cream sheets */
+  box-shadow: 0 0 0 1px rgb(120 105 90 / 0.45);
+  transition: opacity 200ms;
+}
+.flag[data-active="false"] {
+  opacity: 0.4;
+}
+button:hover > .flag {
+  opacity: 1;
+}

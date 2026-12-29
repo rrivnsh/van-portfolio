@@ -1,179 +1,35 @@
 {
-  "overview": {
-    "welcome": "Welcome",
-    "intro": "Informatics Engineering graduate with work and project experience in web development and IT Support.",
-    "projects_desc": "Selected web projects and systems",
-    "journey_desc": "Work, apprenticeship, and internship history",
-    "skills_desc": "Technologies and tools used in real projects",
-    "foundations_desc": "Academic degree and GPA",
-    "nav_projects": "Projects",
-    "nav_journey": "Experience",
-    "nav_skills": "Skills",
-    "nav_foundations": "Education",
-
-    "approach_label": "How I Work",
-    "approach_heading": "Readable code, careful UI implementation, and clear documentation.",
-    "approach_desc": "My day-to-day work focuses on building responsive interfaces, connecting frontend features to backend APIs, fixing bugs without breaking existing logic, and improving code through reviews and documentation.",
-    "core_focus": "Core Focus",
-    "marquee": "WEB DEVELOPMENT · VUE, NUXT & REACT · LARAVEL & NODE.JS REST APIS · CLOUD DEPLOYMENT · IT SUPPORT",
-
-    "pillar1_title": "Maintainable Frontend Code",
-    "pillar1_tagline": "Reusable components and careful refactors",
-    "pillar1_desc": "Structuring UI with reusable components and refactoring step by step so responsive updates and bug fixes do not disrupt existing business logic.",
-    "pillar1_focus": "Reusable Components · Refactoring · TypeScript",
-
-    "pillar2_title": "Responsive & Tested UI",
-    "pillar2_tagline": "Checked across desktop, tablet, and mobile",
-    "pillar2_desc": "Translating Figma designs into responsive layouts, replacing raw browser dialogs with consistent components, and checking page performance with DevTools and Lighthouse.",
-    "pillar2_focus": "Responsive Layouts · Chrome DevTools · Lighthouse",
-
-    "pillar3_title": "Documentation & Feedback",
-    "pillar3_tagline": "Practical handoff and steady iteration",
-    "pillar3_desc": "Writing PRD/SRS notes, mapping system flows with Mermaid, and iterating quickly on testing and code review feedback from leads and teammates.",
-    "pillar3_focus": "PRD & SRS · Mermaid Flows · Code Reviews"
-  },
-
   "hero": {
-    "available": "Open to web development & IT Support roles",
-    "greeting": "Hello, I'm",
-    "headline": "Building Practical, Maintainable Web Applications.",
-    "statement": "Informatics Engineering graduate based in Bandung with work and project experience in web development and IT Support. I build web interfaces with Vue, Nuxt, and React, connect frontend features to Laravel and Node.js REST APIs, and handle web deployments.",
-    "specialization": "Core stack: Vue.js, Nuxt 3, React.js, TypeScript, Laravel, Node.js, PostgreSQL, MySQL, and Google Cloud.",
-    "cta_work": "View Projects",
-    "cta_contact": "Get in Touch",
+    "headline": "Hi, I'm Rivan",
+    "statement": "My full name is Muhamad Rivan Sahronie, from Bandung. Most of my work is on the interface, with Vue, React, and Laravel. I have also handled APIs, servers, documentation, and office computers.",
+    "cta_work": "See projects",
     "cta_cv": "Download CV",
-    "location": "Bandung, West Java",
-    "proof_bangkit": "Best Capstone Product · Bangkit Academy 2024",
-    "proof_focus": "Web Development & IT Support",
-
-    "focus_frontend": "Frontend & UI Development",
-    "focus_backend": "Backend & REST APIs",
-    "focus_fullstack": "Web Migration & Deployment",
-    "focus_cloud": "Cloud & IT Support",
-
-    "focus_stack_badge": "Focus & Stack",
-    "core_stack": "Core Stack",
-    "web_cloud": "Web, Cloud & QA",
-    "stack_client": "Frontend / UI",
-    "stack_backend": "Backend / API",
-    "stack_data": "Database & Cloud",
-    "stack_styling": "Tools & QA",
-    "informatics_unpas": "Informatics · Univ. Pasundan (GPA 3.63)",
-    "title_badge": "Web Developer & IT Support",
-    "fullstack_badge": "Frontend · API · Deploy"
+    "lead": "I work on websites and the systems behind them."
   },
-
   "projects": {
-    "label": "SELECTED PROJECTS",
-    "heading": "Selected Projects",
-    "prev_slide": "Previous",
-    "next_slide": "Next",
-    "explore": "Visit Live Site",
-    "details": "Project Details",
-    "role_label": "Role",
-    "year_label": "Year",
-    "slide_count": "Project",
-    "intro": "Web projects built across commerce, child growth monitoring, and training portals using React, Laravel, Node.js, and Google Cloud.",
-    "core_tech": "Technologies Used",
-    "stage1_tag": "01 · Link-in-Bio Commerce (v1 Live)",
-    "stage2_tag": "02 · Best Capstone Product (Bangkit '24)",
-    "stage3_tag": "03 · Cybersecurity Awareness Platform",
-    "best_capstone": "Best Capstone Product · Bangkit '24",
-    "top_distinction": "Best Capstone (200+ Teams)",
-    "full_case_study": "Project Details",
-    "more_label": "ADDITIONAL PROJECTS",
-    "more_heading": "Earlier Web & Academic Projects"
+    "present": "now",
+    "visit": "Open {{name}}",
+    "source": "View the code",
+    "image_alt": "Screenshot of {{name}}",
+    "phone_alt": "{{name}} on a phone"
   },
-
-  "project_detail": {
-    "overview": "Project Overview",
-    "contribution": "Role & Contributions",
-    "technologies": "Technologies Used",
-    "context": "Background",
-    "outcome": "Implementation",
-    "live": "Visit Live Site",
-    "repository": "GitHub Repository",
-    "close": "Close",
-    "zoom": "Click to zoom",
-    "zoom_in": "Zoom in",
-    "zoom_out": "Zoom out",
-    "reset": "Reset",
-    "close_zoom": "Close zoom",
-    "role_label": "Role",
-    "next_project": "Next Project",
-    "live_button": "Visit Live Site",
-    "source_button": "View Repository",
-    "metrics_title": "Project Summary",
-    "modal_tag": "Project Overview & Scope",
-    "role_prefix": "Role",
-    "status_production": "Live in Production",
-    "status_capstone": "Capstone Project",
-    "status_live": "Web Platform",
-    "status_project": "Web Project",
-    "technologies_title": "Technologies Used"
-  },
-
   "journey": {
-    "label": "EXPERIENCE",
-    "heading": "Work Experience",
-    "intro": "Work, apprenticeship, internship, community, and IT support experience from 2020 to present.",
-    "milestones": "Roles",
-    "milestones_count": "{{count}} Roles",
-    "deliverables_heading": "What I Worked On",
-    "technologies_heading": "Tools & Focus"
+    "heading": "Work experience"
   },
-
   "skills": {
     "build": "Frontend",
     "data_apis": "Backend & Database",
     "cloud_devops": "Cloud & Deployment",
     "tools_support": "Tools, QA & IT Support"
   },
-
   "skills_section": {
-    "label": "SKILLS & TOOLS",
-    "heading": "Skills & Technologies",
-    "intro": "Technologies and tools used across web development, deployment, testing, and IT support.",
-    "badge": "{{count}} Skills · 4 Areas",
-    "all_disciplines": "All Areas",
-    "domain_label": "Area",
-    "tech_header": "Technologies & Tools",
-    "focus_label": "Practical Scope",
-
-    "pillar1_headline": "Responsive Interfaces & Frontend Integration",
-    "pillar1_desc": "Building responsive web interfaces with Vue.js, Nuxt.js, React.js, TypeScript, and Tailwind CSS, including Inertia.js integration and Pinia state management.",
-    "pillar1_focus": "Vue & Nuxt 3 · React · Responsive Layouts",
-
-    "pillar2_headline": "REST APIs & Relational Databases",
-    "pillar2_desc": "Building and integrating REST APIs with Laravel, PHP, Node.js, and Express.js, along with JWT authentication and PostgreSQL or MySQL databases.",
-    "pillar2_focus": "Laravel & Node.js · JWT Auth · PostgreSQL & MySQL",
-
-    "pillar3_headline": "Cloud Hosting & Server Deployment",
-    "pillar3_desc": "Deploying web applications and APIs on Google Cloud Platform (Compute Engine, Cloud Storage), CloudPanel, Docker, and Linux servers.",
-    "pillar3_focus": "GCP Compute Engine · Cloud Storage · CloudPanel & Docker",
-
-    "pillar4_headline": "Version Control, QA & IT Support",
-    "pillar4_desc": "Working with Git, GitHub, GitLab, Figma, Chrome DevTools, and Lighthouse for web QA, plus Microsoft Excel, Windows/Linux setup, software installation, hardware troubleshooting, and documentation.",
-    "pillar4_focus": "Git & Lighthouse · Hardware & Software Troubleshooting · Documentation"
+    "heading": "Skills",
+    "used_in": "I used {{name}} at",
+    "intro": "Pick one to see where I used it.",
+    "project": "Project",
+    "also": "I have also used {{list}}"
   },
-
   "education": {
-    "label": "EDUCATION",
-    "heading": "Education & Background",
-    "intro": "Formal university degree and related technical programs.",
-    "badge": "GPA 3.63 / 4.00",
-    "institution_label": "University",
-    "degree_badge": "Bachelor's Graduate · GPA 3.63 / 4.00",
-    "program_label": "Undergraduate Degree",
-    "summary": "Completed the Bachelor of Informatics Engineering program at Universitas Pasundan (2021 - 2025) with a GPA of 3.63 / 4.00, focusing on web development, software engineering, databases, and computer networks.",
-    "highlights_heading": "Related Programs & Activities",
-    "hl1_title": "Bangkit Academy 2024 (Cloud Computing Cohort)",
-    "hl1_desc": "Built Node.js REST APIs and deployed the backend on Google Compute Engine for BabyGrowth, which won Best Capstone Product out of more than 200 teams.",
-    "hl2_title": "Google Developer on Campus Universitas Pasundan",
-    "hl2_desc": "Served as Curriculum Developer for Cloud Computing, creating 2 learning modules on Cloud Computing basics and Virtual Machine setup on GCP and explaining environment setup during hands-on practice sessions.",
-    "hl3_title": "Applied Web Projects",
-    "hl3_desc": "Worked on real web applications alongside studies, including Tavio.id v1 (React, Laravel, Inertia.js), sixsafe.id (Laravel Blade UI), and BabyGrowth (Node.js & GCP).",
-    "disciplines_heading": "Core Study Areas",
     "disciplines": {
       "software_engineering": "Software Engineering",
       "web_development": "Web Development",
@@ -181,157 +37,97 @@
       "relational_databases": "Relational Databases",
       "algorithms_data_structures": "Algorithms & Data Structures",
       "computer_networks": "Computer Networks"
-    }
+    },
+    "statement": "Informatics Engineering, Universitas Pasundan, 2021 to 2025. Graduated with a GPA of 3.63 out of 4.",
+    "studied": "What I studied",
+    "during": "Activities while studying"
   },
-
   "contact": {
-    "label": "CONTACT",
-    "heading_line1": "Get in Touch",
-    "heading_line2": "Open to web development roles, IT Support opportunities, and web project inquiries.",
-    "response_badge": "Usually replies within 24 hours",
-    "email_cta": "Send Email",
-    "cv_cta": "Download CV",
-    "available": "Open to web development & IT Support roles",
-
-    "step1_title": "01 · Select Inquiry Topic",
-    "step1_subtitle": "Pre-filled Email Template",
-    "step2_title": "02 · Message Preview",
-    "step2_subtitle": "Ready-to-edit mailto draft",
-
-    "intent_fulltime_label": "Job / Full-Time Role",
-    "intent_fulltime_subject": "Web Development / IT Role Opportunity",
-    "intent_fulltime_body": "Hi Rivan, I reviewed your portfolio and CV and would like to discuss a role opportunity with our team.",
-
-    "intent_project_label": "Web Development Project",
-    "intent_project_subject": "Web Development Project Inquiry",
-    "intent_project_body": "Hi Rivan, we are looking for help with a web development project and would like to share the scope with you.",
-
-    "intent_chat_label": "General Contact",
-    "intent_chat_subject": "Hello Rivan - Connecting from your portfolio",
-    "intent_chat_body": "Hi Rivan, I came across your portfolio and wanted to connect regarding your web development work.",
-
-    "launch_mail": "Open Email Client",
-    "copy_email": "Copy Email",
-    "copied": "Email Copied",
-    "direct_email": "Direct Email",
-    "response_guarantee": "Usually replies within 24 hours",
-    "base_location": "Location",
-    "local_time": "Local Time",
-    "status_available": "Open to web development & IT Support roles",
-    "professional_profiles": "Profiles"
+    "intent_fulltime_subject": "A role for Rivan",
+    "intent_fulltime_body": "Hi Rivan, I had a look at your portfolio. We have an opening that might suit you and would like to talk.",
+    "intent_project_subject": "A project for Rivan",
+    "intent_project_body": "Hi Rivan, we have a project we need help with. Can we tell you about it?",
+    "intent_chat_subject": "Hello, Rivan",
+    "intent_chat_body": "Hi Rivan, I just came across your portfolio and wanted to say hello.",
+    "launch_mail": "Open in email",
+    "local_time": "Bandung, {{time}} local time (WIB)",
+    "want_fulltime": "A role",
+    "want_project": "A project",
+    "want_chat": "Say hello",
+    "copy_idle": "Copy email address",
+    "copy_copied": "Address copied",
+    "copy_failed": "Could not copy",
+    "heading": "Have a role or project that might fit?",
+    "intro": "Write your message here. It opens in your own email app, so you can check it before sending.",
+    "about": "Message topic",
+    "to": "To",
+    "subject": "Subject",
+    "message": "Message"
   },
-
   "footer": {
-    "stay_in_touch": "Contact",
-    "heading": "Let's Work Together.",
-    "subheading": "Based in Bandung, West Java. Open to web development roles, IT Support positions, and web projects.",
-    "direct_contact": "Direct Email",
-    "reach_out": "Send Email",
-    "sitemap": "Directory",
-    "sections": "Sections",
-    "profiles": "Profiles",
-    "resources": "Resources",
-    "github_repos": "GitHub Repositories",
-    "location_tz": "Bandung, West Java (WIB)",
-    "capstone_badge": "Best Capstone · Bangkit '24",
-    "rights": "All rights reserved.",
-    "local_time": "Local Time"
+    "rewind": "Rewind to the start",
+    "nav_label": "Page sections",
+    "thanks": "Thank you for looking at my work",
+    "portrait_alt": "Illustration of Rivan smiling in round glasses"
   },
-
   "nav": {
-    "overview": "About",
     "work": "Projects",
     "journey": "Experience",
     "skills": "Skills",
     "foundations": "Education",
     "contact": "Contact",
-    "available_short": "Open to work"
+    "label": "Main navigation",
+    "top": "Back to top"
   },
-
-  "sidebar": {
-    "subtitle": "Web Developer"
-  },
-
   "data": {
-    "tavio_desc": "Link-in-bio commerce platform for creators and businesses.",
-    "tavio_full_desc": "Tavio.id is a link-in-bio commerce platform for creators and businesses. I built the frontend for Tavio.id version 1 using React.js, Laravel, and Inertia.js, which is live in production, and shared input on business needs and planning for version 2.",
-    "tavio_contribution": "Built the Tavio.id v1 frontend using React.js, Laravel, and Inertia.js, shipped v1 to production, and shared input on business needs and planning for Tavio.id version 2.",
-
-    "sixsafe_desc": "Cybersecurity awareness training platform.",
-    "sixsafe_full_desc": "sixsafe.id is a cybersecurity awareness training platform. I built the user interfaces for the landing page, admin dashboard, and user dashboard using Laravel Blade Templates, and shared UI feedback on issues found while building the training features.",
-    "sixsafe_contribution": "Built the UI for the landing page, admin dashboard, and user dashboard using Laravel Blade Templates, and shared UI feedback based on issues found during implementation.",
-
-    "babygrowth_desc": "Child growth monitoring app built during Bangkit Academy 2024.",
-    "babygrowth_full_desc": "BabyGrowth is a child growth monitoring app built as a Bangkit Academy 2024 capstone project that won Best Capstone Product out of more than 200 teams. I built the Node.js REST APIs with JWT authentication for the food prediction feature, deployed the backend on Google Compute Engine, and stored Machine Learning prediction outputs in Google Cloud Storage.",
-    "babygrowth_contribution": "Built Node.js REST APIs with JWT authentication for child growth food prediction, deployed the backend on Google Compute Engine, and used Google Cloud Storage to store prediction results from the Machine Learning team.",
-
-    "apotek_desc": "Web application for pharmacy inventory tracking and sales recording.",
-    "apotek_full_desc": "A web project built to help manage pharmacy medicine inventory, record daily sales transactions, and view transaction summaries on desktop and tablet screens.",
-    "apotek_contribution": "Coordinated the team workflow and built the web forms and interface for medicine inventory and sales recording using HTML, CSS, JavaScript, and Bootstrap.",
-
-    "ewastepas_desc": "Progressive Web App for electronic waste pickup requests and drop-off info.",
-    "ewastepas_full_desc": "EWastepas is an academic Progressive Web App (PWA) project that helps users submit electronic waste pickup requests and view nearby drop-off locations.",
-    "ewastepas_contribution": "Built the responsive PWA frontend using React and Tailwind CSS, including pickup request forms and client-side input validation.",
-
+    "tavio_contribution": "I worked on the version 1 frontend with React, Laravel, and Inertia.js until it went live, then gave input on the plan for version 2.",
+    "sixsafe_contribution": "I worked on the interface of the landing page, admin dashboard, and user dashboard with Laravel Blade. Problems I ran into along the way became UI feedback for the team.",
+    "babygrowth_contribution": "I built the REST API with Node.js and JWT for the food prediction feature and deployed the backend on Google Compute Engine. The Machine Learning team's prediction results are stored in Google Cloud Storage.",
+    "apotek_contribution": "I coordinated the team's work and helped build the medicine stock and sales forms with HTML, CSS, JavaScript, and Bootstrap.",
+    "ewastepas_contribution": "I built the interface with React and Tailwind CSS, including the pickup form and its input checks.",
     "exp_seameo_role": "Web Development",
     "exp_seameo_company": "SEAMEO CECCEP",
-    "exp_seameo_sector": "Regional Education Center",
-    "exp_seameo_desc": "Handled redesign, migration, bug fixes, and portal development across SEAMEO CECCEP institutional web systems, from documentation to production deployment.",
     "exp_seameo_period": "Sep 2026 - Present",
-    "exp_seameo_hl_1": "Redesigned and migrated the official SEAMEO CECCEP website, covering PRD and SRS writing, database design, CMS integration, staging testing, and deployment to the production server.",
-    "exp_seameo_hl_2": "Checked and fixed navigation and file upload bugs on the Laravel-based Event website, cleaned up the code structure, and mapped the system flow using Mermaid.",
-    "exp_seameo_hl_3": "Built the Service Hub Portal as a directory for institution services, solved CMS media upload issues, and improved page performance using Lighthouse.",
-
+    "exp_seameo_hl_1": "Redesigned and migrated the official SEAMEO CECCEP website. The work started with the PRD, SRS, and database schema, then moved to CMS integration, staging tests, and deployment to the production server.",
+    "exp_seameo_hl_2": "Fixed broken navigation and file uploads on the Laravel-based Event website, cleaned up its code, and drew the system flow in Mermaid.",
+    "exp_seameo_hl_3": "Built Service Hub, a portal that lists the institution's services. I also fixed media uploads in the CMS and improved page performance with the help of Lighthouse.",
     "exp_dreamaxtion_company": "PT Dreamaxtion Teknologi Internasional",
-    "exp_dreamaxtion_sector": "Technology Company",
-
     "exp_dreamaxtion_apprentice_role": "Frontend Developer Apprentice",
-    "exp_dreamaxtion_apprentice_desc": "Continued from internship to build recruitment platform features with Nuxt 3 and Laravel REST API, adjust responsive layouts across core modules, and refactor UI components.",
     "exp_dreamaxtion_apprentice_period": "Sep 2026 - Dec 2026",
-    "exp_dreamaxtion_apprentice_hl_1": "Built and connected recruitment platform features using Nuxt 3 and Laravel REST API, including member management, candidate flow, CSV export, Form Builder, and Talent Portal.",
-    "exp_dreamaxtion_apprentice_hl_2": "Adjusted mobile and tablet responsive layouts across 101 files in the Auth, Super Admin, Talent, and Organization modules without changing business logic, and replaced 21 default browser dialogs with custom modal components.",
-    "exp_dreamaxtion_apprentice_hl_3": "Improved the codebase structure through reusable components and refactoring, and handled testing, debugging, and fixes based on feedback from the Frontend Lead.",
-
+    "exp_dreamaxtion_apprentice_hl_1": "Worked on recruitment platform features with Nuxt 3 and a Laravel REST API: member management, candidate flow, CSV export, Form Builder, and Talent Portal.",
+    "exp_dreamaxtion_apprentice_hl_2": "Adjusted phone and tablet layouts across 101 files in the Auth, Super Admin, Talent, and Organization modules without changing business logic. I also replaced 21 browser dialogs with custom modals.",
+    "exp_dreamaxtion_apprentice_hl_3": "Split code into reusable components, then tested and fixed them based on feedback from the Frontend Lead.",
     "exp_dreamaxtion_intern_role": "Frontend Developer Intern",
-    "exp_dreamaxtion_intern_desc": "Implemented responsive landing, service, and dashboard interfaces from Figma designs using Vue.js, TypeScript, Tailwind CSS, Laravel, and Inertia.js.",
     "exp_dreamaxtion_intern_period": "Jun 2026 - Sep 2026",
-    "exp_dreamaxtion_intern_hl_1": "Built 3 responsive landing and service pages from Figma designs for desktop, tablet, and mobile using Vue.js, TypeScript, Tailwind CSS, Laravel, and Inertia.js.",
-    "exp_dreamaxtion_intern_hl_2": "Built and connected Dashboard features with the backend, including authentication, folder and link management, modals, dropdowns, context menus, multi-select, and form validation.",
-    "exp_dreamaxtion_intern_hl_3": "Completed the internship with positive feedback from the Frontend Lead and continued as a Frontend Developer Apprentice.",
-
+    "exp_dreamaxtion_intern_hl_1": "Built 3 landing and service pages from Figma designs for desktop, tablet, and phone with Vue.js, TypeScript, Tailwind CSS, Laravel, and Inertia.js.",
+    "exp_dreamaxtion_intern_hl_2": "Worked on the Dashboard and connected it to the backend: login, folder and link management, modals, dropdowns, context menus, multi-select, and form validation.",
+    "exp_dreamaxtion_intern_hl_3": "After the internship I stayed on as a Frontend Developer Apprentice at the same company.",
     "exp_gdc_role": "Curriculum Developer - Cloud Computing",
     "exp_gdc_company": "Google Developer on Campus Universitas Pasundan",
-    "exp_gdc_sector": "Campus Developer Community",
-    "exp_gdc_desc": "Prepared introductory Cloud Computing learning materials on Google Cloud Platform and guided hands-on Virtual Machine setup sessions.",
     "exp_gdc_period": "Oct 2024 - Sep 2025",
-    "exp_gdc_hl_1": "Created 2 learning modules about Cloud Computing basics and Virtual Machine setup using Google Cloud Platform.",
-    "exp_gdc_hl_2": "Explained environment setup and VM deployment during learning and hands-on practice sessions.",
-
+    "exp_gdc_hl_1": "Wrote 2 learning modules on Cloud Computing basics and setting up a Virtual Machine on Google Cloud Platform.",
+    "exp_gdc_hl_2": "Guided participants through environment setup and running a VM in practice sessions.",
     "exp_bangkit_role": "Cloud Computing Cohort",
     "exp_bangkit_company": "Bangkit Academy led by Google, GoTo, & Traveloka 2024",
-    "exp_bangkit_sector": "Tech Career Readiness Program",
-    "exp_bangkit_desc": "Built Node.js REST APIs and deployed the backend on Google Compute Engine for the BabyGrowth capstone project.",
     "exp_bangkit_period": "Feb 2024 - Jul 2024",
-    "exp_bangkit_hl_1": "Built REST APIs using Node.js to support the food prediction feature in the BabyGrowth app.",
-    "exp_bangkit_hl_2": "Deployed the BabyGrowth backend on Google Compute Engine so the app could access the API.",
-    "exp_bangkit_hl_3": "Helped build BabyGrowth, which won Best Capstone Product out of more than 200 teams.",
-
+    "exp_bangkit_hl_1": "Built a REST API with Node.js for the food prediction feature in the BabyGrowth app.",
+    "exp_bangkit_hl_2": "Deployed the BabyGrowth backend on Google Compute Engine so the app could reach the API.",
+    "exp_bangkit_hl_3": "BabyGrowth was named Best Capstone Product out of more than 200 teams.",
     "exp_smk_role": "Administration Staff & IT Support",
     "exp_smk_company": "SMK Angkasa Lanud Husein Sastranegara Bandung",
-    "exp_smk_sector": "Educational Institution",
-    "exp_smk_desc": "Managed school administration data in Microsoft Excel and handled day-to-day PC software, Wi-Fi, and shared printer troubleshooting.",
     "exp_smk_period": "Aug 2020 - Jul 2021",
-    "exp_smk_hl_1": "Managed administrative documents and data using Microsoft Excel for school administration (Tata Usaha) operations.",
-    "exp_smk_hl_2": "Independently handled Wi-Fi connection troubleshooting and software installations on office PCs.",
-    "exp_smk_hl_3": "Connected printers across multiple PCs for shared operational use.",
-
-    "edu_unpas_name": "Universitas Pasundan",
-    "edu_unpas_degree": "Bachelor of Informatics Engineering",
-    "edu_unpas_period": "2021 - 2025",
-
-    "skills.build": "Frontend",
-    "skills.data_apis": "Backend & Database",
-    "skills.cloud_devops": "Cloud & Deployment",
-    "skills.tools_support": "Tools, QA & IT Support"
+    "exp_smk_hl_1": "Managed school administration documents and data in Microsoft Excel.",
+    "exp_smk_hl_2": "Handled Wi-Fi problems and installed software on school computers.",
+    "exp_smk_hl_3": "Connected printers to several computers so they could be shared.",
+    "tavio_desc": "A link-in-bio platform for creators and businesses that sell online.",
+    "babygrowth_desc": "A child growth monitoring app, our final project at Bangkit Academy 2024.",
+    "sixsafe_desc": "A training platform for cybersecurity awareness.",
+    "apotek_desc": "A web app for recording pharmacy stock and sales.",
+    "ewastepas_desc": "A web app for requesting electronic waste pickup and finding drop-off points."
+  },
+  "tr": {
+    "desc": "Website and CMS for a digital invitation studio. I did the design and the code myself, with Next.js and Postgres.",
+    "visit": "Open tr-moments.my.id",
+    "alt": "TR Moments home page: a yellow invitation with a petal motif on a mangosteen red background"
   }
 }

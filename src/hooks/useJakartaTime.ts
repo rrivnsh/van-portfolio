@@ -1,4 +1,3 @@
-// provides current time in jakarta timezone
 import { useEffect, useState } from "react";
 
 export function useJakartaTime(): string {
@@ -17,7 +16,6 @@ export function useJakartaTime(): string {
       );
     };
     updateTime();
-    // 10s polling interval is sufficient for minute-level clock updates
     const interval = setInterval(updateTime, 10000);
     return () => clearInterval(interval);
   }, []);

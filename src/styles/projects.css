@@ -1,0 +1,97 @@
+.project-sheet > .sheet-body {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2.5rem var(--gutter) 7rem;
+}
+.project-visual {
+  position: relative;
+  min-width: 0;
+}
+.browser {
+  border-radius: clamp(12px, 1.4vw, 22px);
+  overflow: clip;
+  background: #1f1b19;
+  color: #fff3e1;
+  box-shadow: 0 30px 70px rgb(0 0 0 / 0.28);
+}
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 2.25rem;
+  padding-inline: 1rem;
+  font-size: 0.8125rem;
+}
+.browser-bar > i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgb(255 243 225 / 0.3);
+}
+.browser-bar > span {
+  margin-left: 0.5rem;
+}
+.browser > img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+.phone {
+  position: absolute;
+  left: -3%;
+  bottom: -7%;
+  width: 21%;
+  padding: 5px;
+  border-radius: 13% / 6%;
+  background: #1f1b19;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.35);
+}
+.phone > img {
+  width: 100%;
+  height: auto;
+  border-radius: 11% / 5%;
+}
+.tr-stage {
+  perspective: 2200px;
+}
+.tr-screen {
+  position: relative;
+  aspect-ratio: 1440 / 900;
+  --depth: clamp(2.25rem, 7vw, 6.5rem);
+  transform-style: preserve-3d;
+}
+.tr-screen > img {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: calc(var(--w) * 1%);
+  height: auto;
+  max-width: none;
+}
+@media (min-width: 1024px) {
+  .project-sheet > .sheet-body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    gap: clamp(3rem, 5vw, 5.5rem);
+    align-items: center;
+    padding-block: 5rem 6.5rem;
+  }
+  .project-visual {
+    margin-right: calc(var(--gutter) * -1 - 5vw);
+  }
+  /* left-side screenshots stay whole so their text is not cut off */
+  .sheet-slot:nth-of-type(even) .project-visual {
+    order: -1;
+    margin: 0 0 0 calc(var(--gutter) * -0.6);
+  }
+  .sheet-slot:nth-of-type(even) .sheet-body {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+  }
+  .sheet-slot:nth-of-type(even) .phone {
+    left: auto;
+    right: -3%;
+  }
+  .sheet-slot:first-of-type .project-visual {
+    margin-right: calc(var(--gutter) * -0.5);
+  }
+}

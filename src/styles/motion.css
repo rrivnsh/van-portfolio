@@ -1,0 +1,249 @@
+/* every animation follows the scroll position, so it reverses when scrolling up. see DESIGN.md.
+   keep animation-* as longhands: the minifier merges the shorthand with animation-timeline into an invalid rule.
+   rules outside the media queries are the finished state, used by older browsers and reduced motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (timeline-scope: --a) {
+    .page {
+      timeline-scope: --footer;
+    }
+    .site-footer {
+      view-timeline: --footer;
+    }
+    .dock:not(:focus-within) {
+      animation-name: dock-out;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --footer;
+      animation-range: entry 20% entry 60%;
+    }
+    .footer-text {
+      padding-bottom: 4rem;
+    }
+    /* the page ends here, so this has to finish while entering */
+    .footer-portrait {
+      animation-name: portrait-rise;
+      animation-timing-function: var(--ease);
+      animation-fill-mode: both;
+      animation-timeline: --footer;
+      animation-range: entry 25% entry 98%;
+    }
+
+    .sheet:not(.project-sheet) > .sheet-body {
+      animation-name: lag;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    .job {
+      animation-name: row-in;
+      animation-timing-function: var(--ease);
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 130%;
+    }
+    .reveal-text {
+      view-timeline: --reveal;
+    }
+    .reveal-text > span {
+      animation-name: word-in;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --reveal;
+      animation-range: cover calc(14% + var(--p) * 30%) cover calc(20% + var(--p) * 30%);
+    }
+  }
+}
+
+/* pinned sheets: shown, held, then covered by the next slot over the last 100svh.
+   short viewports keep the normal flow because pinned content would be cut off */
+@media (prefers-reduced-motion: no-preference) and (min-height: 40rem) {
+  @supports (animation-timeline: view()) {
+    .sheet-slot {
+      height: 230svh;
+      view-timeline: --slot;
+    }
+    .sheet-slot > .sheet {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      min-height: 0;
+      margin-top: 0;
+    }
+    #hero {
+      height: 200svh;
+    }
+    #tr-moments {
+      height: 330svh;
+    }
+    #work,
+    #work > .sheet-slot ~ .sheet-slot,
+    #journey {
+      margin-top: -100svh;
+    }
+    .project-sheet > .sheet-body {
+      height: 100%;
+    }
+    @media (min-width: 1024px) and (max-height: 48rem) {
+      .project-sheet > .sheet-body {
+        padding-block: 2rem 5.5rem;
+      }
+      .hero-text {
+        padding-bottom: 9svh;
+      }
+      .project-sheet .title-lg {
+        font-size: min(5vw, 9svh);
+      }
+    }
+    .sheet-slot > .sheet::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: #1f1b19;
+      pointer-events: none;
+      animation-name: dim;
+    }
+    .sheet-slot > .sheet::after,
+    .sheet-slot .sheet-body,
+    .hero-text,
+    .hero-portrait {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --slot;
+      animation-range: exit-crossing calc(100% - 200svh) exit-crossing calc(100% - 100svh);
+    }
+    .sheet-slot .sheet-body,
+    .hero-text {
+      animation-name: push-up;
+    }
+    .hero-portrait {
+      animation-name: duck;
+    }
+    .project-text,
+    .project-visual {
+      animation-timing-function: var(--ease);
+      animation-fill-mode: both;
+      animation-timeline: --slot;
+    }
+    .project-text {
+      animation-name: text-in;
+      animation-range: entry-crossing 25svh entry-crossing 100svh;
+    }
+    .project-visual {
+      animation-name: visual-in;
+      animation-range: entry-crossing 10svh entry-crossing 115svh;
+    }
+    .sheet-slot:nth-of-type(even) .project-visual {
+      animation-name: visual-in-left;
+    }
+
+    #tr-moments .project-visual {
+      animation-name: none;
+    }
+    .tr-screen,
+    .tr-screen > img {
+      animation-timing-function: var(--ease);
+      animation-fill-mode: both;
+      animation-timeline: --slot;
+    }
+    .tr-screen {
+      animation-name: tilt;
+      animation-range: contain 30svh contain 100svh;
+    }
+    .tr-screen > img {
+      animation-name: drop;
+      animation-range: contain calc(var(--i) * 16svh - 45svh) contain calc(var(--i) * 16svh - 15svh);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 40rem) and (max-width: 1023px) {
+  .project-sheet > .sheet-body {
+    padding-bottom: 0;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .sheet-slot:not(:first-of-type) .project-visual {
+    width: 118%;
+  }
+}
+
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.55;
+  }
+}
+@keyframes push-up {
+  to {
+    transform: translateY(-14svh);
+  }
+}
+@keyframes duck {
+  to {
+    transform: translateY(70%);
+  }
+}
+@keyframes lag {
+  to {
+    transform: translateY(28svh);
+  }
+}
+@keyframes text-in {
+  from {
+    transform: translateY(6svh);
+  }
+}
+@keyframes visual-in {
+  from {
+    transform: translate(8vw, 22svh) rotate(4deg);
+  }
+}
+@keyframes visual-in-left {
+  from {
+    transform: translate(-8vw, 22svh) rotate(-4deg);
+  }
+}
+@keyframes row-in {
+  from {
+    transform: translateY(5rem);
+    opacity: 0;
+  }
+}
+@keyframes word-in {
+  from {
+    /* keeps 3:1 contrast for large text */
+    opacity: 0.5;
+  }
+}
+@keyframes portrait-rise {
+  from {
+    transform: translateY(60%);
+  }
+}
+@keyframes dock-out {
+  to {
+    transform: translateY(7rem);
+    visibility: hidden;
+  }
+}
+@keyframes tilt {
+  from {
+    transform: scale(0.9) rotateX(50deg) rotateZ(-28deg);
+  }
+}
+@keyframes drop {
+  from {
+    transform: translateZ(calc(var(--depth) * (var(--i) + 3)));
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    /* the leftover depth stops layers from flickering */
+    transform: translateZ(calc(var(--i) * 0.5px));
+  }
+}

@@ -1,5 +1,4 @@
-export { ActionButton } from "./ActionButton";
-export { Navbar } from "./Navbar";
+export { Dock } from "./Dock";
 export { Footer } from "./Footer";
-export { InteractiveBackground } from "./InteractiveBackground";
-export { BackToTop } from "./BackToTop";
+export { BrowserFrame, PhoneFrame } from "./DeviceFrames";
+export { LanguageSwitch } from "./LanguageSwitch";

@@ -4,203 +4,150 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Muhamad Rivan Sahronie | Web Developer & IT Support Portfolio</title>
-    <meta
-      name="title"
-      content="Muhamad Rivan Sahronie | Web Developer & IT Support Portfolio"
-    />
+    <title>Muhamad Rivan Sahronie, Portfolio</title>
     <meta
       name="description"
-      content="Muhamad Rivan Sahronie (Rivan / rrivnsh), Informatics Engineering graduate based in Bandung with work and project experience in web development (Vue, Nuxt 3, React, TypeScript, Laravel, Node.js, Google Cloud) and IT Support."
-    />
-    <meta
-      name="keywords"
-      content="Muhamad Rivan Sahronie, Rivan Sahronie, M Rivan Sahronie, Rivan, rrivnsh, Web Developer Bandung, Frontend Developer, Vue.js, Nuxt 3, React, TypeScript, Laravel, Node.js, PostgreSQL, MySQL, Google Cloud Platform, IT Support, Universitas Pasundan, Bangkit Academy"
+      content="Muhamad Rivan Sahronie works on websites and the systems behind them, from Bandung, Indonesia. Projects with Vue, React, and Laravel, and work experience."
     />
     <meta name="author" content="Muhamad Rivan Sahronie" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow" />
-    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#080808" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#fff3e1" />
     <link rel="canonical" href="https://mrivans.my.id/" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
 
     <script>
-      // Immediately enforce top position & disable browser scroll restoration on refresh/hard refresh
-      if ('scrollRestoration' in history) {
-        history.scrollRestoration = 'manual';
+      // always start at the top after a refresh
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
       }
       window.scrollTo(0, 0);
     </script>
 
     <!-- open graph & twitter -->
     <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content="Muhamad Rivan Sahronie Portfolio" />
+    <meta property="og:site_name" content="Rivan Sahronie" />
     <meta property="og:url" content="https://mrivans.my.id/" />
-    <meta
-      property="og:title"
-      content="Muhamad Rivan Sahronie | Web Developer & IT Support Portfolio"
-    />
+    <meta property="og:title" content="Muhamad Rivan Sahronie, Portfolio" />
     <meta
       property="og:description"
-      content="Informatics Engineering graduate based in Bandung with work and project experience in web development (Vue, Nuxt 3, React, TypeScript, Laravel, Node.js) and IT Support."
+      content="Muhamad Rivan Sahronie works on websites and the systems behind them, from Bandung, Indonesia. Projects with Vue, React, and Laravel, and work experience."
     />
     <meta property="og:image" content="https://mrivans.my.id/og-image.png" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:alt" content="Muhamad Rivan Sahronie - Portfolio" />
-    <meta property="og:image:width" content="1024" />
-    <meta property="og:image:height" content="1024" />
-    <meta property="og:locale" content="id_ID" />
-    <meta property="og:locale:alternate" content="en_US" />
+    <meta
+      property="og:image:alt"
+      content="Hi, I'm Rivan, next to an illustration of Rivan with round glasses"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="id_ID" />
     <meta property="profile:first_name" content="Muhamad Rivan" />
     <meta property="profile:last_name" content="Sahronie" />
     <meta property="profile:username" content="rrivnsh" />
-
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@rrivnsh" />
     <meta name="twitter:creator" content="@rrivnsh" />
-    <meta name="twitter:url" content="https://mrivans.my.id/" />
-    <meta
-      name="twitter:title"
-      content="Muhamad Rivan Sahronie | Web Developer & IT Support Portfolio"
-    />
-    <meta
-      name="twitter:description"
-      content="Informatics Engineering graduate based in Bandung with work and project experience in web development (Vue, Nuxt 3, React, TypeScript, Laravel, Node.js) and IT Support."
-    />
-    <meta name="twitter:image" content="https://mrivans.my.id/og-image.png" />
-    <meta name="twitter:image:alt" content="Muhamad Rivan Sahronie" />
 
-    <!-- icons & preconnected typography (asynchronous non-render-blocking font load) -->
-    <link rel="icon" type="image/png" href="/ppvan.png" />
-    <link rel="apple-touch-icon" href="/ppvan.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- icons & self-hosted typeface -->
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
     <link
       rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      as="font"
+      type="font/woff2"
+      href="/src/assets/fonts/gilda-display.woff2"
+      crossorigin
     />
     <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap"
-      media="print"
-      onload="this.media='all'"
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/src/assets/fonts/hanken-grotesk.woff2"
+      crossorigin
     />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap"
-      />
-    </noscript>
-
-    <!-- theme init before hydration (follows OS preference by default) -->
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem("theme");
-          var theme =
-            saved === "dark" || saved === "light"
-              ? saved
-              : window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
-          document.documentElement.setAttribute("data-theme", theme);
-          if (theme === "dark") {
-            document.documentElement.classList.add("dark");
-          } else {
-            document.documentElement.classList.remove("dark");
-          }
-        } catch (e) {}
-      })();
-    </script>
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/src/assets/images/portrait.webp"
+      imagesrcset="/src/assets/images/portrait-640.webp 640w, /src/assets/images/portrait.webp 1024w"
+      imagesizes="(min-width: 64rem) 56vw, 60vw"
+      fetchpriority="high"
+    />
 
     <!-- structured data (schema.org) -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Person",
-          "@id": "https://mrivans.my.id/#person",
-          "name": "Muhamad Rivan Sahronie",
-          "alternateName": [
-            "Rivan",
-            "M Rivan Sahronie",
-            "M. Rivan Sahronie",
-            "rrivnsh",
-            "mrivans",
-            "Muhamad Rivan"
-          ],
-          "description": "Informatics Engineering graduate based in Bandung, Indonesia with work and project experience in web development (Vue.js, Nuxt 3, React.js, TypeScript, Laravel, Node.js, Google Cloud Platform) and IT Support.",
-          "url": "https://mrivans.my.id/",
-          "image": "https://mrivans.my.id/ppvan.png",
-          "email": "mailto:muhamadrivansahronie@gmail.com",
-          "jobTitle": "Web Developer",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Bandung",
-            "addressRegion": "Jawa Barat",
-            "addressCountry": "ID"
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://mrivans.my.id/#person",
+            "name": "Muhamad Rivan Sahronie",
+            "alternateName": ["Rivan Sahronie", "M. Rivan Sahronie", "rrivnsh"],
+            "description": "Works on websites and the systems behind them, from Bandung, Indonesia. Informatics Engineering graduate from Universitas Pasundan.",
+            "url": "https://mrivans.my.id/",
+            "image": "https://mrivans.my.id/ppvan.png",
+            "email": "mailto:muhamadrivansahronie@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Bandung",
+              "addressRegion": "Jawa Barat",
+              "addressCountry": "ID"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Universitas Pasundan",
+              "url": "https://www.unpas.ac.id"
+            },
+            "sameAs": [
+              "https://github.com/rrivnsh",
+              "https://www.linkedin.com/in/muhamadrivansahronie",
+              "https://www.instagram.com/rrivnsh/"
+            ],
+            "knowsAbout": [
+              "Web development",
+              "Vue.js",
+              "Nuxt.js",
+              "React.js",
+              "TypeScript",
+              "Laravel",
+              "Node.js",
+              "PostgreSQL",
+              "Google Cloud Platform",
+              "IT support"
+            ]
           },
-          "alumniOf": {
-            "@type": "EducationalOrganization",
-            "name": "Universitas Pasundan",
-            "url": "https://www.unpas.ac.id"
+          {
+            "@type": "WebSite",
+            "@id": "https://mrivans.my.id/#website",
+            "url": "https://mrivans.my.id/",
+            "name": "Rivan Sahronie",
+            "alternateName": ["Muhamad Rivan Sahronie", "mrivans.my.id"],
+            "publisher": {
+              "@id": "https://mrivans.my.id/#person"
+            },
+            "inLanguage": ["id", "en"]
           },
-          "sameAs": [
-            "https://github.com/rrivnsh",
-            "https://www.linkedin.com/in/muhamadrivansahronie",
-            "https://www.instagram.com/rrivnsh/"
-          ],
-          "knowsAbout": [
-            "Web Development",
-            "Frontend Development",
-            "Vue.js",
-            "Nuxt.js",
-            "React.js",
-            "TypeScript",
-            "JavaScript",
-            "Inertia.js",
-            "Pinia",
-            "Tailwind CSS",
-            "Laravel",
-            "PHP",
-            "Node.js",
-            "Express.js",
-            "REST APIs",
-            "PostgreSQL",
-            "MySQL",
-            "Google Cloud Platform",
-            "Docker",
-            "IT Support"
-          ]
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://mrivans.my.id/#website",
-          "url": "https://mrivans.my.id/",
-          "name": "Muhamad Rivan Sahronie Portfolio",
-          "alternateName": "Rivan Portfolio",
-          "publisher": {
-            "@id": "https://mrivans.my.id/#person"
-          },
-          "inLanguage": ["id", "en"]
-        },
-        {
-          "@type": "ProfilePage",
-          "@id": "https://mrivans.my.id/#profilepage",
-          "url": "https://mrivans.my.id/",
-          "name": "Muhamad Rivan Sahronie - Profile",
-          "isPartOf": {
-            "@id": "https://mrivans.my.id/#website"
-          },
-          "mainEntity": {
-            "@id": "https://mrivans.my.id/#person"
+          {
+            "@type": "ProfilePage",
+            "@id": "https://mrivans.my.id/#profilepage",
+            "url": "https://mrivans.my.id/",
+            "name": "Muhamad Rivan Sahronie, Portfolio",
+            "isPartOf": {
+              "@id": "https://mrivans.my.id/#website"
+            },
+            "mainEntity": {
+              "@id": "https://mrivans.my.id/#person"
+            },
+            "dateModified": "2026-12-29T00:00:00+07:00",
+            "inLanguage": ["id", "en"]
           }
-        }
-      ]
-    }
+        ]
+      }
     </script>
   </head>
 
@@ -209,18 +156,50 @@
 
     <!-- crawler fallback -->
     <noscript>
-      <div style="max-width: 720px; margin: 40px auto; padding: 24px; font-family: sans-serif; color: #fff; background: #111; border-radius: 12px;">
-        <h1 style="font-size: 28px; margin-bottom: 8px;">Muhamad Rivan Sahronie</h1>
-        <p style="font-size: 16px; color: #a1a1aa; margin-bottom: 16px;">
-          Web Developer &amp; IT Support | Bandung, West Java, Indonesia
+      <div
+        style="
+          max-width: 640px;
+          margin: 64px auto;
+          padding: 0 24px;
+          font: 17px/1.6 sans-serif;
+          color: #2b2724;
+          background: #fff3e1;
+        "
+      >
+        <style>
+          body {
+            background: #fff3e1;
+          }
+        </style>
+        <h1
+          style="
+            font:
+              400 36px/1.15 Georgia,
+              serif;
+          "
+        >
+          Muhamad Rivan Sahronie
+        </h1>
+        <p>
+          I work on websites and the systems behind them, from Bandung, Indonesia. Most of my work
+          is on the interface, with Vue, React, and Laravel. I studied Informatics Engineering at
+          Universitas Pasundan.
         </p>
-        <p style="line-height: 1.6; margin-bottom: 20px;">
-          Informatics Engineering graduate (Universitas Pasundan, GPA 3.63/4.00) with work and project experience in web development and IT Support. Experienced in building web interfaces with Vue, Nuxt 3, React, and TypeScript, integrating REST APIs with Laravel and Node.js, and deploying web applications on Google Cloud Platform and Linux servers.
+        <p>
+          Projects:
+          <a style="color: #2b2724" href="https://tr-moments.my.id">TR Moments</a>,
+          <a style="color: #2b2724" href="https://tavio.id">Tavio.id</a>,
+          <a style="color: #2b2724" href="https://sixsafe.id">sixsafe.id</a>,
+          <a style="color: #2b2724" href="https://apotekdoctorm.id">Apotek Doctor M+</a>
         </p>
-        <p style="font-size: 14px; color: #71717a;">
-          Contact: <a href="mailto:muhamadrivansahronie@gmail.com" style="color: #38bdf8;">muhamadrivansahronie@gmail.com</a> |
-          GitHub: <a href="https://github.com/rrivnsh" style="color: #38bdf8;">github.com/rrivnsh</a> |
-          LinkedIn: <a href="https://linkedin.com/in/muhamadrivansahronie" style="color: #38bdf8;">linkedin.com/in/muhamadrivansahronie</a>
+        <p>
+          Contact:
+          <a style="color: #2b2724" href="mailto:muhamadrivansahronie@gmail.com"
+            >muhamadrivansahronie@gmail.com</a
+          >, <a style="color: #2b2724" href="https://github.com/rrivnsh">GitHub</a>,
+          <a style="color: #2b2724" href="https://www.linkedin.com/in/muhamadrivansahronie"
+            >LinkedIn</a
+          >
         </p>
       </div>
     </noscript>

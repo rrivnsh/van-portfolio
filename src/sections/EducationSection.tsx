@@ -1,68 +1,59 @@
-import { educationData } from "@/config";
+import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
+import { experienceData } from "@/config";
+
+const DISCIPLINES = [
+  "software_engineering",
+  "web_development",
+  "cloud_computing",
+  "relational_databases",
+  "algorithms_data_structures",
+  "computer_networks",
+];
+
+// google developer on campus and bangkit ran during university
+const DURING_STUDY = experienceData.filter((e) => e.id === 4 || e.id === 5);
 
 export const EducationSection = () => {
   const { t } = useTranslation();
+  const words = t("education.statement").split(" ");
 
   return (
-    <section
-      id="foundations"
-      className="w-full space-y-10 scroll-mt-28 pt-12 border-t border-(--color-hairline)"
-    >
-      <h2 className="font-display text-4xl sm:text-6xl font-normal text-(--color-fg) leading-tight">
-        {t("education.heading", "Education & Background")}
-      </h2>
-
-      <div className="space-y-8">
-        {educationData.map((edu) => (
-          <article
-            key={edu.id}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start"
-          >
-            <div className="lg:col-span-4 space-y-2">
-              <p className="text-xs font-mono text-(--color-accent-emerald) tabular-nums">
-                {t(edu.period)} · {t("education.badge", "GPA 3.63 / 4.00")}
-              </p>
-              <p className="text-lg font-medium text-(--color-fg) pt-1">
-                {t(edu.institution)}
-              </p>
-              <p className="text-xs font-mono text-(--color-subtle)">
-                Bandung, West Java, Indonesia
-              </p>
-            </div>
-
-            <div className="lg:col-span-8 space-y-5">
-              <h3 className="font-display text-3xl sm:text-4xl font-normal text-(--color-fg) leading-tight">
-                {t(edu.degree)}
-              </h3>
-
-              <p className="text-sm sm:text-base leading-relaxed text-(--color-muted)">
-                {t(
-                  "education.summary",
-                  "Completed the Bachelor of Informatics Engineering program at Universitas Pasundan (2021 - 2025) with a GPA of 3.63 / 4.00, focusing on web development, software engineering, databases, and computer networks."
-                )}
-              </p>
-
-              <div className="flex flex-wrap gap-2 pt-1">
-                {[
-                  { key: "software_engineering", fallback: "Software Engineering" },
-                  { key: "web_development", fallback: "Web Development" },
-                  { key: "cloud_computing", fallback: "Cloud Computing" },
-                  { key: "relational_databases", fallback: "Relational Databases" },
-                  { key: "algorithms_data_structures", fallback: "Algorithms & Data Structures" },
-                  { key: "computer_networks", fallback: "Computer Networks" },
-                ].map((item) => (
-                  <span
-                    key={item.key}
-                    className="text-xs font-mono px-2.5 py-1 rounded-md bg-(--color-chip) text-(--color-body)"
-                  >
-                    {t(`education.disciplines.${item.key}`, item.fallback)}
+    <section id="foundations" className="sheet tone-green">
+      <div className="sheet-body px-(--gutter) pt-20 lg:pt-32 pb-28 lg:pb-40">
+        <h2 className="text-muted lg:text-lg">{t("nav.foundations")}</h2>
+        <p className="reveal-text title-lg mt-4 max-w-[22ch]">
+          {words.map((word, i) => (
+            <span key={i} style={{ "--p": i / words.length } as CSSProperties}>
+              {word}{" "}
+            </span>
+          ))}
+        </p>
+        <div className="mt-14 lg:mt-24 grid sm:grid-cols-2 gap-x-16 gap-y-12">
+          <div>
+            <h3 className="text-muted">{t("education.studied")}</h3>
+            <ul className="mt-3 border-b border-line">
+              {DISCIPLINES.map((key) => (
+                <li key={key} className="py-2.5 border-t border-line">
+                  {t(`education.disciplines.${key}`)}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-muted">{t("education.during")}</h3>
+            <ul className="mt-3 border-b border-line">
+              {DURING_STUDY.map((e) => (
+                <li key={e.id} className="py-3 border-t border-line">
+                  {t(e.company)}
+                  <span className="block mt-1 text-sm text-muted">
+                    {t(e.role)}, {t(e.period)}
                   </span>
-                ))}
-              </div>
-            </div>
-          </article>
-        ))}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );

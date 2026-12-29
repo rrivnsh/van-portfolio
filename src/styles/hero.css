@@ -1,0 +1,35 @@
+.hero-sheet {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+.hero-text {
+  position: relative;
+  z-index: 1;
+  padding: 4rem var(--gutter) 0;
+}
+.hero-portrait {
+  flex: 1 1 15rem;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+@media (min-width: 1024px) {
+  .hero-sheet {
+    flex-direction: row;
+    align-items: center;
+  }
+  .hero-text {
+    width: calc(var(--gutter) + 47rem);
+    max-width: 58%;
+    padding: 0 0 4svh var(--gutter);
+  }
+  .hero-portrait {
+    position: absolute;
+    right: max(-4vw, (100vw - 160rem) / 2);
+    bottom: 0;
+    width: min(56vw, 92svh, 68rem);
+    aspect-ratio: 1024 / 1056;
+  }
+}

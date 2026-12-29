@@ -1,0 +1,45 @@
+/* each sheet only sets --sheet-bg and --sheet-fg, every other color is mixed from them */
+@layer components {
+  .tone-cream {
+    --sheet-bg: #fff3e1;
+    --sheet-fg: #2b2724;
+  }
+  .tone-sand {
+    --sheet-bg: #ecd6ad;
+    --sheet-fg: #2b2724;
+  }
+  .tone-ink,
+  .panel-ink {
+    --sheet-bg: #1f1b19;
+    --sheet-fg: #fff3e1;
+    --highlight: #f2d479;
+  }
+  .tone-green {
+    --sheet-bg: #1c4a3b;
+    --sheet-fg: #fff3e1;
+  }
+  .sheet,
+  .letter,
+  .panel-ink {
+    --muted: color-mix(in oklab, var(--sheet-fg) 76%, var(--sheet-bg));
+    --line: color-mix(in oklab, var(--sheet-fg) 20%, var(--sheet-bg));
+    background: var(--sheet-bg);
+    color: var(--sheet-fg);
+  }
+  .letter {
+    align-self: start;
+    border-radius: 28px;
+    padding: clamp(1.25rem, 2.6vw, 2.25rem);
+  }
+}
+
+.sheet {
+  position: relative;
+  overflow: clip;
+  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
+  margin-top: calc(var(--sheet-radius) * -1);
+}
+.sheet.hero-sheet {
+  margin-top: 0;
+  border-radius: 0;
+}

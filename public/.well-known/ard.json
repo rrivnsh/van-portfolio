@@ -1,7 +1,7 @@
 {
   "$schema": "https://agenticresourcediscovery.org/schema/v0.9/ard.json",
   "name": "Muhamad Rivan Sahronie Portfolio",
-  "description": "Portfolio and technical profile of Muhamad Rivan Sahronie, Informatics Engineering graduate based in Bandung, West Java, with experience in web development and IT Support.",
+  "description": "Muhamad Rivan Sahronie works on websites and the systems behind them, from Bandung, Indonesia. Projects with Vue, React, and Laravel, and work experience.",
   "url": "https://mrivans.my.id/",
   "version": "1.1.0",
   "entries": [
@@ -15,7 +15,6 @@
         "Muhamad Rivan Sahronie",
         "Rivan Sahronie",
         "rrivnsh",
-        "web developer portfolio",
         "frontend developer Bandung"
       ]
     }

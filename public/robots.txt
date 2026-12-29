@@ -1,8 +1,7 @@
-# robots.txt for van-portfolio
 User-agent: *
 Allow: /
 
-# Search & AI Search Bot Policies
+# search and ai search bots
 User-agent: Googlebot
 Allow: /
 
@@ -15,5 +14,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-# Sitemaps
 Sitemap: https://mrivans.my.id/sitemap.xml
