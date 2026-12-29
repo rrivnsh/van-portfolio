@@ -14,11 +14,10 @@ My full name is Muhamad Rivan Sahronie, from Bandung. Most of my work is on the 
 - **SMK Angkasa Lanud Husein Sastranegara Bandung** (Administration Staff & IT Support, Aug 2020 - Jul 2021): Managed school administration documents and data in Microsoft Excel. Handled Wi-Fi problems and installed software on school computers. Connected printers to several computers so they could be shared.
 
 ## Skills
-- Frontend: Vue.js, Nuxt.js, React.js, TypeScript, JavaScript, Inertia.js, Pinia, Tailwind CSS, HTML, CSS
-- Backend: Laravel, PHP, Node.js, Express.js, REST API, JWT Authentication
-- Database & Cloud: PostgreSQL, MySQL, Google Cloud Platform, Compute Engine, Cloud Storage, CloudPanel
-- Tools & QA: Git, GitHub, GitLab, Docker, Linux, Figma, Chrome DevTools, Lighthouse
-- IT Support & Administration: Microsoft Excel, Windows/Linux, Software Installation, Hardware Troubleshooting, Documentation
+- Frontend: Vue.js, Nuxt.js, React.js, Next.js, TypeScript, JavaScript, Inertia.js, Pinia, Tailwind CSS, HTML, CSS
+- Backend & Database: Laravel, PHP, Node.js, Express.js, REST API, JWT Authentication, PostgreSQL, MySQL
+- Cloud & Deployment: Google Cloud Platform, Compute Engine, Cloud Storage, CloudPanel, Docker, Linux
+- Tools, QA & IT Support: Git, GitHub, GitLab, Figma, Chrome DevTools, Lighthouse, Microsoft Excel, Windows/Linux, Software Installation, Hardware Troubleshooting, Documentation
 
 ## Projects
 - [TR Moments](https://tr-moments.my.id): Website and CMS for a digital invitation studio. I did the design and the code myself, with Next.js and Postgres.

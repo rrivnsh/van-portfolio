@@ -1,4 +1,6 @@
-# Sistem desain: portofolio Rivan
+# Sistem desain
+
+Acuan tampilan, nada tulisan, dan aturan kode untuk [portofolio Rivan](README.md). Cara menjalankan dan mengubah isi situs ada di README.
 
 Dial: ENERGY 3 / RHYTHM 2 / MOTION 3
 
@@ -53,11 +55,13 @@ Gilda Display untuk judul dan kata besar, Hanken Grotesk (400 sampai 600) untuk 
 Nada rendah hati: sebutkan apa yang dikerjakan, bukan seberapa hebat. Rivan tidak memakai satu gelar seperti "web developer" atau "IT Support"; jabatan hanya muncul di riwayat kerja, sesuai aslinya. Tulis seperti orang bicara: "membuat", "memperbaiki", "ikut mengerjakan", bukan "mengimplementasikan" atau "mengoptimalkan".
 Tampilkan hanya karya yang benar dikerjakan Rivan, dengan perannya. Tidak ada angka, testimoni, atau klaim tanpa bukti. Bukti keahlian dihitung dari `experienceData.ts` dan `projectsData.ts`; teknologi yang belum tercatat di sana tampil sebagai teks biasa.
 
-Tangkapan layar diambil pada 1440x900 dan 390x844. `LAYERS` di `TrMoments.tsx` berisi potongan asli tr-moments.my.id.
+Tangkapan layar diambil pada 1440x900 dan 390x844, lalu disimpan selebar 1280 dan 480 piksel beserta versi kecilnya (60%). `LAYERS` di `TrMoments.tsx` berisi potongan asli tr-moments.my.id.
 
 ## Aturan kode
 
-- Satu file paling banyak 300 baris. Pecah menurut tanggung jawab, bukan menurut jumlah baris.
+- Satu file paling banyak 300 baris, dijaga oleh ESLint untuk JavaScript dan TypeScript. Pecah menurut tanggung jawab, bukan menurut jumlah baris.
 - Nama file, kelas, dan variabel berbahasa Inggris.
 - Komentar huruf kecil, dan hanya untuk alasan yang tidak terbaca dari kodenya.
 - `config` berisi data, `sections` menyusunnya, `components` dipakai lebih dari satu bagian, `styles` dipisah per bagian dan seluruh gerak ada di `motion.css`.
+- Gambar proyek ditampilkan lewat `LazyImage`, supaya ponsel mengunduh ukuran yang kecil.
+- Tidak ada skrip atau gaya sebaris di `index.html`, karena ditolak oleh Content-Security-Policy.
