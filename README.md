@@ -40,15 +40,15 @@ Buka alamat yang tampil di terminal, biasanya `http://localhost:5173`. Proyek in
 
 ### Perintah proyek
 
-| Perintah         | Kegunaan                                                                  |
-| ---------------- | ------------------------------------------------------------------------- |
-| `pnpm dev`       | Menjalankan situs dengan pemuatan ulang saat berkas berubah               |
-| `pnpm build`     | Membuat hasil produksi di `dist/`                                         |
-| `pnpm preview`   | Menyajikan `dist/` dengan header keamanan yang sama seperti situs aslinya |
-| `pnpm lint`      | Memeriksa kode dengan ESLint, termasuk batas 300 baris per berkas kode    |
-| `pnpm typecheck` | Memeriksa tipe TypeScript tanpa menulis JavaScript                        |
-| `pnpm format`    | Merapikan semua berkas dengan Prettier                                    |
-| `pnpm test`      | Membuat hasil produksi, lalu menjalankan tes di browser                   |
+| Perintah         | Kegunaan                                                                         |
+| ---------------- | -------------------------------------------------------------------------------- |
+| `pnpm dev`       | Menjalankan situs dengan pemuatan ulang saat berkas berubah                      |
+| `pnpm build`     | Membuat hasil produksi di `dist/`, termasuk halaman pembuka yang sudah jadi HTML |
+| `pnpm preview`   | Menyajikan `dist/` dengan header keamanan yang sama seperti situs aslinya        |
+| `pnpm lint`      | Memeriksa kode dengan ESLint, termasuk batas 300 baris per berkas kode           |
+| `pnpm typecheck` | Memeriksa tipe TypeScript tanpa menulis JavaScript                               |
+| `pnpm format`    | Merapikan semua berkas dengan Prettier                                           |
+| `pnpm test`      | Membuat hasil produksi, lalu menjalankan tes di browser                          |
 
 ## Peta halaman
 
@@ -128,11 +128,13 @@ van-portfolio/
 │   ├── styles/              Gaya per bagian, seluruh gerak ada di motion.css
 │   ├── analytics.ts         Google Analytics, dimuat setelah interaksi pertama
 │   ├── App.tsx              Susunan halaman
-│   ├── i18n.ts              Pemilihan bahasa
-│   └── main.tsx             Titik masuk aplikasi
+│   ├── i18n.ts              Pengaturan dua bahasa
+│   ├── main.tsx             Titik masuk di browser
+│   └── prerender.tsx        Titik masuk saat build, menghasilkan HTML halaman pembuka
+├── scripts/prerender.js     Mengisi dist/index.html dengan halaman pembuka
 ├── tests/                   Tes di browser
 ├── DESIGN.md                Arah desain, nada tulisan, dan aturan kode
-├── index.html               Metadata, data terstruktur, isi cadangan tanpa JavaScript
+├── index.html               Metadata, pemilihan bahasa, isi cadangan tanpa JavaScript
 ├── vercel.json              Header keamanan dan cache
 └── vite.config.ts           Konfigurasi build
 ```
@@ -154,7 +156,7 @@ van-portfolio/
 ```mermaid
 flowchart LR
     A["config: proyek, pengalaman, keahlian"] --> D["sections"]
-    B["locales: id dan en"] --> C["i18n.ts memilih bahasa"]
+    B["locales: id dan en"] --> C["index.html memilih bahasa"]
     C --> D
     E["assets: gambar asli dan versi kecil"] --> A
     D --> F["App.tsx"]
@@ -163,8 +165,9 @@ flowchart LR
 ```
 
 1. **Bahasa** mengikuti pilihan terakhir pengunjung, lalu bahasa browsernya. Selain bahasa Indonesia, situs tampil dalam bahasa Inggris.
-2. **Keahlian** dihubungkan otomatis dengan `tech` pada data proyek dan pengalaman. Keahlian yang belum punya bukti tampil sebagai teks biasa.
-3. **Gambar proyek** tersedia dalam dua ukuran. Browser memilih yang sesuai dengan layar.
+2. **Halaman pembuka** sudah berbentuk HTML dalam kedua bahasa, jadi langsung terlihat sebelum JavaScript selesai diunduh. React lalu melanjutkannya dan memuat bagian lain.
+3. **Keahlian** dihubungkan otomatis dengan `tech` pada data proyek dan pengalaman. Keahlian yang belum punya bukti tampil sebagai teks biasa.
+4. **Gambar proyek** tersedia dalam dua ukuran. Browser memilih yang sesuai dengan layar.
 
 ## Desain dan aksesibilitas
 
@@ -178,7 +181,8 @@ Halaman disusun sebagai tumpukan lembar berwarna. Gerak mengikuti posisi gulir, 
 
 Header keamanan situs diatur di [vercel.json](vercel.json). `pnpm preview` dan tes memakai header yang sama, sehingga pelanggaran terlihat sebelum tayang.
 
-- **Content-Security-Policy** hanya mengizinkan berkas dari situs ini dan Google Analytics. Skrip dan gaya sebaris ditolak, jadi simpan keduanya di berkas tersendiri.
+- **Content-Security-Policy** hanya mengizinkan berkas dari situs ini dan Google Analytics. Skrip dan gaya sebaris ditolak, jadi simpan keduanya di berkas tersendiri. Satu-satunya pengecualian adalah skrip pemilih bahasa di `index.html`, yang diizinkan lewat hash. Jika skrip itu diubah, konsol browser di `pnpm preview` menampilkan hash baru untuk `vercel.json`.
+- Komponen halaman pembuka dan dock tidak boleh memakai atribut `style`, karena HTML hasil build juga terkena aturan ini.
 - Untuk menambah layanan luar, daftarkan domainnya di arahan yang sesuai, misalnya `connect-src` untuk API.
 - Google Analytics dimuat setelah interaksi pertama, dan sinyal iklannya dimatikan.
 - Semua isi repositori dan `dist/` bersifat publik. Jangan menyimpan kata sandi, token, atau dokumen pribadi di sini.
@@ -192,13 +196,14 @@ pnpm exec playwright install chromium firefox webkit
 pnpm test
 ```
 
-| Berkas                                         | Yang diperiksa                                                    |
-| ---------------------------------------------- | ----------------------------------------------------------------- |
-| [browsers.spec.ts](tests/browsers.spec.ts)     | Halaman di Chrome, Firefox, dan mesin Safari iPhone, serta CSP    |
-| [layout.spec.ts](tests/layout.spec.ts)         | 11 ukuran layar dari 320 sampai 2560 px, masing-masing dua bahasa |
-| [motion.spec.ts](tests/motion.spec.ts)         | Gerak yang berbalik, tombol putar mundur, dan pengurangan gerak   |
-| [navigation.spec.ts](tests/navigation.spec.ts) | Dock, tautan bagian, pilihan bahasa, dan fokus keyboard           |
-| [content.spec.ts](tests/content.spec.ts)       | Pesan email, bukti keahlian, unduhan CV, terjemahan, dan data SEO |
+| Berkas                                         | Yang diperiksa                                                        |
+| ---------------------------------------------- | --------------------------------------------------------------------- |
+| [browsers.spec.ts](tests/browsers.spec.ts)     | Halaman di Chrome, Firefox, dan mesin Safari iPhone, serta CSP        |
+| [prerender.spec.ts](tests/prerender.spec.ts)   | Halaman pembuka sebelum dan tanpa JavaScript, dalam bahasa yang benar |
+| [layout.spec.ts](tests/layout.spec.ts)         | 11 ukuran layar dari 320 sampai 2560 px, masing-masing dua bahasa     |
+| [motion.spec.ts](tests/motion.spec.ts)         | Gerak yang berbalik, tombol putar mundur, dan pengurangan gerak       |
+| [navigation.spec.ts](tests/navigation.spec.ts) | Dock, tautan bagian, pilihan bahasa, dan fokus keyboard               |
+| [content.spec.ts](tests/content.spec.ts)       | Pesan email, bukti keahlian, unduhan CV, terjemahan, dan data SEO     |
 
 [GitHub Actions](.github/workflows/ci.yml) menjalankan audit dependensi, lint, pemeriksaan tipe, format, dan semua tes pada setiap pull request dan setiap perubahan di `main`.
 

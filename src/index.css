@@ -50,6 +50,12 @@ body,
   min-height: 100%;
 }
 
+/* the prerendered screen comes in both languages, only one shows until react starts */
+html:not([lang="id"]) [data-app="id"],
+html[lang="id"] [data-app="en"] {
+  display: none;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);

@@ -31,7 +31,7 @@
   inset: 0 80% 0 0;
   border-radius: 14px;
   background: #fff3e1;
-  transform: translateX(calc(var(--i) * 100%));
+  transform: translateX(calc(var(--i, 0) * 100%));
   opacity: 0;
   transition:
     transform 400ms var(--ease),

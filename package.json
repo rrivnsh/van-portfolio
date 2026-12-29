@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.js",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "format": "prettier --write .",
@@ -14,7 +14,6 @@
   },
   "dependencies": {
     "i18next": "^27.2.17",
-    "i18next-browser-languagedetector": "^8.3.2",
     "lucide-react": "^0.554.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

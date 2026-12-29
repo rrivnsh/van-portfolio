@@ -4,6 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- picks the language before anything shows. after an edit, update its hash in vercel.json -->
+    <script>
+      let saved;
+      try {
+        saved = localStorage.getItem("lang");
+      } catch {}
+      document.documentElement.lang =
+        [saved, ...navigator.languages]
+          .map((lang) => lang?.slice(0, 2).toLowerCase())
+          .find((lang) => lang === "en" || lang === "id") ?? "en";
+    </script>
+
     <title>rrivnsh | Muhamad Rivan Sahronie</title>
     <meta
       name="description"
@@ -144,18 +156,12 @@
   </head>
 
   <body>
-    <div id="root"></div>
-
-    <!-- crawler fallback -->
+    <!-- filled by scripts/prerender.js -->
+    <div data-app="en"></div>
+    <div data-app="id"></div>
     <noscript>
-      <div class="mx-auto max-w-2xl px-6 py-16">
-        <h1 class="title-md">Muhamad Rivan Sahronie</h1>
-        <p class="mt-5">
-          I work on websites and the systems behind them, from Bandung, Indonesia. Most of my work
-          is on the interface, with Vue, React, and Laravel. I studied Informatics Engineering at
-          Universitas Pasundan.
-        </p>
-        <p class="mt-5">
+      <div class="mx-auto max-w-2xl px-6 pt-16 pb-28">
+        <p>
           Projects:
           <a class="underline" href="https://tr-moments.my.id">TR Moments</a>,
           <a class="underline" href="https://tavio.id">Tavio.id</a>,

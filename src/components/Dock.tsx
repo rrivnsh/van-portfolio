@@ -28,7 +28,7 @@ export const Dock = ({ activeSection }: { activeSection: string }) => {
         <ul
           className="dock-list"
           data-visible={index >= 0}
-          style={{ "--i": Math.max(0, index) } as CSSProperties}
+          style={index >= 0 ? ({ "--i": index } as CSSProperties) : undefined}
         >
           {SECTIONS.map(({ id, key }) => (
             <li key={id}>

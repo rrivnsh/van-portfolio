@@ -1,4 +1,4 @@
-import { lazy, Suspense, type FocusEvent } from "react";
+import { lazy, Suspense, useSyncExternalStore, type FocusEvent } from "react";
 import { OverviewSection } from "@/sections/OverviewSection";
 import { Dock, Footer } from "@/components";
 import { useSectionNavigation } from "@/hooks";
@@ -37,7 +37,15 @@ const revealSheet = ({ target }: FocusEvent) => {
   if (top > 1 || bottom < window.innerHeight * 1.9) slot.scrollIntoView({ behavior: "instant" });
 };
 
+const noUpdates = () => () => {};
+
 function App() {
+  // false only for the prerendered screen, which stops after the hero to keep the html small
+  const started = useSyncExternalStore(
+    noUpdates,
+    () => true,
+    () => false,
+  );
   const activeSection = useSectionNavigation();
 
   return (
@@ -51,14 +59,18 @@ function App() {
 
       <main id="main-content" tabIndex={-1} className="outline-none">
         <OverviewSection />
-        {SECTIONS.map((Section, i) => (
-          <Suspense key={i} fallback={<div className="min-h-svh" />}>
-            <Section />
-          </Suspense>
-        ))}
+        {started ? (
+          SECTIONS.map((Section, i) => (
+            <Suspense key={i} fallback={<div className="min-h-svh" />}>
+              <Section />
+            </Suspense>
+          ))
+        ) : (
+          <div className="min-h-svh noscript:hidden" />
+        )}
       </main>
 
-      <Footer />
+      {started && <Footer />}
       <Dock activeSection={activeSection} />
     </div>
   );

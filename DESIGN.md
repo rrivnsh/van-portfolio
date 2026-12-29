@@ -64,4 +64,4 @@ Tangkapan layar diambil pada 1440x900 dan 390x844, lalu disimpan selebar 1280 da
 - Komentar huruf kecil, dan hanya untuk alasan yang tidak terbaca dari kodenya.
 - `config` berisi data, `sections` menyusunnya, `components` dipakai lebih dari satu bagian, `styles` dipisah per bagian dan seluruh gerak ada di `motion.css`.
 - Gambar proyek ditampilkan lewat `LazyImage`, supaya ponsel mengunduh ukuran yang kecil.
-- Tidak ada skrip atau gaya sebaris di `index.html`, karena ditolak oleh Content-Security-Policy.
+- Tidak ada skrip atau gaya sebaris di `index.html`, karena ditolak oleh Content-Security-Policy. Pengecualiannya hanya skrip pemilih bahasa, yang diizinkan lewat hash.
