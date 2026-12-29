@@ -56,7 +56,8 @@ test("the footer touches three edges and the dock steps aside", async ({ page })
   const edges = await page.locator(".site-footer").evaluate((e) => {
     const r = e.getBoundingClientRect();
     const right = document.documentElement.clientWidth - r.right;
-    return [r.left, right, Math.round(innerHeight - r.bottom)];
+    // abs turns -0 into 0, which toEqual treats as different
+    return [r.left, right, innerHeight - r.bottom].map((gap) => Math.abs(Math.round(gap)));
   });
   expect(edges).toEqual([0, 0, 0]);
   await expect(page.locator(".dock")).toHaveCSS("visibility", "hidden");
