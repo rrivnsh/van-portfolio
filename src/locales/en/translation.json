@@ -80,6 +80,8 @@
     "top": "Back to top"
   },
   "data": {
+    "tr_moments_desc": "Website and CMS for a digital invitation studio. I did the design and the code myself, with Next.js and Postgres.",
+    "tr_moments_alt": "TR Moments home page: a yellow invitation with a petal motif on a mangosteen red background",
     "tavio_contribution": "I worked on the version 1 frontend with React, Laravel, and Inertia.js until it went live, then gave input on the plan for version 2.",
     "sixsafe_contribution": "I worked on the interface of the landing page, admin dashboard, and user dashboard with Laravel Blade. Problems I ran into along the way became UI feedback for the team.",
     "babygrowth_contribution": "I built the REST API with Node.js and JWT for the food prediction feature and deployed the backend on Google Compute Engine. The Machine Learning team's prediction results are stored in Google Cloud Storage.",
@@ -124,10 +126,5 @@
     "sixsafe_desc": "A training platform for cybersecurity awareness.",
     "apotek_desc": "A web app for recording pharmacy stock and sales.",
     "ewastepas_desc": "A web app for requesting electronic waste pickup and finding drop-off points."
-  },
-  "tr": {
-    "desc": "Website and CMS for a digital invitation studio. I did the design and the code myself, with Next.js and Postgres.",
-    "visit": "Open tr-moments.my.id",
-    "alt": "TR Moments home page: a yellow invitation with a petal motif on a mangosteen red background"
   }
 }

@@ -1,8 +1,16 @@
-export { default as apotekImg } from "./apotek.webp";
-export { default as babygrowthImg } from "./babygrowth.webp";
-export { default as ewastepasImg } from "./ewastepas.webp";
-export { default as sixsafeImg } from "./sixsafe.webp";
-export { default as tavioidImg } from "./tavioid.webp";
+const files = import.meta.glob<string>("./**/*.webp", { eager: true, import: "default" });
 
-export { default as sixsafePhoneImg } from "./sixsafe-phone.webp";
-export { default as tavioidPhoneImg } from "./tavioid-phone.webp";
+export interface ProjectImage {
+  src: string;
+  srcSet: string;
+  width: number;
+  height: number;
+}
+
+/** every name.webp needs a name-small.webp at 60% of its width */
+export const projectImage = (name: string, width: number, height: number): ProjectImage => {
+  const src = files[`./${name}.webp`];
+  const small = files[`./${name}-small.webp`];
+  if (!src || !small) throw new Error(`missing image: ${name}`);
+  return { src, srcSet: `${small} ${Math.round(width * 0.6)}w, ${src} ${width}w`, width, height };
+};

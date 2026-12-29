@@ -18,14 +18,6 @@
     <link rel="canonical" href="https://mrivans.my.id/" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
 
-    <script>
-      // always start at the top after a refresh
-      if ("scrollRestoration" in history) {
-        history.scrollRestoration = "manual";
-      }
-      window.scrollTo(0, 0);
-    </script>
-
     <!-- open graph & twitter -->
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Rivan Sahronie" />
@@ -73,7 +65,7 @@
       as="image"
       type="image/webp"
       href="/src/assets/images/portrait.webp"
-      imagesrcset="/src/assets/images/portrait-640.webp 640w, /src/assets/images/portrait.webp 1024w"
+      imagesrcset="/src/assets/images/portrait-640.webp 640w, /src/assets/images/portrait-800.webp 800w, /src/assets/images/portrait.webp 1024w"
       imagesizes="(min-width: 64rem) 56vw, 60vw"
       fetchpriority="high"
     />
@@ -156,76 +148,30 @@
 
     <!-- crawler fallback -->
     <noscript>
-      <div
-        style="
-          max-width: 640px;
-          margin: 64px auto;
-          padding: 0 24px;
-          font: 17px/1.6 sans-serif;
-          color: #2b2724;
-          background: #fff3e1;
-        "
-      >
-        <style>
-          body {
-            background: #fff3e1;
-          }
-        </style>
-        <h1
-          style="
-            font:
-              400 36px/1.15 Georgia,
-              serif;
-          "
-        >
-          Muhamad Rivan Sahronie
-        </h1>
-        <p>
+      <div class="mx-auto max-w-2xl px-6 py-16">
+        <h1 class="title-md">Muhamad Rivan Sahronie</h1>
+        <p class="mt-5">
           I work on websites and the systems behind them, from Bandung, Indonesia. Most of my work
           is on the interface, with Vue, React, and Laravel. I studied Informatics Engineering at
           Universitas Pasundan.
         </p>
-        <p>
+        <p class="mt-5">
           Projects:
-          <a style="color: #2b2724" href="https://tr-moments.my.id">TR Moments</a>,
-          <a style="color: #2b2724" href="https://tavio.id">Tavio.id</a>,
-          <a style="color: #2b2724" href="https://sixsafe.id">sixsafe.id</a>,
-          <a style="color: #2b2724" href="https://apotekdoctorm.id">Apotek Doctor M+</a>
+          <a class="underline" href="https://tr-moments.my.id">TR Moments</a>,
+          <a class="underline" href="https://tavio.id">Tavio.id</a>,
+          <a class="underline" href="https://sixsafe.id">sixsafe.id</a>,
+          <a class="underline" href="https://apotekdoctorm.id">Apotek Doctor M+</a>
         </p>
-        <p>
+        <p class="mt-5">
           Contact:
-          <a style="color: #2b2724" href="mailto:muhamadrivansahronie@gmail.com"
+          <a class="underline" href="mailto:muhamadrivansahronie@gmail.com"
             >muhamadrivansahronie@gmail.com</a
-          >, <a style="color: #2b2724" href="https://github.com/rrivnsh">GitHub</a>,
-          <a style="color: #2b2724" href="https://www.linkedin.com/in/muhamadrivansahronie"
-            >LinkedIn</a
-          >
+          >, <a class="underline" href="https://github.com/rrivnsh">GitHub</a>,
+          <a class="underline" href="https://www.linkedin.com/in/muhamadrivansahronie">LinkedIn</a>
         </p>
       </div>
     </noscript>
 
     <script type="module" src="/src/main.tsx"></script>
-
-    <!-- analytics (deferred until first user interaction to avoid blocking initial load) -->
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      var analyticsLoaded = false;
-      function initAnalytics() {
-        if (analyticsLoaded) return;
-        analyticsLoaded = true;
-        var s = document.createElement("script");
-        s.async = true;
-        s.src = "https://www.googletagmanager.com/gtag/js?id=G-3QRG03P2JD";
-        document.head.appendChild(s);
-        gtag("js", new Date());
-        gtag("config", "G-3QRG03P2JD", { cookie_flags: "SameSite=None;Secure" });
-      }
-      ["pointerdown", "keydown", "scroll"].forEach(function (evt) {
-        window.addEventListener(evt, initAnalytics, { once: true, passive: true });
-      });
-    </script>
   </body>
 </html>

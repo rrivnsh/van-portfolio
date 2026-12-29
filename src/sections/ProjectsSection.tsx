@@ -1,57 +1,71 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { BrowserFrame, PhoneFrame } from "@/components";
 import { projectsData, type ProjectData } from "@/config";
 import { TrMoments } from "./TrMoments";
 
-interface ProjectSheetProps {
-  id?: string;
-  title: string;
-  colors: ProjectData["colors"];
-  desc: string;
-  meta?: string;
-  detail?: string;
-  link: { href: string; label: string };
-  children: ReactNode;
-}
+const ProjectVisual = ({
+  project: { id, title, image, phone, link },
+}: {
+  project: ProjectData;
+}) => {
+  const { t } = useTranslation();
+  if (id === "tr-moments") return <TrMoments alt={t("data.tr_moments_alt")} />;
 
-const ProjectSheet = ({
-  id,
-  title,
-  colors,
-  desc,
-  meta,
-  detail,
-  link,
-  children,
-}: ProjectSheetProps) => (
-  <article className="sheet-slot" id={id} aria-label={title}>
-    <div
-      className="sheet project-sheet"
-      style={{ "--sheet-bg": colors[0], "--sheet-fg": colors[1] } as CSSProperties}
-    >
-      <div className="sheet-body">
-        <div className="project-text">
-          <h3 className="title-lg">{title}</h3>
-          <p className="mt-3 lg:mt-6 lg:text-xl leading-snug lg:leading-snug">{desc}</p>
-          {detail && (
-            <p className="mt-2 lg:mt-4 max-lg:text-sm text-muted max-w-[52ch]">{detail}</p>
-          )}
-          {meta && <p className="mt-2 lg:mt-4 text-sm text-muted">{meta}</p>}
-          <a
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn mt-4 lg:mt-8"
-          >
-            {link.label}
-          </a>
+  return (
+    <>
+      <BrowserFrame
+        image={image}
+        alt={t("projects.image_alt", { name: title })}
+        label={link ? new URL(link).host : title}
+      />
+      {phone && <PhoneFrame image={phone} alt={t("projects.phone_alt", { name: title })} />}
+    </>
+  );
+};
+
+const ProjectSheet = ({ project }: { project: ProjectData }) => {
+  const { t } = useTranslation();
+  const { id, title, colors, desc, contribution, role, year, award, link, repo } = project;
+  const period = year?.replace("Present", t("projects.present"));
+
+  return (
+    <article className="sheet-slot" id={id} aria-label={title}>
+      <div
+        className="sheet project-sheet"
+        style={{ "--sheet-bg": colors[0], "--sheet-fg": colors[1] } as CSSProperties}
+      >
+        <div className="sheet-body">
+          <div className="project-text">
+            <h3 className="title-lg">{title}</h3>
+            <p className="mt-3 lg:mt-6 lg:text-xl leading-snug lg:leading-snug">{t(desc)}</p>
+            {contribution && (
+              <p className="mt-2 lg:mt-4 max-lg:text-sm text-muted max-w-[52ch]">
+                {t(contribution)}
+              </p>
+            )}
+            {role && (
+              <p className="mt-2 lg:mt-4 text-sm text-muted">
+                {[`${role}, ${period}`, award].filter(Boolean).join(". ")}
+              </p>
+            )}
+            <a
+              href={link ?? repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn mt-4 lg:mt-8"
+            >
+              {link ? t("projects.visit", { name: new URL(link).host }) : t("projects.source")}
+            </a>
+          </div>
+          <div className="project-visual">
+            <ProjectVisual project={project} />
+          </div>
         </div>
-        <div className="project-visual">{children}</div>
       </div>
-    </div>
-  </article>
-);
+    </article>
+  );
+};
 
 export const ProjectsSection = () => {
   const { t } = useTranslation();
@@ -61,38 +75,8 @@ export const ProjectsSection = () => {
       <h2 id="work-title" className="sr-only">
         {t("nav.work")}
       </h2>
-      <ProjectSheet
-        id="tr-moments"
-        title="TR Moments"
-        colors={["#4c0b24", "#fff3e1"]}
-        desc={t("tr.desc")}
-        link={{ href: "https://tr-moments.my.id", label: t("tr.visit") }}
-      >
-        <TrMoments alt={t("tr.alt")} />
-      </ProjectSheet>
-      {projectsData.map((p) => (
-        <ProjectSheet
-          key={p.id}
-          title={p.title}
-          colors={p.colors}
-          desc={t(p.desc)}
-          detail={t(p.contribution)}
-          meta={`${p.role}, ${p.year.replace("Present", t("projects.present"))}${p.award ? `. ${p.award}` : ""}`}
-          link={
-            p.link
-              ? { href: p.link, label: t("projects.visit", { name: new URL(p.link).host }) }
-              : { href: p.repo!, label: t("projects.source") }
-          }
-        >
-          <BrowserFrame
-            src={p.image}
-            alt={t("projects.image_alt", { name: p.title })}
-            label={p.link ? new URL(p.link).host : p.title}
-            width={p.imageWidth}
-            height={p.imageHeight}
-          />
-          {p.phone && <PhoneFrame src={p.phone} alt={t("projects.phone_alt", { name: p.title })} />}
-        </ProjectSheet>
+      {projectsData.map((project) => (
+        <ProjectSheet key={project.id} project={project} />
       ))}
     </section>
   );

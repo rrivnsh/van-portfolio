@@ -1,4 +1,4 @@
-import trMomentsImg from "@/assets/projects/tr-moments/home.webp";
+import type { ProjectImage } from "@/assets/projects";
 import { experienceData } from "./experienceData";
 import { projectsData } from "./projectsData";
 
@@ -16,6 +16,7 @@ export const skillGroups: SkillGroup[] = [
       "Vue.js",
       "Nuxt.js",
       "React.js",
+      "Next.js",
       "TypeScript",
       "JavaScript",
       "Inertia.js",
@@ -88,16 +89,10 @@ interface Evidence {
   role?: string;
   place: string;
   href: string;
-  image?: string;
+  image?: ProjectImage;
 }
 
 const SOURCES: (Evidence & { tech: string[] })[] = [
-  {
-    place: "TR Moments",
-    href: "#work",
-    image: trMomentsImg,
-    tech: ["React.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
-  },
   ...projectsData.map((p) => ({ place: p.title, href: "#work", image: p.image, tech: p.tech })),
   ...experienceData.map((e) => ({
     role: e.role,

@@ -5,6 +5,7 @@
     "module": "ESNext",
     "skipLibCheck": true,
     "moduleResolution": "bundler",
+    "resolveJsonModule": true,
 
     "isolatedModules": true,
     "moduleDetection": "force",
@@ -14,5 +15,5 @@
     "noFallthroughCasesInSwitch": true,
     "composite": true
   },
-  "include": ["vite.config.ts"]
+  "include": ["vite.config.ts", "vercel.json"]
 }

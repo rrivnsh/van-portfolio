@@ -2,17 +2,21 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import vercel from "./vercel.json" with { type: "json" };
+
+const siteHeaders = vercel.headers.find(({ source }) => source === "/(.*)")!.headers;
 
 export default defineConfig({
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
   plugins: [react(), tailwindcss()],
+  // the production headers, so the tests also cover the content security policy
+  preview: { headers: Object.fromEntries(siteHeaders.map(({ key, value }) => [key, value])) },
   build: {
     target: "esnext",
-    minify: "terser",
-    terserOptions: { compress: { drop_console: true } },
-    rollupOptions: {
+    assetsInlineLimit: 0,
+    rolldownOptions: {
       output: {
         manualChunks: (id) => {
           if (!id.includes("node_modules")) return;

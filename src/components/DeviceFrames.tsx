@@ -1,18 +1,12 @@
-interface BrowserFrameProps {
-  src: string;
+import type { ProjectImage } from "@/assets/projects";
+import { LazyImage } from "./LazyImage";
+
+interface FrameProps {
+  image: ProjectImage;
   alt: string;
-  label: string;
-  width?: number;
-  height?: number;
 }
 
-export const BrowserFrame = ({
-  src,
-  alt,
-  label,
-  width = 1280,
-  height = 800,
-}: BrowserFrameProps) => (
+export const BrowserFrame = ({ image, alt, label }: FrameProps & { label: string }) => (
   <div className="browser">
     <div className="browser-bar" aria-hidden="true">
       <i />
@@ -20,12 +14,12 @@ export const BrowserFrame = ({
       <i />
       <span>{label}</span>
     </div>
-    <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+    <LazyImage image={image} alt={alt} />
   </div>
 );
 
-export const PhoneFrame = ({ src, alt }: { src: string; alt: string }) => (
+export const PhoneFrame = ({ image, alt }: FrameProps) => (
   <div className="phone">
-    <img src={src} alt={alt} width={480} height={1039} loading="lazy" decoding="async" />
+    <LazyImage image={image} alt={alt} />
   </div>
 );

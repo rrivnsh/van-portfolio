@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
-import portrait from "@/assets/images/portrait.webp";
-import portraitSmall from "@/assets/images/portrait-640.webp";
+import { PORTRAIT } from "@/assets/images";
 import { SECTIONS } from "@/config/navigation";
 
 const STOP_EVENTS = ["wheel", "touchstart", "keydown", "pointerdown"];
@@ -59,12 +58,9 @@ export const Footer = () => {
           </p>
         </div>
         <img
-          src={portrait}
-          srcSet={`${portraitSmall} 640w, ${portrait} 1024w`}
+          {...PORTRAIT}
           sizes="26rem"
           alt={t("footer.portrait_alt")}
-          width={1024}
-          height={1056}
           loading="lazy"
           decoding="async"
           className="footer-portrait self-end justify-self-center w-full max-w-[26rem]"

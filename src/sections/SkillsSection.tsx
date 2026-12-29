@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { LazyImage } from "@/components";
 import { evidenceFor, skillGroups } from "@/config";
 
 export const SkillsSection = () => {
@@ -12,16 +13,8 @@ export const SkillsSection = () => {
     <div aria-live="polite" className="panel-ink overflow-clip rounded-[28px] p-6 lg:p-8">
       {images.length > 0 && (
         <div className="evidence" key={selected}>
-          {images.map((src) => (
-            <img
-              key={src}
-              src={src}
-              alt=""
-              width={1280}
-              height={800}
-              loading="lazy"
-              decoding="async"
-            />
+          {images.map((image) => (
+            <LazyImage key={image.src} image={image} alt="" />
           ))}
         </div>
       )}

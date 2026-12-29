@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
-import portrait from "@/assets/images/portrait.webp";
-import portraitSmall from "@/assets/images/portrait-640.webp";
+import { PORTRAIT } from "@/assets/images";
 import { LanguageSwitch } from "@/components";
 import { useCv } from "@/hooks";
 
@@ -26,12 +25,9 @@ export const OverviewSection = () => {
           </div>
         </div>
         <img
-          src={portrait}
-          srcSet={`${portraitSmall} 640w, ${portrait} 1024w`}
+          {...PORTRAIT}
           sizes="(min-width: 64rem) 56vw, 60vw"
           alt={t("footer.portrait_alt")}
-          width={1024}
-          height={1056}
           fetchPriority="high"
           className="hero-portrait"
         />

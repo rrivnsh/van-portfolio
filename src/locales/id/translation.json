@@ -80,6 +80,8 @@
     "top": "Kembali ke atas"
   },
   "data": {
+    "tr_moments_desc": "Situs dan CMS untuk studio undangan digital. Desain dan kodenya saya kerjakan sendiri, dengan Next.js dan Postgres.",
+    "tr_moments_alt": "Beranda TR Moments: undangan kuning bermotif kelopak di atas latar merah manggis",
     "tavio_contribution": "Saya ikut mengerjakan frontend versi 1 dengan React, Laravel, dan Inertia.js sampai tayang, lalu memberi masukan untuk rancangan versi 2.",
     "sixsafe_contribution": "Saya mengerjakan tampilan landing page, dashboard admin, dan dashboard pengguna dengan Laravel Blade. Kendala yang saya temui selama pengerjaan saya sampaikan sebagai masukan UI.",
     "babygrowth_contribution": "Saya membuat REST API dengan Node.js dan JWT untuk fitur prediksi makanan, lalu memasang backend-nya di Google Compute Engine. Hasil prediksi dari tim Machine Learning disimpan di Google Cloud Storage.",
@@ -124,10 +126,5 @@
     "sixsafe_desc": "Platform pelatihan kesadaran keamanan siber.",
     "apotek_desc": "Aplikasi web untuk mencatat stok obat dan transaksi apotek.",
     "ewastepas_desc": "Aplikasi web untuk meminta penjemputan sampah elektronik dan mencari lokasi pengumpulannya."
-  },
-  "tr": {
-    "desc": "Situs dan CMS untuk studio undangan digital. Desain dan kodenya saya kerjakan sendiri, dengan Next.js dan Postgres.",
-    "visit": "Buka tr-moments.my.id",
-    "alt": "Beranda TR Moments: undangan kuning bermotif kelopak di atas latar merah manggis"
   }
 }
